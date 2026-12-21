@@ -1,0 +1,54 @@
+/* Live office (hr/office/index). The floor and the plan editor are hr-office-floor.css and
+   hr-office-layout.css; this sheet points their page chrome (buttons, tiles, cards, the editor's ink and accent) at the
+   brand's custom properties, so the page follows whatever brand is in force, and leaves the drawn office itself alone.
+   Square corners throughout. */
+
+.hr-office-picker { margin-bottom: 14px; }
+.hr-office-picker select { min-width: 280px; }
+
+/* The plan editor in the brand's colours. */
+.hr-office .office-layout {
+  --ol-ink: var(--text-primary, #0f1729);
+  --ol-muted: var(--text-muted, #5f6b80);
+  --ol-paper: var(--slate-50, #f6f7fa);
+  --ol-line: var(--slate-200, #dde2ea);
+  --ol-line-strong: var(--slate-300, #c5ccd8);
+  --ol-accent: var(--violet, #0b6e6e);
+  --ol-accent-soft: color-mix(in srgb, var(--violet, #0b6e6e) 10%, #ffffff);
+  --ol-link: var(--blue, #1d4ed8);
+  --ol-wall: var(--slate-700, #334058);
+  font-family: var(--font-ui, system-ui, sans-serif);
+}
+
+/* Today: the day bar, tiles, cards and side panel in the brand's ink and accent. */
+.hrc-lo.is-hr { color: var(--text-primary, #0f1729); }
+.hrc-lo.is-hr .hrc-lo-day button { border-color: var(--neutral-lines, #c5ccd8); color: var(--text-primary, #0f1729); border-radius: 0; }
+.hrc-lo.is-hr .hrc-lo-day .hrc-lo-day-today { border-color: var(--violet, #0b6e6e); background: var(--violet, #0b6e6e); color: var(--brand-on-primary, #ffffff); }
+.hrc-lo.is-hr .hrc-lo-day .hrc-lo-replay { border-color: var(--slate-800, #1d2740); background: var(--slate-800, #1d2740); color: #ffffff; }
+.hrc-lo.is-hr .hrc-lo-day .hrc-lo-replay[aria-pressed="true"] { background: #ffffff; color: var(--slate-800, #1d2740); }
+.hrc-lo.is-hr .is-changing { color: var(--violet, #0b6e6e); }
+.hrc-lo.is-hr .hrc-lo-tile.is-warn strong { color: var(--warning-text, #9a5b00); }
+.hrc-lo.is-hr .hrc-lo-card h3 { color: var(--text-primary, #0f1729); }
+.hrc-lo.is-hr .hrc-lo-who { border-image: linear-gradient(90deg, var(--violet, #0b6e6e), var(--highlight, #e0912f)) 1; }
+.hrc-lo.is-hr .hrc-lo-portrait { border-color: var(--slate-800, #1d2740); }
+.hrc-lo.is-hr .hrc-lo-unseated button { color: var(--text-primary, #0f1729); }
+.hrc-lo.is-hr .hrc-lo-unseated button.is-selected { border-color: var(--violet, #0b6e6e); background: var(--violet, #0b6e6e); color: var(--brand-on-primary, #ffffff); }
+.hrc-lo.is-hr .hrc-lo-events-list li.is-in { border-left-color: var(--violet, #0b6e6e); }
+.hrc-lo.is-hr .hrc-lo-events-list button { color: var(--violet, #0b6e6e); }
+.hrc-lo.is-hr .hrc-lo-stamp { background: var(--slate-800, #1d2740); }
+
+/* One card under the floor: the day in short, at full width. */
+.hrc-lo.is-hr .hr-office-cards { grid-template-columns: minmax(0, 1fr); }
+
+/* The head office's cold-air touches are not part of a site's office. */
+.hrc-lo.is-hr .hrc-lo-breath { display: none; }
+
+/* The day's cards and the note take the shell's ink, not the portal's purple. */
+body.hr-shell .hr-office .hrc-lo-card { border-top: 2px solid var(--primary, #08805e); }
+body.hr-shell .hr-office .hrc-lo-note { color: var(--muted, #5e6b66); font-size: 13px; line-height: 1.55; max-width: 76ch; }
+
+/* The site picker: the list and a button its own size beside it, not two equal columns. */
+body.hr-shell .hr-office-picker { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+body.hr-shell .hr-office-picker .field { flex: 0 1 420px; margin: 0; }
+body.hr-shell .hr-office-picker .field:last-child { flex: 0 0 auto; }
+body.hr-shell .hr-office-picker button { width: auto; min-height: 44px; padding: 0 20px; }

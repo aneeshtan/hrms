@@ -1,0 +1,33 @@
+/* Org chart, positions and assets pages of the People area. Built on the tokens of hr-people.css. */
+
+.hr-org-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.hr-org-tools .fields { flex: 1 1 auto; margin: 0; }
+.hr-org-found { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.hr-org-match { text-align: left; }
+
+.hr-org-tree, .hr-org-tree ul { list-style: none; margin: 0; padding: 0; }
+.hr-org-tree ul { margin-left: 22px; padding-left: 14px; border-left: 1px solid var(--border); }
+.hr-org-node { margin: 6px 0; }
+.hr-org-node[aria-expanded="false"] > ul { display: none; }
+.hr-org-card { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); background: var(--card); max-width: 720px; }
+.hr-org-toggle { flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
+.hr-org-who { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.hr-org-name { font-weight: 600; }
+.hr-org-count { flex: 0 0 auto; color: var(--text-secondary, var(--muted)); font-size: var(--fs-xs, 12px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hr-org-found-here > .hr-org-card { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+
+/* Links between the pages of Organisation, drawn like the tabs within a page. */
+.hrc-record-page .hr-tab[aria-current="page"] { color: var(--text); font-weight: 600; background: var(--card); border-color: var(--border); }
+
+.hr-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-org-card { transition: none; }
+}
+
+/* Probation: the per-company form in a table row, and the facts of a recommendation. */
+.hr-inline-form { display: flex; gap: 8px; align-items: center; }
+.hr-inline-form input[type="number"] { width: 90px; }
+.hr-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 14px; }
+.hr-facts dt { font-weight: 600; color: var(--text-secondary); }
+.hr-facts dd { margin: 0; }

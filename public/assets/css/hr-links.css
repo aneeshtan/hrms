@@ -1,0 +1,5 @@
+/* Linked installs and the Group page (resources/views/hr/links, resources/views/hr/group): facts as label and value. */
+section.hrc-record-page dl.hr-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; margin: 0 0 12px; }
+section.hrc-record-page dl.hr-facts dt { font-size: 12px; color: #6b6880; }
+section.hrc-record-page dl.hr-facts dd { margin: 2px 0 0; }
+section.hrc-record-page .hr-install-tag { display: inline-block; padding: 1px 6px; font-size: 12px; background: #f3f2f8; white-space: nowrap; }

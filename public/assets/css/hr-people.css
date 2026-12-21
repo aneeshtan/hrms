@@ -1,0 +1,525 @@
+/* Loaded before hr-record-page.css, so a rule here that overrides one there carries a higher specificity.
+   People area (HR Centre and its sibling pages): the grouped section bar, tabs within a page, the leave form with
+   its live summary, searchable pickers and the employee file. Square, flat, brand tokens; text sizes are set under "Reading size". */
+
+/* ---------- Reading size: one step up from the dense admin screens, for pages everyone on staff reads ---------- */
+section.hrc-record-page { --fs-xs: 13px; --fs-sm: 14px; --fs-md: 15px; --fs-lg: 17px; --fs-xl: 20px; --hr-label: var(--text-secondary, #4a4470); font-size: 15px; line-height: 1.55; }
+section.hrc-record-page table { font-size: 14px; line-height: 1.5; }
+section.hrc-record-page h1 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+section.hrc-record-page h1 + p { margin-bottom: 20px; }
+section.hrc-record-page p { max-width: 75ch; }
+section.hrc-record-page h1 + .card { margin-top: 16px; }
+section.hrc-record-page .card > :last-child { margin-bottom: 0; }
+section.hrc-record-page .card > details:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+section.hrc-record-page form + .scroll { margin-top: 20px; }
+section.hrc-record-page .scroll + form { margin-top: 14px; }
+section.hrc-record-page .scroll { position: relative; }
+
+/* Travel & expenses: the three parts of the page, and what an amount comes to in the local currency */
+section.hrc-record-page .hr-fx-note { margin: 0 0 14px; }
+section.hrc-record-page .hr-fx-note[data-tone="ok"] { color: var(--text, #0d0141); font-weight: 600; }
+
+/* Expense claims: adding an invoice to an expense already on the claim */
+section.hrc-record-page .hr-add-file { margin-top: 6px; padding: 0; border: 0; }
+section.hrc-record-page .hr-add-file > summary { width: fit-content; cursor: pointer; color: var(--primary, #5429ff); font-weight: 500; }
+section.hrc-record-page .hr-add-file form { display: grid; gap: 8px; justify-items: start; margin-top: 8px; }
+section.hrc-record-page .hr-add-file input[type="file"] { max-width: 260px; }
+
+/* Policies: every grade, only some, or every grade except some; the grades show once a choice needs them */
+section.hrc-record-page .hr-grades { margin: 4px 0 14px; }
+section.hrc-record-page .hr-grades legend { margin-bottom: 8px; padding: 0; font-size: var(--fs-sm, 14px); font-weight: 600; }
+section.hrc-record-page .hr-grades-row { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+section.hrc-record-page .hr-grades-list { margin-top: 12px; padding: 12px 16px 16px; border: 1px solid var(--border); }
+section.hrc-record-page .hr-grades-list .meta { margin: 0 0 10px; }
+.hr-grades:has([name="grade_mode"][value="all"]:checked) .hr-grades-list,
+.hr-grades:has([name="grade_mode"][value="only"]:checked) .hr-grades-except,
+.hr-grades:has([name="grade_mode"][value="except"]:checked) .hr-grades-only { display: none; }
+section.hrc-record-page .hr-cal-scroll + p { margin-top: 14px; }
+section.hrc-record-page td label:has(> input) { display: inline-block; margin-right: 12px; }
+section.hrc-record-page :is(form, .scroll, p, details, dl, ul) + h3 { margin-top: 28px; }
+section.hrc-record-page .card :is(form, .scroll, p, details, dl, ul) + h3 { margin-top: 28px; }
+section.hrc-record-page .row + p, section.hrc-record-page form + p, section.hrc-record-page p + .fields, section.hrc-record-page .hr-action + :is(p, label, button) { margin-top: 14px; }
+section.hrc-record-page .hrc-settings-status { margin: 0 0 20px; padding: 10px 14px; background: #e3f5e9; color: #145c32; font-size: 15px; font-weight: 500; max-width: none; }
+section.hrc-record-page .errors { font-size: 15px; }
+
+/* Fields: white boxes with readable labels, and room between a field, its note and the button that sends it. */
+section.hrc-record-page .field { gap: 6px; }
+section.hrc-record-page .field label { color: var(--hr-label); font-weight: 500; }
+section.hrc-record-page .fields { gap: 16px; margin-bottom: 16px; align-items: start; }
+section.hrc-record-page form > .field { margin-bottom: 16px; }
+section.hrc-record-page form > .row > .field, section.hrc-record-page form.row > .field { margin-bottom: 0; }
+section.hrc-record-page input:not([type="checkbox"]):not([type="radio"]), section.hrc-record-page select, section.hrc-record-page textarea { min-height: 42px; border: 1px solid #b9b5cc; background: var(--card); font-size: 15px; }
+section.hrc-record-page input:disabled, section.hrc-record-page select:disabled, section.hrc-record-page textarea:disabled { background: var(--bg); }
+section.hrc-record-page input[type="checkbox"], section.hrc-record-page input[type="radio"] { width: 18px; height: 18px; margin: 0 6px 0 0; vertical-align: -4px; }
+section.hrc-record-page .hr-chip input[type="radio"] { width: auto; height: auto; margin: 0; }
+section.hrc-record-page ::placeholder { color: #6b6590; opacity: 1; }
+section.hrc-record-page form button:not(.hr-button) { min-height: 40px; padding: 8px 16px; font-weight: 500; }
+section.hrc-record-page td button:not(.hr-button) { min-height: 36px; padding: 6px 12px; }
+section.hrc-record-page form > button + .meta, section.hrc-record-page form > button + .muted { display: block; margin: 8px 0 0; max-width: 75ch; }
+
+/* Words and figures in a table break between words, never inside them; a wide table scrolls in its card. */
+section.hrc-record-page table { overflow-wrap: normal; }
+section.hrc-record-page td { overflow-wrap: break-word; }
+section.hrc-record-page th { white-space: normal; text-transform: none; letter-spacing: 0; }
+section.hrc-record-page tbody th { width: 34%; font-weight: 500; }
+section.hrc-record-page tbody tr:last-child th { border-bottom: 0; }
+section.hrc-record-page .pill { white-space: nowrap; }
+
+/* A form that opens on request looks like the button it is. */
+section.hrc-record-page .hr-action { margin: 16px 0 0; padding: 0; border: 0; }
+section.hrc-record-page .hr-action + .hr-action { margin-top: 10px; }
+section.hrc-record-page .hr-action > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid #b9b5cc; background: var(--card); color: var(--text); font-size: 15px; font-weight: 500; list-style: none; }
+.hr-action > summary::-webkit-details-marker { display: none; }
+.hr-action > summary::after { content: ""; flex: 0 0 auto; width: 7px; height: 7px; margin: -4px 2px 0 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.hr-action[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+section.hrc-record-page .hr-action > summary:hover { border-color: var(--accent); }
+section.hrc-record-page .hr-action[open] > summary { margin-bottom: 16px; }
+section.hrc-record-page .hr-action-main:not([open]) > summary { border-color: var(--accent); background: var(--accent); color: var(--white, #fff); }
+section.hrc-record-page .hr-action + .scroll { margin-top: 20px; }
+section.hrc-record-page td .hr-action { margin: 0 0 6px; }
+section.hrc-record-page td .hr-action > summary { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+section.hrc-record-page td .hr-action[open] { min-width: 260px; }
+
+/* The sidebar already lists these pages; the bar stays for phones, where the sidebar is behind the menu. */
+@media (min-width: 901px) {
+  section.hrc-record-page .hr-nav { display: none; }
+}
+
+/* On a phone a table row reads as a small card: the first cell is its heading, the others carry their column name. */
+@media (max-width: 640px) {
+  section.hrc-record-page .hr-nav { margin-bottom: 16px; }
+  section.hrc-record-page .hr-stack, section.hrc-record-page .hr-stack tbody, section.hrc-record-page .hr-stack tfoot, section.hrc-record-page .hr-stack tr { display: block; }
+  section.hrc-record-page .hr-stack { font-size: 15px; }
+  section.hrc-record-page .hr-stack thead { display: none; }
+  section.hrc-record-page .hr-stack tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  section.hrc-record-page .hr-stack tbody:first-of-type tr:first-child { padding-top: 0; }
+  section.hrc-record-page .hr-stack .hr-stack-title .meta { font-weight: 400; }
+  section.hrc-record-page .field.hr-half { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; }
+  section.hrc-record-page .field.hr-half label { flex: 0 0 auto; width: auto; }
+  section.hrc-record-page .hr-stack .pill { white-space: normal; }
+  section.hrc-record-page .hr-stack tr[hidden] { display: none; }
+  section.hrc-record-page .hr-stack tbody:last-child tr:last-child { border-bottom: 0; }
+  section.hrc-record-page .hr-stack td, section.hrc-record-page .hr-stack th { display: block; width: auto; min-width: 0; padding: 3px 0; border: 0; }
+  section.hrc-record-page .hr-stack .hr-stack-title { padding-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--text); }
+  section.hrc-record-page .hr-stack [data-label] { position: relative; min-height: 28px; padding-left: 124px; }
+  section.hrc-record-page .hr-stack [data-label]::before { content: attr(data-label); position: absolute; left: 0; top: 4px; width: 114px; color: var(--hr-label); font-size: 14px; font-weight: 400; }
+  section.hrc-record-page .hr-stack [data-label]:has(form, textarea, input, select, details) { padding-left: 0; }
+  section.hrc-record-page .hr-stack [data-label]:has(form, textarea, input, select, details)::before { position: static; display: block; width: auto; margin-bottom: 4px; }
+  section.hrc-record-page .hr-stack td > form:not(:has(select, textarea, input:not([type="hidden"]))) { display: inline-block; margin: 0 6px 6px 0; }
+  section.hrc-record-page .hr-stack [data-empty] { display: none; }
+  section.hrc-record-page .hr-stack td:has(> form, > button) { padding-top: 8px; }
+}
+
+/* ---------- Section bar: the pages of the People area, grouped ---------- */
+.hr-nav { display: flex; gap: 0; margin: 0 0 24px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.hr-nav-group { display: flex; flex-direction: column; flex: 0 0 auto; padding: 0 20px 0 0; margin: 0 20px 0 0; border-right: 1px solid var(--border-subtle, var(--border)); scroll-snap-align: start; }
+.hr-nav-group:last-child { border-right: 0; margin-right: 0; }
+.hr-nav-label { font-size: var(--fs-xs, 12px); font-weight: 600; color: var(--text-subtle, var(--muted)); padding: 0 0 2px; white-space: nowrap; }
+.hr-nav ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.hrc-record-page .hr-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--text-secondary, var(--muted)); font-size: var(--fs-md, 14px); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color .15s ease-out, border-color .15s ease-out; }
+.hrc-record-page .hr-nav li:first-child a { padding-left: 0; }
+.hrc-record-page .hr-nav a:hover { color: var(--text); border-bottom-color: var(--border); }
+.hrc-record-page .hr-nav a[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+.hrc-record-page .hr-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- Page head ---------- */
+.hrc-record-page .hr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin: 0 0 20px; }
+.hrc-record-page .hr-head h1 { margin: 0 0 6px; }
+.hrc-record-page .hr-head p { margin: 0; max-width: 72ch; }
+
+/* ---------- Tabs within a page ---------- */
+.hr-tablist { display: flex; align-items: stretch; gap: 0; margin: 4px 0 20px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.hr-tablist::-webkit-scrollbar { display: none; }
+.hrc-record-page .hr-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; margin-bottom: -1px; border: 1px solid transparent; border-bottom: 0; color: var(--text-secondary, var(--muted)); font-size: var(--fs-md, 14px); font-weight: 500; text-decoration: none; white-space: nowrap; background: transparent; transition: color .15s ease-out, background-color .15s ease-out; }
+.hrc-record-page .hr-tab:hover { color: var(--text); background: var(--bg); }
+.hrc-record-page .hr-tab[aria-selected="true"] { color: var(--text); font-weight: 600; background: var(--card); border-color: var(--border); }
+.hrc-record-page .hr-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hr-tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; background: var(--accent); color: var(--white, #fff); font-size: var(--fs-xs, 12px); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hr-tab-divider { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; margin: 0 4px 0 12px; padding: 0 0 0 16px; border-left: 1px solid var(--border); color: var(--text-subtle, var(--muted)); font-size: var(--fs-xs, 12px); font-weight: 600; }
+.hr-panel[hidden] { display: none; }
+.hr-panel:focus { outline: none; }
+
+/* ---------- Balances ---------- */
+.hrc-record-page .hr-balances { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 230px)); gap: 0; margin: 0 0 28px; padding: 0 1px 1px 0; }
+.hrc-record-page .hr-balance { padding: 14px 16px; border: 1px solid var(--border); margin: 0 -1px -1px 0; }
+.hrc-record-page .hr-balance dt { font-size: var(--fs-sm, 13px); font-weight: 600; color: var(--text); margin: 0 0 6px; }
+.hrc-record-page .hr-balance dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 0; }
+.hrc-record-page .hr-balance-left { font-size: 26px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.hrc-record-page .hr-balance .meta, .hrc-record-page .hr-balance .pill { flex-basis: 100%; margin: 2px 0 0; }
+.hrc-record-page .hr-balance .pill { flex-basis: auto; }
+.hr-meter { flex-basis: 100%; display: block; height: 4px; margin: 6px 0 2px; background: var(--bg-subtle, var(--bg)); }
+.hr-meter > span { display: block; height: 100%; background: var(--accent); }
+
+/* ---------- The person at the top of their HR pages: their character opens its editor in Settings ---------- */
+.hrc-record-page .hr-me { display: flex; align-items: center; gap: 14px; }
+.hr-me-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hr-me-text strong { font-size: 16px; color: var(--text); }
+.hr-me-text .muted { font-size: 14px; }
+.hr-me-text a { font-size: 14px; }
+
+/* ---------- Overview: what waits, my numbers, good to know ---------- */
+.hrc-record-page .hr-quick { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.hrc-record-page .hr-quick .hr-button:not(.hr-button-primary) { background: var(--card); }
+.hrc-record-page .hr-home { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.hrc-record-page .hr-home .card { margin: 0; }
+.hrc-record-page .hr-home-main { display: grid; gap: 20px; min-width: 0; }
+.hrc-record-page .hr-todo { margin: 0; padding: 0; list-style: none; }
+.hrc-record-page .hr-todo li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+.hrc-record-page .hr-todo li:first-child { padding-top: 4px; border-top: 0; }
+.hrc-record-page .hr-todo li:last-child { padding-bottom: 0; }
+.hr-todo-text { min-width: 0; }
+.hr-todo-text strong { display: block; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.hr-todo-detail { display: block; font-size: 14px; color: var(--text-secondary, var(--muted)); }
+.hr-todo-detail.is-red, .hr-figure-note.is-red { color: #b42318; font-weight: 600; }
+.hr-todo-detail.is-amber, .hr-figure-note.is-amber { color: #7a4b08; font-weight: 600; }
+.hr-figure-note.is-green { color: #145c32; font-weight: 600; }
+.hrc-record-page .hr-todo .hr-button { flex: 0 0 auto; min-width: 96px; }
+.hrc-record-page .hr-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0; padding: 0 1px 1px 0; }
+.hrc-record-page .hr-figures .hr-balance, .hrc-record-page .hr-figures .hr-balance dd { display: flex; }
+.hrc-record-page .hr-figures .hr-balance { flex-direction: column; }
+.hrc-record-page .hr-figures .hr-balance dd { flex: 1; align-content: flex-start; }
+.hr-figure-note { flex-basis: 100%; font-size: 14px; color: var(--text-secondary, var(--muted)); overflow-wrap: anywhere; }
+.hrc-record-page .hr-figure-link { flex-basis: 100%; align-self: flex-end; margin-top: 8px; font-size: 14px; }
+.hrc-record-page .hr-news { padding: 12px 0; border-top: 1px solid var(--border); }
+.hrc-record-page .hr-news:first-of-type { padding-top: 0; border-top: 0; }
+.hrc-record-page .hr-news:last-child { padding-bottom: 0; }
+.hrc-record-page .hr-news h3 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.hrc-record-page .hr-news p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .hrc-record-page .hr-home { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .hrc-record-page .hr-quick { display: grid; grid-template-columns: 1fr 1fr; }
+  .hrc-record-page .hr-quick .hr-button-primary { grid-column: 1 / -1; }
+  .hrc-record-page .hr-figures { grid-template-columns: 1fr 1fr; }
+  .hrc-record-page .hr-todo .hr-button { min-width: 0; }
+}
+
+/* ---------- Leave form ---------- */
+.hrc-record-page .hr-leave-form { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px 28px; align-items: start; margin: 0 0 28px; }
+.hrc-record-page .hr-leave-fields { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hrc-record-page .hr-leave-fields > .field, .hrc-record-page .hr-leave-fields > .fields { margin: 0; }
+.hrc-record-page .hr-leave-send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hrc-record-page .hr-leave-send .meta { margin: 0; }
+.hrc-record-page .fields.hr-dates { grid-template-columns: 1fr 1fr auto; align-items: end; }
+.hrc-record-page .hr-half { justify-content: flex-end; min-width: 110px; }
+.hrc-record-page .field.hr-half label { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; color: var(--text); font-size: var(--fs-md, 14px); }
+.hrc-record-page .hr-half .meta { margin: 0; }
+.hrc-record-page input[type="checkbox"], .hrc-record-page input[type="radio"] { width: auto; min-height: 0; accent-color: var(--accent); }
+.hrc-record-page .hr-half input:disabled + * { opacity: .5; }
+
+.hrc-record-page fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hrc-record-page legend { padding: 0; margin: 0 0 8px; font-size: var(--fs-sm, 13px); color: var(--muted); }
+.hr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hrc-record-page .hr-chip { position: relative; display: inline-flex; cursor: pointer; }
+.hrc-record-page .hr-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hrc-record-page .hr-chip span { display: inline-flex; align-items: baseline; gap: 8px; min-height: 38px; padding: 8px 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: var(--fs-md, 14px); transition: border-color .15s ease-out, background-color .15s ease-out; }
+.hrc-record-page .hr-chip small { font-size: var(--fs-xs, 12px); color: var(--muted); font-variant-numeric: tabular-nums; }
+.hrc-record-page .hr-chip:hover span { border-color: var(--text-subtle, var(--muted)); }
+.hrc-record-page .hr-chip input:checked + span { border-color: var(--accent); background: var(--info-bg, #f1edff); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.hrc-record-page .hr-chip input:checked + span small { color: var(--text-secondary, var(--muted)); }
+.hrc-record-page .hr-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.hrc-record-page .hr-leave-summary { position: sticky; top: 88px; padding: 16px 18px; background: var(--bg); border: 1px solid var(--border); }
+.hrc-record-page .hr-leave-summary[data-tone="bad"] { border-color: var(--warning-text); background: var(--warning); }
+.hrc-record-page .hr-leave-summary[data-tone="warn"] { border-color: #e0b25a; background: #fdf6e8; }
+.hrc-record-page .hr-summary-days { margin: 0 0 2px; display: flex; align-items: baseline; gap: 8px; }
+.hrc-record-page .hr-summary-days strong { font-size: 32px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hrc-record-page .hr-summary-days span { color: var(--text-secondary, var(--muted)); }
+.hrc-record-page .hr-summary-dates { margin: 0 0 10px; color: var(--text); font-size: var(--fs-md, 14px); }
+.hr-summary-notes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm, 13px); color: var(--text-secondary, var(--muted)); }
+.hr-summary-notes li { padding-left: 14px; position: relative; }
+.hr-summary-notes li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--text-subtle, var(--muted)); }
+.hr-summary-notes li[data-tone="ok"]::before { background: #1f8a4c; }
+.hr-summary-notes li[data-tone="warn"]::before { background: #c4831a; }
+.hr-summary-notes li[data-tone="bad"] { color: var(--warning-text); font-weight: 500; }
+.hr-summary-notes li[data-tone="bad"]::before { background: var(--warning-text); }
+.hrc-record-page [data-attachment-need] { color: var(--warning-text); font-weight: 600; }
+
+/* ---------- Searchable picker (a select made type-to-search) ---------- */
+.hr-combo { position: relative; min-width: 180px; }
+.row > .hr-combo { flex: 1 1 200px; }
+.hrc-record-page .hr-combo input { padding-right: 30px; }
+.hrc-record-page .hr-combo select { display: none !important; }
+.hr-combo::after { content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
+.hr-combo-list { position: fixed; z-index: 1000; max-height: 280px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: var(--card-bg, #fff); border: 1px solid var(--border); box-shadow: var(--shadow-dropdown, 0 12px 28px -6px rgba(13, 1, 65, .18)); font-size: var(--fs-md, 14px); color: var(--text-primary, #0d0141); }
+.hr-combo-list[hidden] { display: none; }
+.hr-combo-list li { padding: 8px 12px; cursor: pointer; }
+.hr-combo-list li[aria-selected="true"] { background: var(--info-bg, #f1edff); }
+.hr-combo-list li[data-current] { font-weight: 600; }
+.hr-combo-list li mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--teal, #5429ff); text-underline-offset: 3px; }
+.hr-combo-list .hr-combo-empty { color: var(--text-muted, #6b6590); cursor: default; }
+
+/* ---------- People list and the employee file ---------- */
+.hrc-record-page .hr-people-table tbody tr { transition: background-color .15s ease-out; }
+.hrc-record-page .hr-people-table tbody tr:hover { background: var(--bg); }
+.hrc-record-page .hr-people-table tbody tr[data-open] { background: var(--info-bg, #f1edff); }
+.hrc-record-page .hr-people-table a { font-weight: 600; }
+
+.hrc-record-page .hr-person { margin-top: 20px; padding: 20px 0 0; border-top: 2px solid var(--text); }
+.hrc-record-page .hr-person > summary { font-size: var(--fs-lg, 16px); margin: 0 0 12px; }
+.hrc-record-page .hr-person[data-chosen] > summary { list-style: none; cursor: default; }
+.hrc-record-page .hr-person[data-chosen] > summary::-webkit-details-marker { display: none; }
+.hrc-record-page .hr-file-form { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; margin: 0 0 8px; }
+.hrc-record-page .hr-file-form > fieldset, .hrc-record-page .hr-file-form > details { width: 100%; }
+.hrc-record-page .hr-file-form legend { font-size: var(--fs-md, 14px); font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.hrc-record-page .hr-file-form .fields { margin: 0; }
+.hrc-record-page .hr-leaving { margin: 0; padding: 12px 0 0; }
+.hrc-record-page .hr-leaving > summary { font-size: var(--fs-md, 14px); margin: 0 0 12px; }
+.hrc-record-page .card .hr-person h3 { margin: 32px 0 10px; }
+.hrc-record-page .hr-person form.row { margin-bottom: 8px; }
+.hrc-record-page .hr-fill-note { font-size: var(--fs-xs, 12px); color: var(--text-secondary, var(--muted)); }
+
+/* ---------- Person picker, people directory and one person's records on HR Centre ---------- */
+.hr-picker { position: relative; display: inline-flex; flex-direction: column; gap: 4px; min-width: 220px; }
+.row > .hr-picker { flex: 1 1 220px; }
+.hrc-record-page .field > .hr-picker { display: flex; width: 100%; }
+.hr-picker-list { position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; max-height: 280px; overflow-y: auto; margin: 2px 0 0; padding: 4px 0; list-style: none; background: var(--card-bg, #fff); border: 1px solid var(--border); box-shadow: var(--shadow-dropdown, 0 12px 28px -6px rgba(13, 1, 65, .18)); font-size: var(--fs-md, 14px); color: var(--text-primary, #0d0141); }
+.hr-picker-list[hidden] { display: none; }
+.hr-picker-option { display: flex; flex-direction: column; padding: 8px 12px; cursor: pointer; }
+.hr-picker-option[aria-selected="true"], .hr-picker-option:hover { background: var(--info-bg, #f1edff); }
+.hr-picker-option .meta { margin: 0; }
+.hrc-record-page .hr-find-person { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 0 0 12px; }
+.hrc-record-page .hr-find-person > input[type="search"] { flex: 0 1 320px; }
+.hrc-record-page .hr-find-person label { font-size: var(--fs-sm, 13px); color: var(--muted); }
+.hrc-record-page section.hr-person > h2 { margin: 0 0 8px; font-size: var(--fs-lg, 16px); }
+.hrc-record-page .hr-directory-filters .row { margin-top: 8px; align-items: center; gap: 12px; }
+.hrc-record-page .hr-pager { display: flex; align-items: center; gap: 16px; margin-top: 12px; font-size: var(--fs-sm, 13px); }
+
+/* ---------- Setup guide ---------- */
+.hrc-record-page .hr-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: var(--fs-md, 14px); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .15s ease-out, border-color .15s ease-out; }
+.hrc-record-page .hr-button:hover { border-color: var(--text-subtle, var(--muted)); background: var(--bg); }
+.hrc-record-page .hr-button-primary { border-color: var(--accent); background: var(--accent); color: var(--white, #fff); }
+.hrc-record-page .hr-button-primary:hover { border-color: #4319e0; background: #4319e0; }
+
+.hrc-record-page .hr-setup-track { display: grid; grid-template-columns: 7fr 6fr minmax(160px, 2fr) 9fr; gap: 16px; margin: 0 0 24px; }
+.hr-setup-blocks { display: flex; gap: 3px; }
+.hr-setup-blocks span { flex: 1 1 0; height: 14px; background: var(--card); border: 1px solid var(--border); }
+.hr-setup-blocks span[data-state="done"] { background: var(--accent); border-color: var(--accent); }
+.hr-setup-blocks span[data-state="skipped"] { background: var(--border); }
+.hr-setup-blocks span[data-here] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.hrc-record-page .hr-setup-stage p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; margin: 10px 0 0; font-size: var(--fs-sm, 13px); color: var(--text); }
+.hr-setup-stage b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.hrc-record-page .hr-setup { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.hrc-record-page .hr-setup-step { padding: 28px 32px 0; background: var(--card); border: 1px solid var(--border); }
+.hrc-record-page .hr-setup-place { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--muted); font-size: var(--fs-sm, 13px); }
+.hrc-record-page .hr-setup-step h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.hrc-record-page .hr-setup-why { margin: 0 0 24px; max-width: 62ch; font-size: var(--fs-lg, 16px); line-height: 1.5; color: var(--text-secondary, var(--muted)); }
+.hrc-record-page .hr-setup-count { max-width: 480px; margin: 0 0 24px; }
+.hrc-record-page .hr-setup-count p { margin: 0 0 8px; }
+.hrc-record-page .hr-setup-count .hr-meter { height: 8px; margin: 0; background: var(--bg); }
+.hrc-record-page .hr-setup-note { max-width: 62ch; margin: 0 0 24px; padding: 10px 14px; background: #fdf1dd; color: #7a4b08; }
+.hrc-record-page .hr-setup-how { counter-reset: how; display: grid; gap: 14px; max-width: 66ch; margin: 0 0 24px; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
+.hr-setup-how li { counter-increment: how; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+.hr-setup-how li::before { content: counter(how); display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: -1px; background: var(--info-bg, #f1edff); color: #4319e0; font-size: var(--fs-sm, 13px); font-weight: 600; }
+.hrc-record-page .hr-setup-file { display: flex; align-items: center; gap: 14px; max-width: 480px; margin: 0 0 24px; padding: 12px 16px; border: 1px dashed var(--accent); color: var(--text); text-decoration: none; transition: background-color .15s ease-out; }
+.hrc-record-page .hr-setup-file:hover { background: var(--info-bg, #f1edff); }
+.hr-setup-file svg { flex: 0 0 auto; color: var(--accent); }
+.hr-setup-file strong { display: block; font-weight: 600; }
+.hr-setup-file small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm, 13px); line-height: 1.4; }
+.hrc-record-page .hr-setup-do, .hrc-record-page .hr-setup-do form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hrc-record-page .hr-setup-do { margin: 0 0 28px; }
+.hrc-record-page .hr-setup-do form { margin: 0; }
+.hrc-record-page .hr-setup-do button { min-height: 40px; padding: 8px 16px; font-size: var(--fs-md, 14px); font-weight: 500; }
+.hrc-record-page .hr-setup-do button:hover { background: var(--bg); }
+.hrc-record-page .hr-setup-do .hr-button-primary { min-height: 44px; padding: 10px 22px; font-size: 15px; }
+.hrc-record-page .hr-setup-do .hr-button-quiet { border-color: transparent; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.hrc-record-page .hr-setup-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 -32px; border-top: 1px solid var(--border); }
+.hrc-record-page .hr-setup-turn a { display: block; padding: 14px 32px; color: var(--text); font-size: var(--fs-md, 14px); font-weight: 500; text-decoration: none; }
+.hrc-record-page .hr-setup-turn a:hover { background: var(--bg); }
+.hrc-record-page .hr-setup-turn a[rel="next"] { grid-column: 2; text-align: right; }
+.hr-setup-turn small { display: block; color: var(--muted); font-size: var(--fs-xs, 12px); font-weight: 400; }
+
+.hrc-record-page .hr-setup-list { background: var(--card); border: 1px solid var(--border); }
+.hrc-record-page .hr-setup-list details { margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.hrc-record-page .hr-setup-list details:first-child { border-top: 0; }
+.hrc-record-page .hr-setup-list summary { display: flex; justify-content: space-between; gap: 12px; padding: 13px 16px; font-size: var(--fs-md, 14px); list-style: none; }
+.hr-setup-list summary::-webkit-details-marker { display: none; }
+.hrc-record-page .hr-setup-list summary:hover { background: var(--bg); }
+.hr-setup-list summary span { font-weight: 400; color: var(--muted); font-size: var(--fs-sm, 13px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hr-setup-list ul { margin: 0; padding: 0 0 10px; list-style: none; }
+.hrc-record-page .hr-setup-list a { display: flex; align-items: flex-start; gap: 12px; padding: 9px 16px; color: var(--text); font-size: var(--fs-md, 14px); line-height: 1.35; text-decoration: none; }
+.hrc-record-page .hr-setup-list a:hover { background: var(--bg); }
+.hrc-record-page .hr-setup-list a[aria-current] { background: var(--info-bg, #f1edff); font-weight: 600; }
+.hr-setup-list svg { flex: 0 0 auto; color: #a6a2bd; }
+.hr-setup-list a[data-state="done"] svg { color: var(--accent); }
+.hr-setup-list a[data-state="done"] svg rect { fill: var(--accent); }
+.hr-setup-list a[data-state="done"] svg path { stroke: var(--white, #fff); }
+.hrc-record-page .hr-setup-list a[data-state="skipped"] { color: var(--muted); }
+
+.hrc-record-page .hr-setup-bar, .hrc-record-page .hr-setup-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.hrc-record-page .hr-setup-bar { margin: 0 0 20px; padding: 10px 10px 10px 16px; background: var(--info-bg, #f1edff); border: 1px solid #cfc3ff; }
+.hrc-record-page .hr-setup-bar p { margin: 0; }
+.hr-setup-bar p span { margin-left: 8px; color: var(--text-secondary, var(--muted)); font-size: var(--fs-sm, 13px); }
+.hrc-record-page .hr-setup-bar .hr-button { background: var(--card); }
+.hrc-record-page .hr-setup-card h2 { margin: 0 0 4px; }
+.hrc-record-page .hr-setup-card p { margin: 0; }
+
+@media (max-width: 1000px) {
+  .hrc-record-page .hr-setup { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .hrc-record-page .hr-setup-track { grid-template-columns: 1fr 1fr; }
+  .hrc-record-page .hr-setup-step { padding: 20px 16px 0; }
+  .hrc-record-page .hr-setup-turn { margin: 0 -16px; gap: 0; }
+  .hrc-record-page .hr-setup-turn a { padding: 14px 16px; }
+  .hrc-record-page .hr-setup-do > .hr-button { width: 100%; }
+  .hr-setup-bar p span { display: block; margin: 2px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hrc-record-page .hr-button, .hrc-record-page .hr-setup-file { transition: none; }
+}
+
+/* ---------- Browser surfaces ---------- */
+.hrc-record-page ::selection { background: var(--info-bg, #f1edff); color: var(--text); }
+.hrc-record-page input, .hrc-record-page textarea { caret-color: var(--accent); }
+.hrc-record-page td, .hrc-record-page .pill { font-variant-numeric: tabular-nums; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  .hrc-record-page .hr-leave-form { grid-template-columns: minmax(0, 1fr); }
+  .hrc-record-page .hr-leave-summary { position: static; }
+}
+/* Team calendar: a row a person, a column a day */
+.hr-cal-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 12px; }
+.hr-cal-period { display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg, 16px); }
+.hr-cal-period strong { min-width: 12ch; text-align: center; font-variant-numeric: tabular-nums; }
+.hrc-record-page .hr-cal-step { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--border); background: var(--card, #fff); color: var(--text); text-decoration: none; }
+.hrc-record-page .hr-cal-step:hover { background: var(--bg); }
+.hr-cal-views { display: inline-flex; border: 1px solid var(--border); }
+.hrc-record-page .hr-cal-views a { padding: 7px 16px; color: var(--text-secondary, var(--muted)); font-weight: 500; text-decoration: none; background: var(--card, #fff); }
+.hrc-record-page .hr-cal-views a + a { border-left: 1px solid var(--border); }
+.hrc-record-page .hr-cal-views a[aria-current="true"] { background: var(--accent); color: var(--white, #fff); font-weight: 600; }
+.hrc-record-page .hr-cal-step:focus-visible, .hrc-record-page .hr-cal-views a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hr-cal-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+.hr-cal-legend .hr-cal-entry { display: inline-block; margin: 0; }
+.hr-cal-scroll { max-height: 72vh; overflow: auto; border: 1px solid var(--border); }
+.hrc-record-page table.hr-cal { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; margin: 0; }
+.hrc-record-page .hr-cal th, .hrc-record-page .hr-cal td { padding: 6px; border-right: 1px solid var(--border-subtle, var(--border)); border-bottom: 1px solid var(--border-subtle, var(--border)); vertical-align: top; text-align: left; background: var(--card, #fff); }
+.hrc-record-page .hr-cal thead th { position: sticky; top: 0; z-index: 2; font-weight: 600; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.hrc-record-page .hr-cal .hr-cal-person { position: sticky; left: 0; z-index: 1; width: 170px; font-weight: 600; color: var(--text); border-right: 1px solid var(--border); overflow-wrap: anywhere; }
+.hrc-record-page .hr-cal thead .hr-cal-person { z-index: 3; }
+.hrc-record-page .hr-cal.is-week th:not(.hr-cal-person), .hrc-record-page .hr-cal.is-week td { min-width: 130px; }
+.hrc-record-page .hr-cal.is-month { min-width: 1100px; }
+.hrc-record-page .hr-cal.is-month th:not(.hr-cal-person), .hrc-record-page .hr-cal.is-month td { padding: 6px 3px; text-align: center; }
+.hrc-record-page .hr-cal.is-month thead a { display: block; color: inherit; text-decoration: none; }
+.hrc-record-page .hr-cal.is-month thead a:hover .hr-cal-date { text-decoration: underline; }
+.hrc-record-page .hr-cal.is-month thead a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hr-cal.is-month .hr-cal-entry { height: 12px; padding: 0; margin: 0 0 3px; border-left-width: 4px; }
+.hr-cal.is-month .hr-cal-entry > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hr-cal.is-month .hr-cal-entry.is-leave { background: #d97706; border-left-color: #d97706; }
+.hr-cal.is-month .hr-cal-entry.is-held { background: var(--success, #059669); }
+.hr-cal.is-month .hr-cal-entry.is-scheduled { background: var(--accent, #5429ff); }
+.hr-cal.is-month .hr-cal-entry.is-busy { background: var(--text-subtle, #a19db8); }
+.hr-cal-weekday { display: block; font-size: var(--fs-xs, 12px); color: var(--text-subtle, var(--muted)); font-weight: 600; }
+.hr-cal-date { display: block; font-variant-numeric: tabular-nums; }
+.hrc-record-page .hr-cal .is-weekend { background: var(--bg-subtle, var(--bg)); }
+.hrc-record-page .hr-cal thead .is-today { box-shadow: inset 0 -3px 0 var(--accent); }
+.hrc-record-page .hr-cal td.is-today { background: var(--info-bg, #f1edff); }
+.hr-cal-entry { display: block; margin: 0 0 4px; padding: 3px 6px; border-left: 3px solid var(--border); background: var(--bg); font-size: var(--fs-xs, 12px); line-height: 1.35; color: var(--text); overflow: hidden; }
+.hr-cal-entry:last-child { margin-bottom: 0; }
+.hr-cal-time { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 4px; }
+.hr-cal-label { font-weight: 600; overflow-wrap: anywhere; }
+.hr-cal-detail { display: block; color: var(--text-secondary, var(--muted)); overflow-wrap: anywhere; }
+.hr-cal-entry.is-leave { border-left-color: var(--warning, #d97706); background: var(--warning-bg, #fffbeb); }
+.hr-cal-entry.is-leave_waiting { border-left: 3px dashed var(--warning, #d97706); background: var(--card, #fff); outline: 1px dashed var(--warning-border, #fde68a); outline-offset: -1px; }
+.hr-cal-entry.is-held { border-left-color: var(--success, #059669); background: var(--success-bg, #ecfdf5); }
+.hr-cal-entry.is-scheduled { border-left-color: var(--accent, #5429ff); background: var(--info-bg, #f1edff); }
+.hr-cal-entry.is-busy { border-left-color: var(--text-subtle, #a19db8); background: var(--bg-subtle, #eaebf2); color: var(--text-secondary, var(--muted)); }
+.hr-cal-entry.is-busy .hr-cal-label { font-weight: 500; }
+
+/* Attendance by month: the Team calendar's grid with one marked letter a day */
+.hr-att { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; font-size: 13px; font-weight: 600; line-height: 1; color: var(--text-secondary, var(--muted)); }
+.hr-att.is-present { background: #e3f5e9; color: #145c32; }
+.hr-att.is-late, .hr-att.is-left_early, .hr-att.is-missing_out { background: #fbe3b8; color: #6b4006; }
+.hr-att.is-absent { background: #b42318; color: #fff; }
+.hr-att.is-explained, .hr-att.is-leave { background: #e2d9ff; color: #3a13c9; }
+.hr-att.is-off, .hr-att.is-not_linked, .hr-att.is-not_counted, .hr-att.is-not_employed, .hr-att.is-not_in_yet { font-weight: 400; }
+.hr-att-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 14px; color: var(--text); }
+.hr-att-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.hr-att-legend .is-off { background: var(--bg-subtle, var(--bg)); }
+.hr-att-legend .is-not_in_yet, .hr-att-legend .is-not_linked, .hr-att-legend .is-not_counted, .hr-att-legend .is-not_employed { box-shadow: inset 0 0 0 1px var(--border); }
+.hr-cal-scroll > .hrc-table-export-bar { position: sticky; left: 0; box-sizing: border-box; margin: 0; padding: 8px; }
+.hr-cal-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hrc-record-page table.hr-att-grid { width: max-content; min-width: 100%; table-layout: auto; font-size: 14px; }
+.hrc-record-page .hr-att-grid th, .hrc-record-page .hr-att-grid td { vertical-align: middle; border-right: 0; }
+.hrc-record-page .hr-att-grid thead th { padding: 8px 4px; vertical-align: bottom; font-size: 13px; }
+.hrc-record-page .hr-att-grid .hr-cal-person { width: auto; min-width: 150px; max-width: 200px; padding: 8px 12px; border-right: 1px solid var(--border); }
+.hrc-record-page .hr-att-grid .hr-att-day { min-width: 30px; padding: 4px 3px; text-align: center; }
+.hrc-record-page .hr-att-grid .hr-att-sum { min-width: 48px; padding: 4px 8px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.hrc-record-page .hr-att-grid thead .hr-att-sum { white-space: normal; max-width: 84px; }
+.hrc-record-page .hr-att-grid .hr-att-sum.is-last { border-right: 1px solid var(--border); }
+.hrc-record-page .hr-att-grid .hr-att-sum.is-first { border-left: 1px solid var(--border); }
+.hrc-record-page .hr-att-grid .hr-att-sum.is-bad { color: #b42318; }
+.hrc-record-page .hr-att-grid .hr-att-sum.is-warn { color: #7a4b08; }
+.hrc-record-page .hr-att-grid .hr-att-sum.is-zero { font-weight: 400; color: var(--text-secondary, var(--muted)); }
+.hrc-record-page .hr-att-grid tbody tr:hover :is(th, td) { background: var(--info-bg, #f1edff); }
+.hrc-record-page .hr-att-grid tbody tr:last-child :is(th, td) { border-bottom: 0; }
+
+@media (max-width: 640px) {
+  .hr-nav-group { padding-right: 12px; margin-right: 12px; }
+  .hrc-record-page .fields.hr-dates { grid-template-columns: 1fr 1fr; }
+  .hrc-record-page .hr-balances { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hrc-record-page .hr-balance { padding: 12px; }
+  .hrc-record-page .hr-half { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; }
+  .hrc-record-page .hr-tab { padding: 0 12px; }
+  .hrc-record-page .hr-att-grid .hr-cal-person { min-width: 108px; max-width: 108px; padding: 8px; }
+  .hrc-record-page .hr-att-grid .hr-att-sum { min-width: 40px; padding: 4px 5px; }
+  .hr-att-legend { gap: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hrc-record-page .hr-nav a, .hrc-record-page .hr-tab, .hrc-record-page .hr-chip span, .hrc-record-page .hr-people-table tbody tr { transition: none; }
+}
+
+/* ---------- Tables: one quiet style for every HR table ----------
+   Bigger words, a pale band that names the columns, figures lined up on the right, empty cells fading back, and a
+   search box above a long table. The calendar, attendance grid and printed letters keep their own look. */
+section.hrc-record-page table:not(.hr-cal, .sign, .blank) { font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+section.hrc-record-page table:not(.hr-cal, .sign, .blank) td .meta,
+section.hrc-record-page table:not(.hr-cal, .sign, .blank) td .muted { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--muted); }
+section.hrc-record-page table:not(.hr-cal, .sign, .blank) [data-blank] { color: #b4aecb; }
+@media (min-width: 641px) {
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > thead th { padding: 9px 14px; background: #f3f1fb; border-bottom: 1px solid #dcd7f0; color: var(--hr-label); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; vertical-align: bottom; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tbody > tr > td,
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tfoot > tr > :is(td, th) { padding: 9px 14px; border-bottom: 1px solid #ebe8f5; vertical-align: middle; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tbody > tr:last-child > td { border-bottom: 0; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tbody > tr:hover > td { background: #faf9fe; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tbody > tr > .hr-stack-title { color: var(--text); font-weight: 600; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tfoot > tr > :is(td, th) { border-top: 2px solid var(--text); color: var(--text); font-size: 15px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) .hr-num { text-align: right; white-space: nowrap; }
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tbody > tr > td.hr-num:last-child,
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > thead th.hr-num:last-child { padding-right: 16px; }
+}
+section.hrc-record-page table.hr-narrow { width: auto; min-width: min(100%, 520px); }
+section.hrc-record-page .hr-table-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; }
+section.hrc-record-page .hr-table-find input { flex: 0 1 320px; min-height: 40px; }
+section.hrc-record-page .hr-table-find span { color: var(--muted); font-size: 14px; }
+section.hrc-record-page .hr-table-find.is-in-bar { flex: 1 1 320px; margin: 0 auto 0 0; }
+/* A row of headings at the foot of a list ("Whole team  9") is its total: dark, bold and set off by a rule. */
+@media (min-width: 641px) {
+  section.hrc-record-page table:not(.hr-cal, .sign, .blank) > tbody > tr:last-child:has(> th + th) > th { padding: 9px 14px; border-top: 2px solid var(--text); border-bottom: 0; color: var(--text); font-size: 15px; font-weight: 600; }
+}
+section.hrc-record-page .hrc-table-export-bar:has(.hr-table-find) { flex-wrap: wrap; }
+
+/* Money fields (x-hr.money-input): the currency sits inside the box, the figure reads right-aligned like a ledger. */
+section.hrc-record-page .hr-money { display: inline-flex; align-items: stretch; min-width: 0; max-width: 100%; border: 1px solid #b9b5cc; background: var(--card); }
+section.hrc-record-page .hr-money:focus-within { border-color: var(--border-focus, #5429ff); box-shadow: 0 0 0 1px var(--border-focus, #5429ff); }
+section.hrc-record-page .hr-money-code { display: inline-flex; align-items: center; padding: 0 0 0 10px; color: #6b6590; font-size: 14px; font-weight: 600; white-space: nowrap; user-select: none; }
+section.hrc-record-page .hr-money input[data-money-input] { flex: 1 1 auto; width: 7.5em; min-width: 0; border: 0; background: transparent; text-align: right; font-variant-numeric: tabular-nums; outline: none; box-shadow: none; }
+section.hrc-record-page .field .hr-money { display: flex; }
+
+/* A person's own documents: the link that starts a renewal, the copies they sent, and HR's check of each. */
+section.hrc-record-page .hr-renew-due { font-weight: 600; }
+section.hrc-record-page .hr-sent { margin: 0 0 16px; padding: 0; list-style: none; }
+section.hrc-record-page .hr-sent li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid var(--border); }
+section.hrc-record-page .hr-sent li:first-child { border-top: 0; }
+section.hrc-record-page .hr-sent form { margin: 0; }
+section.hrc-record-page .hr-check { padding: 16px 0; border-top: 1px solid var(--border); }
+section.hrc-record-page .hr-check:last-child { padding-bottom: 0; }
+
+/* Getting started: a person's own steps, laid out like the setup guide with one track. */
+.hrc-record-page .hr-start-track { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.hrc-record-page .hr-setup-blocks span[data-state="waiting"] { background: #f3c06b; border-color: #f3c06b; }
+.hrc-record-page .hr-start-lines { display: grid; gap: 10px; max-width: 66ch; margin: 0 0 24px; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; }
+.hrc-record-page .hr-start-lines .pill { margin-right: 8px; }
+.hrc-record-page .hr-start-form { margin: 0 0 28px; }
+

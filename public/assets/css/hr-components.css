@@ -1,0 +1,233 @@
+/* Shared components every module uses the same way: page tabs and KPI tiles. Loaded last, after the module
+   stylesheets; selectors start at #main-content so they win over the module rules they replace. */
+
+/* Page tabs: switch between the views of one page. Filters inside a view keep their chip or segmented styles. */
+#main-content .hrc-page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border, #dcdce8);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+#main-content .hrc-page-tabs .hrc-page-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 -1px;
+    padding: 9px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-muted, #6b6590);
+    -webkit-text-fill-color: currentColor;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transform: none;
+    flex: 0 0 auto;
+}
+#main-content .hrc-page-tabs .hrc-page-tab:hover {
+    color: var(--navy, #0d0141);
+}
+#main-content .hrc-page-tabs .hrc-page-tab[aria-selected="true"],
+#main-content .hrc-page-tabs .hrc-page-tab[aria-pressed="true"] {
+    color: var(--navy, #0d0141);
+    border-bottom-color: var(--teal, #5429ff);
+    background: transparent;
+    box-shadow: none;
+}
+#main-content .hrc-page-tabs .hrc-page-tab:focus-visible {
+    outline: 2px solid var(--border-focus, #5429ff);
+    outline-offset: -2px;
+}
+
+/* Kind tabs read as section headings, not filters. */
+#main-content #view-kyc .kyc-kind-tabs {
+    gap: 8px;
+    margin: 0 0 24px;
+    border-bottom: 2px solid var(--border, #dcdce8);
+}
+#main-content #view-kyc .kyc-kind-tabs .hrc-page-tab {
+    gap: 10px;
+    margin: 0 0 -2px;
+    padding: 12px 22px 14px;
+    border-bottom: 3px solid transparent;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+#main-content #view-kyc .kyc-kind-tabs .hrc-page-tab[aria-selected="true"] {
+    border-bottom-color: var(--violet, #5429ff);
+}
+#main-content #view-kyc .kyc-kind-tabs .hrc-page-tab span {
+    margin: 0;
+    padding: 3px 9px;
+    background: var(--bg-subtle, #eaebf2);
+    color: var(--text-secondary, #4f4778);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+#main-content #view-kyc .kyc-kind-tabs .hrc-page-tab[aria-selected="true"] span {
+    background: var(--violet, #5429ff);
+    color: #ffffff;
+}
+
+/* Tablet and phone: the logo bar is the sticky chrome (hr-responsive.css), so the taller topbar scrolls with the
+   page instead of sliding under it. */
+@media (max-width: 900px) {
+    .hrc-topbar.hrc-topbar {
+        position: relative !important;
+        top: auto !important;
+    }
+}
+
+/* Sentence case (Frontend Design pass). Labels and table headers were set in tracked capitals module by module; they
+   now read as written, at 12px or more. The list is every module rule that forced capitals, minus codes, initials and
+   mode badges, which keep theirs. Inline capitals in the views are caught by the attribute rule below. */
+.hrc-label,
+.hrc-nav-drawer-title,
+.hrc-notif-mine-head,
+.hrc-record-page th,
+.hrc-user-role {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-size: max(12px, 0.75rem) !important;
+}
+#main-content [style*="text-transform:uppercase"],
+#main-content [style*="text-transform: uppercase"] {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+/* Design system, app layer. Brand tokens live in hr-critical.css; hr-portal.css repeats the old root, so
+   the values that must win are set again here. Corners are square, panels are flat on the page lavender with
+   hairlines, buttons are square and in sentence case, and the one gradient in the UI is Gradient B on accent rules. */
+:root {
+    --navy: #0d0141;
+    --text-subtle: #6b6590;
+    --bg: #eaebf2;
+    --glass-topbar-bg: #ffffff;
+    --glass-thead-bg: #f6f6fa;
+    --glass-border: #c1c0d1;
+    --glass-blur: none;
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-card: none;
+    --shadow-float: none;
+    --shadow-dropdown: 0 0 0 1px #c1c0d1;
+    --shadow-modal: none;
+}
+body, .hrc-app-container, .hrc-main { background: var(--neutral-page, #eaebf2); }
+:focus-visible { outline: 2px solid var(--focus-ring, #5429ff); outline-offset: 2px; }
+.hrc-sidebar :focus-visible { outline-color: var(--highlight, #00d0ce); }
+
+/* Headings: Asap Semibold with tight tracking, deep indigo. */
+h1, h2, h3, h4, .hrc-topbar-title {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--deep-indigo, #0d0141);
+}
+
+/* Sidebar: deep indigo; the open page sits on a navy panel with a teal marker. */
+.hrc-sidebar { background: var(--deep-indigo, #0d0141); border-right: 0; box-shadow: none; }
+.hrc-sidebar-brand { border-bottom-color: var(--neutral-body, #3f3669); }
+.hrc-sidebar-footer { background: var(--deep-indigo, #0d0141); border-top: 1px solid var(--neutral-body, #3f3669); }
+.hrc-nav-item { color: var(--neutral-lines, #c1c0d1); }
+.hrc-nav-item:hover { background: var(--logo-navy, #1c0965); color: #ffffff; transform: none; }
+.hrc-nav-item.active { background: var(--logo-navy, #1c0965); border-left: 3px solid var(--highlight, #00d0ce); color: #ffffff; box-shadow: none; }
+.hrc-user-role { color: var(--highlight, #00d0ce); }
+.hrc-sidebar .hrc-btn, .hrc-sidebar .hrc-btn-secondary {
+    background: transparent;
+    border: 1.5px solid var(--highlight, #00d0ce);
+    color: var(--highlight, #00d0ce);
+}
+
+/* Topbar: white with a hairline; the page title carries the short accent rule. */
+.hrc-topbar { background: #ffffff !important; border-bottom: 1px solid var(--neutral-lines, #c1c0d1) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.hrc-topbar-title::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 4px; background: var(--gradient-b); }
+
+/* Buttons: square, Asap Semibold, written in sentence case ("Add a person") since the Dec 2026 UI review. One solid
+   violet main action per view (hrc-btn-primary); every alternative is a violet outline (hrc-btn-secondary). */
+.hrc-btn, .hrc-btn-submit {
+    border-radius: 0 !important;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: none !important;
+}
+.hrc-btn:hover, .hrc-btn-submit:hover { transform: none !important; }
+.hrc-btn-submit {
+    background: var(--violet, #5429ff) !important;
+    border: 1.5px solid var(--violet, #5429ff) !important;
+    color: #ffffff !important;
+}
+.hrc-btn-submit:hover {
+    background: var(--brand-secondary, #2563eb) !important;
+    border-color: var(--brand-secondary, #2563eb) !important;
+}
+.hrc-btn-secondary {
+    background: transparent;
+    border: 1.5px solid var(--violet, #5429ff);
+    color: var(--violet, #5429ff);
+}
+.hrc-btn-secondary:hover {
+    background: transparent;
+    border-color: var(--brand-secondary, #2563eb);
+    color: var(--brand-secondary, #2563eb);
+}
+.hrc-btn:disabled, .hrc-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* Panels and tiles: flat white on the page lavender, hairline borders. Tiles carry a short Gradient B rule on top. */
+.hrc-modal { box-shadow: none; }
+
+/* Tabs and inputs: violet for the selected tab and the focused field. */
+.hrc-input:focus { border-color: var(--violet, #5429ff); }
+
+/* Gradients: only Gradient B on progress bars and accent rules; dark chrome is flat deep indigo, avatars flat violet. */
+body .hrc-nav-drawer { background: var(--deep-indigo, #0d0141); }
+
+/* Sidebar lockup: the white lockup, a short Gradient B rule, then the product word. Collapsed, the
+   mark stands in with the rule under it; on tablet and phone the rule drops to keep the header short. */
+.hrc-sidebar a.hrc-sidebar-brand {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+.hrc-sidebar-brand img { filter: none; }
+.hrc-sidebar-brand .hrc-brand-lockup { display: block; width: 152px; height: auto; max-height: none; }
+.hrc-sidebar-brand .hrc-brand-mark { display: none; }
+.hrc-brand-rule { display: block; width: 28px; height: 3px; background: var(--gradient-b); }
+.hrc-brand-product {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #ffffff;
+}
+@media (min-width: 901px) {
+    .hrc-sidebar-collapsed .hrc-sidebar a.hrc-sidebar-brand { align-items: center; gap: 7px; }
+    .hrc-sidebar-collapsed .hrc-sidebar-brand .hrc-brand-lockup,
+    .hrc-sidebar-collapsed .hrc-brand-product { display: none; }
+    .hrc-sidebar-collapsed .hrc-sidebar-brand .hrc-brand-mark { display: block; width: 36px; height: auto; }
+    .hrc-sidebar-collapsed .hrc-brand-rule { width: 16px; }
+}
+@media (max-width: 900px) {
+    .hrc-sidebar a.hrc-sidebar-brand { gap: 5px; justify-content: center; }
+    .hrc-sidebar-brand .hrc-brand-lockup { width: 120px; }
+    .hrc-brand-rule { display: none; }
+    .hrc-brand-product { font-size: 16px; }
+}
+

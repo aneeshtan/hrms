@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <!-- The whole suite in one process passes 500 MB. -->
+        <ini name="memory_limit" value="1G"/>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="APP_URL" value="http://localhost:8000"/>
+        <!-- Maintenance mode lives in each test process's own memory, so parallel runs never share a "down" file. -->
+        <env name="APP_MAINTENANCE_DRIVER" value="cache"/>
+        <env name="APP_MAINTENANCE_STORE" value="array"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="DB_URL" value=""/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="HR_DATA_KEYS" value="test1:base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="HR_DATA_KEY_ID" value="test1"/>
+        <env name="HR_CHECK_BREACHED_PASSWORDS" value="false"/>
+        <env name="HR_SYSTEM_ERROR_ALERTS" value="false"/>
+        <env name="HR_PERFORMANCE_LOG" value="false"/>
+        <env name="HR_STAFF_NOTICES_AFTER_RESPONSE" value="false"/>
+        <env name="HR_ATTENDANCE_COUNTS_FROM" value="2020-01-01"/>
+        <env name="HR_FX_CENTRAL_BANK_ON_DEMAND" value="false"/>
+    </php>
+</phpunit>

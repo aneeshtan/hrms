@@ -1,0 +1,379 @@
+/* Staff email theme. Inlined into every message, so only simple selectors. */
+
+/* Base */
+
+body,
+body *:not(html):not(style):not(br):not(tr):not(code) {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    position: relative;
+}
+
+body {
+    -webkit-text-size-adjust: none;
+    background-color: #f1f5f9;
+    color: #334155;
+    height: 100%;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+p,
+ul,
+ol,
+blockquote {
+    line-height: 1.5;
+    text-align: start;
+}
+
+a {
+    color: #0284c7;
+}
+
+a img {
+    border: none;
+}
+
+/* Typography */
+
+h1 {
+    color: #0f172a;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-top: 0;
+    margin-bottom: 18px;
+    text-align: start;
+}
+
+h2 {
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 0;
+    text-align: start;
+}
+
+h3 {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 0;
+    text-align: left;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6em;
+    margin-top: 0;
+    text-align: left;
+}
+
+p.sub {
+    font-size: 12px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Layout */
+
+.wrapper {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.content {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Header */
+
+.header {
+    padding: 28px 0 20px;
+    text-align: center;
+}
+
+.header a {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo {
+    border-radius: 8px;
+    height: 32px;
+    max-height: 32px;
+    vertical-align: middle;
+    width: 32px;
+}
+
+.brand {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: -0.2px;
+    padding-left: 8px;
+    vertical-align: middle;
+}
+
+/* Body */
+
+.body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+    border-top: 1px solid #f1f5f9;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.inner-body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 570px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    border-top: 4px solid #0284c7;
+    margin: 0 auto;
+    padding: 0;
+    width: 570px;
+}
+
+.inner-body a {
+    word-break: break-word;
+}
+
+.content-cell {
+    max-width: 100vw;
+    padding: 32px;
+}
+
+/* Label above the headline: what kind of email this is */
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.eyebrow-action {
+    color: #0284c7;
+}
+
+.eyebrow-info {
+    color: #475569;
+}
+
+.eyebrow-success {
+    color: #059669;
+}
+
+.eyebrow-alert {
+    color: #dc2626;
+}
+
+/* The facts needed to act */
+
+.details {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin: 4px 0 24px;
+    width: 100%;
+}
+
+.details-label {
+    border-bottom: 1px solid #f1f5f9;
+    color: #64748b;
+    font-size: 13px;
+    padding: 10px 14px;
+    vertical-align: top;
+    white-space: nowrap;
+    width: 34%;
+}
+
+.details-value {
+    border-bottom: 1px solid #f1f5f9;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+/* Why this person received it */
+
+.reason {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Subcopy */
+
+.subcopy {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+.subcopy p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Footer */
+
+.footer {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 570px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    width: 570px;
+}
+
+.footer p {
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer a {
+    color: #94a3b8;
+    text-decoration: underline;
+}
+
+/* Tables */
+
+.table table {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.table th {
+    border-bottom: 1px solid #e2e8f0;
+    margin: 0;
+    padding-bottom: 8px;
+}
+
+.table td {
+    color: #334155;
+    font-size: 15px;
+    line-height: 18px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+/* Buttons */
+
+.action {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 8px auto 24px;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+    float: unset;
+}
+
+.button {
+    -webkit-text-size-adjust: none;
+    border-radius: 8px;
+    color: #fff;
+    display: inline-block;
+    font-size: 15px;
+    font-weight: bold;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.button-blue,
+.button-primary {
+    background-color: #0284c7;
+    border-bottom: 12px solid #0284c7;
+    border-left: 28px solid #0284c7;
+    border-right: 28px solid #0284c7;
+    border-top: 12px solid #0284c7;
+}
+
+.button-green,
+.button-success {
+    background-color: #059669;
+    border-bottom: 12px solid #059669;
+    border-left: 28px solid #059669;
+    border-right: 28px solid #059669;
+    border-top: 12px solid #059669;
+}
+
+.button-red,
+.button-error {
+    background-color: #dc2626;
+    border-bottom: 12px solid #dc2626;
+    border-left: 28px solid #dc2626;
+    border-right: 28px solid #dc2626;
+    border-top: 12px solid #dc2626;
+}
+
+/* The other person's note */
+
+.panel {
+    border-left: #0284c7 solid 4px;
+    margin: 0 0 24px;
+}
+
+.panel-content {
+    background-color: #f0f9ff;
+    color: #334155;
+    padding: 14px 16px;
+}
+
+.panel-content p {
+    color: #334155;
+    font-size: 14px;
+}
+
+.panel-item {
+    padding: 0;
+}
+
+.panel-item p:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Utilities */
+
+.break-all {
+    word-break: break-all;
+}

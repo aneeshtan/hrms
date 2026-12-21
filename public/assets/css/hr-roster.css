@@ -1,0 +1,35 @@
+/* ==========================================================================
+   HR Attendance: shift colours on the roster and "My shifts", the roster grid, and the clock-in button.
+   ========================================================================== */
+
+/* ---------- Shift colours (App\Models\HrShift::COLOURS) ---------- */
+.shift-tag { display: inline-block; padding: 2px 8px; border: 1px solid var(--border); border-left-width: 4px; font-size: var(--fs-xs, 12px); font-weight: 600; white-space: nowrap; }
+.shift-blue { border-left-color: #5429ff; background: #f1edff; }
+.shift-green { border-left-color: #10b981; background: #ecfdf5; }
+.shift-amber { border-left-color: #f59e0b; background: #fffbeb; }
+.shift-purple { border-left-color: #8b5cf6; background: #f5f3ff; }
+.shift-teal { border-left-color: #0d9488; background: #f0fdfa; }
+.shift-red { border-left-color: #ef4444; background: #fef2f2; }
+.shift-gray { border-left-color: #a19db8; background: #f6f6fa; }
+.shift-off { border-left-color: #c1c0d1; background: transparent; color: var(--text-muted); }
+.shift-general { border-left-color: #dcdce8; background: transparent; color: var(--text-secondary); }
+
+/* ---------- Roster grid ---------- */
+.roster-grid td, .roster-grid th { min-width: 148px; vertical-align: top; }
+.roster-grid th:first-child, .roster-grid td:first-child { min-width: 160px; }
+.roster-grid select { width: 100%; min-width: 110px; }
+.roster-grid .roster-draft { outline: 2px dashed #f59e0b; outline-offset: -2px; }
+.roster-grid .roster-weekend { background: var(--slate-50, #f6f6fa); }
+.roster-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.roster-week { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+
+/* ---------- My shifts ---------- */
+.my-shifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.my-shifts li { padding: 6px 8px; border: 1px solid var(--border); }
+.my-shifts .meta { display: block; }
+
+/* ---------- Clock-in ---------- */
+.clock-button { min-width: 200px; min-height: 52px; font-size: var(--fs-lg, 16px); }
+.clock-status { margin-top: 8px; }
+.clock-status.is-error { color: var(--danger, #dc2626); }
+.clock-status.is-ok { color: var(--success, #059669); }

@@ -1,0 +1,112 @@
+/* The shell (components/layouts/hr-shell). The sidebar, topbar and drawer are the portal's own styles
+   (hr-critical, hr-portal, hr-topbar-layout, hr-responsive, hr-components); this sheet adds only what the portal
+   does not have: a text logo for a brand without one, and the person's menu in the topbar. Brand colours come from the
+   custom properties the layout sets after the style sheets (App\Branding\Branding::cssVariables). */
+.hr-shell .hrc-topbar-actions { display: flex; align-items: center; gap: 12px; }
+.hr-shell-wordmark { color: var(--hr-side-ink, #ffffff); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hr-shell-user { position: relative; }
+.hr-shell-user > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px 4px 4px; border: 1px solid var(--neutral-lines, #c1c0d1); background: var(--white, #ffffff); color: var(--text-primary, #0d0141); font-size: var(--fs-sm, 13px); font-weight: 600; list-style: none; cursor: pointer; }
+.hr-shell-user > summary::-webkit-details-marker { display: none; }
+.hr-shell-user > summary:hover { border-color: var(--violet, #5429ff); }
+.hr-shell-initials { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: var(--violet, #5429ff); color: var(--brand-on-primary, #ffffff); font-weight: 700; }
+.hr-shell-user-name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hr-shell-user-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 1000; display: flex; flex-direction: column; min-width: 200px; padding: 8px 0; border: 1px solid var(--neutral-lines, #c1c0d1); background: var(--white, #ffffff); }
+.hr-shell-user-menu a, .hr-shell-user-menu button { display: block; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--text-primary, #0d0141); font: inherit; font-size: var(--fs-sm, 13px); text-align: left; text-decoration: none; cursor: pointer; }
+.hr-shell-user-menu a:hover, .hr-shell-user-menu button:hover { background: var(--slate-50, #f6f6fa); color: var(--violet, #5429ff); }
+.hr-shell-user-menu form { margin: 0; border-top: 1px solid var(--slate-100, #eaebf2); }
+.hr-shell-user-role { margin: 0 0 4px; padding: 4px 16px 8px; border-bottom: 1px solid var(--slate-100, #eaebf2); color: var(--text-muted, #6b6590); font-size: var(--fs-xs, 12px); }
+
+@media (max-width: 900px) {
+    .hr-shell-user-name { display: none; }
+    .hr-shell-user > summary { padding-right: 4px; }
+}
+
+/* The HRMS demo's strip across the top: who the visitor is signed in as, and the way to switch. */
+.hr-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 8px 20px; background: color-mix(in srgb, var(--violet, #5429ff) 8%, #ffffff); border-bottom: 1px solid color-mix(in srgb, var(--violet, #5429ff) 24%, #ffffff); color: var(--slate-800, #1c2b26); font-size: var(--fs-sm, 13px); line-height: 1.4; }
+.hr-demo-bar a { color: inherit; font-weight: 600; white-space: nowrap; }
+
+/* ── Its own look: ink neutrals and one accent ──────────────────────────────────────────────────────────
+   The portal's sheets tint every neutral violet and give the sidebar five colours of its own (a navy head, a violet
+   bar, a red count, an orange role and button). Here the neutrals are a cool ink ramp that sits under any brand, the
+   sidebar is one surface (the brand's "sidebar" colour), and one accent does every job: the brand's primary on light
+   surfaces, its "accent" on the sidebar. Red is left to errors. Set on the body, so the brand's own tokens, set on
+   :root by App\Branding\Branding::cssVariables, still come through. The sidebar's text is mixed from its own colour
+   and an ink: white on a dark sidebar, the darkest neutral on a light one (body.hr-side-light, which the layout adds
+   when the brand's sidebar colour is light). */
+body.hr-shell {
+    --slate-900: #0f1f1a; --slate-800: #1c2b26; --slate-700: #33423d; --slate-600: #47554f; --slate-500: #5e6b66;
+    --slate-400: #94a09b; --slate-300: #c5ccc6; --slate-200: #dfe3de; --slate-100: #edf0ec; --slate-50: #f6f7f5;
+    --text: var(--slate-900); --text-primary: var(--slate-900); --text-secondary: var(--slate-600);
+    --text-muted: var(--slate-500); --text-subtle: var(--slate-500);
+    --neutral-body: var(--slate-700); --neutral-secondary: #6e7a75; --neutral-lines: var(--slate-300); --neutral-page: #eff1ee;
+    --bg: #eff1ee; --bg-subtle: #eff1ee; --border: var(--slate-200); --border-subtle: var(--slate-100);
+    --glass-border: var(--slate-300); --glass-thead-bg: var(--slate-50); --shadow-dropdown: 0 0 0 1px var(--slate-300);
+    --info-bg: color-mix(in srgb, var(--violet, #5429ff) 7%, #ffffff); --info-border: color-mix(in srgb, var(--violet, #5429ff) 28%, #ffffff);
+    --purple-bg: var(--info-bg); --purple-border: var(--info-border);
+    --hr-side: var(--brand-sidebar, #0f1f1a);
+    --hr-side-active: var(--brand-sidebar-active, color-mix(in srgb, var(--hr-side-ink) 10%, var(--hr-side)));
+    --navy: var(--slate-900); --deep-indigo: var(--slate-900); --logo-navy: var(--slate-800);
+    --hr-side-on: var(--highlight, #7fd6b8);
+    --hr-side-ink: #ffffff;
+    --hr-side-on-text: var(--hr-side);
+    --hr-side-text: color-mix(in srgb, var(--hr-side-ink) 74%, var(--hr-side));
+    --hr-side-quiet: color-mix(in srgb, var(--hr-side-ink) 52%, var(--hr-side));
+    --hr-side-line: color-mix(in srgb, var(--hr-side-ink) 13%, var(--hr-side));
+    background: var(--bg); color: var(--text-primary);
+}
+body.hr-shell.hr-side-light {
+    --hr-side-ink: var(--slate-900); --hr-side-on-text: #ffffff;
+    --hr-side-text: color-mix(in srgb, var(--hr-side-ink) 82%, var(--hr-side));
+    --hr-side-quiet: color-mix(in srgb, var(--hr-side-ink) 66%, var(--hr-side));
+}
+.hr-shell ::selection { background: color-mix(in srgb, var(--violet, #5429ff) 22%, #ffffff); color: var(--slate-900); }
+.hr-shell .hrc-app-container { background: var(--bg); }
+
+body.hr-shell .hrc-sidebar, body.hr-shell .hrc-nav-drawer, body.hr-shell .hrc-sidebar-footer { background: var(--hr-side) !important; }
+.hr-shell .hrc-sidebar ::selection { background: var(--hr-side-on); color: var(--hr-side-on-text); }
+.hr-side-light .hrc-sidebar { border-right: 1px solid var(--hr-side-line); }
+.hr-shell .hrc-brand-product, .hr-shell .hrc-user-name { color: var(--hr-side-ink); }
+.hr-side-light .hrc-sidebar-brand img.hr-shell-on-dark { filter: brightness(0); opacity: .86; }
+.hr-shell .hrc-sidebar-brand { border-bottom-color: var(--hr-side-line); }
+.hr-shell .hrc-sidebar-footer { border-top: 1px solid var(--hr-side-line); }
+.hr-shell .hrc-brand-rule { background: var(--hr-side-on); }
+.hr-shell .hrc-sidebar-toggle { border-color: var(--hr-side-line); color: var(--hr-side-text); }
+.hr-shell .hrc-sidebar-toggle:hover { border-color: var(--hr-side-quiet); color: var(--hr-side-ink); }
+.hr-shell .hrc-nav-section-title { color: var(--hr-side-quiet); }
+body.hr-shell .hrc-nav-item { border-left-color: transparent !important; color: var(--hr-side-text) !important; }
+.hr-shell .hrc-nav-item svg { color: inherit; }
+body.hr-shell .hrc-nav-item:hover { background: color-mix(in srgb, var(--hr-side-ink) 6%, var(--hr-side)) !important; color: var(--hr-side-ink) !important; }
+body.hr-shell .hrc-nav-item.active { background: var(--hr-side-active) !important; color: var(--hr-side-ink) !important; }
+.hr-shell .hrc-nav-item.active svg { color: var(--hr-side-on) !important; }
+.hr-shell .hrc-nav-count { background: var(--hr-side-on); color: var(--hr-side-on-text); font-variant-numeric: tabular-nums; }
+.hr-shell .hrc-user-role { color: var(--hr-side-quiet); }
+.hr-shell .hrc-sidebar-exit { border-color: var(--hr-side-line); color: var(--hr-side-text); background: transparent; }
+.hr-shell .hrc-sidebar-exit:hover { border-color: var(--hr-side-on); color: var(--hr-side-ink); background: transparent; }
+.hr-shell .hrc-sidebar :focus-visible { outline: 2px solid var(--hr-side-on) !important; outline-offset: 2px; }
+.hr-shell .hrc-main :focus-visible, .hr-shell .hrc-topbar :focus-visible { outline-color: var(--violet, #5429ff) !important; }
+.hr-shell .hrc-sidebar { scrollbar-color: var(--hr-side-line) transparent; }
+body.hr-shell .hrc-notif-badge { background: var(--violet, #5429ff) !important; color: var(--brand-on-primary, #ffffff) !important; font-variant-numeric: tabular-nums; }
+body.hr-shell .hrc-mobile-menu { border-color: var(--hr-side-line) !important; background: transparent !important; color: var(--hr-side-ink) !important; }
+body.hr-shell .hrc-nav-drawer-title, body.hr-shell .hrc-nav-drawer-close { color: var(--hr-side-ink) !important; }
+body.hr-shell .hrc-nav-drawer-head { border-bottom-color: var(--hr-side-line) !important; }
+
+/* ── Larger type on the way-finding: the sidebar menu and the tabs ──────────────────────────────────────────────────
+   One step up from the portal's sizes, with rows tall enough to keep the same air around the words. */
+body.hr-shell .hrc-nav-item { min-height: 44px; padding-block: 10px; font-size: 16px; line-height: 1.4; }
+body.hr-shell .hrc-nav-label { font-size: 16px; line-height: 1.4; }
+body.hr-shell .hrc-nav-item svg { width: 21px; height: 21px; }
+body.hr-shell .hrc-nav-section-title { font-size: 14px; }
+body.hr-shell .hrc-nav-count { min-width: 22px; height: 22px; font-size: 13px; line-height: 22px; }
+body.hr-shell .hrc-user-name { font-size: 15px; }
+body.hr-shell .hrc-user-role { font-size: 13px; }
+body.hr-shell .hrc-sidebar-exit { font-size: 13px; padding: 6px 10px; }
+body.hr-shell .hrc-record-page .hr-tab { min-height: 48px; font-size: 16px; }
+body.hr-shell .hrc-record-page .hr-nav a { min-height: 44px; font-size: 16px; }
+body.hr-shell .hr-tab-count { font-size: 13px; }
+body.hr-shell #main-content .hrc-page-tabs .hrc-page-tab { padding: 11px 16px; font-size: 16px; }
+
+/* The guide link in the header, beside the bell. */
+body.hr-shell .hr-shell-guide { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--border, #c5ccc6); background: var(--surface, #fff); color: var(--slate-900, #0f1f1a); font-size: 15px; font-weight: 600; text-decoration: none; }
+body.hr-shell .hr-shell-guide:hover, body.hr-shell .hr-shell-guide[aria-current="page"] { border-color: var(--primary, #08805e); color: var(--primary, #08805e); }
+@media (max-width: 640px) { body.hr-shell .hr-shell-guide span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } body.hr-shell .hr-shell-guide { padding: 0 10px; } }

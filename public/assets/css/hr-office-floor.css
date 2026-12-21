@@ -1,0 +1,2458 @@
+/* Live office: a pixel picture of the Team page's floor plan. Square corners, flat colour, brand palette. */
+
+.hrc-lo[hidden],
+.hrc-lo [hidden] {
+  display: none !important;
+}
+
+/*
+ * Floors, drawn as small pixel tiles: carpet tiles laid with the grain turned on every other tile in the open office,
+ * wooden planks in the private offices, patterned carpet in meeting rooms, vinyl in the pantry and a raised access
+ * floor in service rooms.
+ */
+.hrc-lo {
+  color: #0d0141;
+  --lo-floor-carpet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' shape-rendering='crispEdges'%3E%3Cdefs%3E%3Cpattern id='h' width='4' height='4' patternUnits='userSpaceOnUse'%3E%3Crect x='0' y='1' width='4' height='1' fill='%23d3d6e2'/%3E%3C/pattern%3E%3Cpattern id='v' width='4' height='4' patternUnits='userSpaceOnUse'%3E%3Crect x='1' y='0' width='1' height='4' fill='%23d3d6e2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='0' y='0' width='80' height='80' fill='%23dde0ea'/%3E%3Crect width='40' height='40' fill='url(%23h)'/%3E%3Crect x='40' y='40' width='40' height='40' fill='url(%23h)'/%3E%3Crect x='40' width='40' height='40' fill='url(%23v)'/%3E%3Crect y='40' width='40' height='40' fill='url(%23v)'/%3E%3Crect x='40' y='0' width='40' height='40' fill='rgba(255,255,255,.25)'/%3E%3Crect x='0' y='40' width='40' height='40' fill='rgba(255,255,255,.25)'/%3E%3Crect x='0' y='0' width='80' height='1' fill='%23c7cad8'/%3E%3Crect x='0' y='40' width='80' height='1' fill='%23c7cad8'/%3E%3Crect x='0' y='0' width='1' height='80' fill='%23c7cad8'/%3E%3Crect x='40' y='0' width='1' height='80' fill='%23c7cad8'/%3E%3Crect x='13' y='22' width='1' height='1' fill='%23bfc2d2'/%3E%3Crect x='57' y='9' width='1' height='1' fill='%23f2f3f8'/%3E%3Crect x='66' y='51' width='1' height='1' fill='%23bfc2d2'/%3E%3Crect x='25' y='63' width='1' height='1' fill='%23f2f3f8'/%3E%3Crect x='31' y='7' width='1' height='1' fill='%23f2f3f8'/%3E%3Crect x='71' y='29' width='1' height='1' fill='%23c4c7d6'/%3E%3C/svg%3E");
+  --lo-floor-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='120' height='24' fill='%23dcb88c'/%3E%3Crect x='0' y='0' width='50' height='12' fill='%23d4ad80'/%3E%3Crect x='50' y='0' width='40' height='12' fill='%23e2c197'/%3E%3Crect x='20' y='12' width='50' height='12' fill='%23e0be93'/%3E%3Crect x='70' y='12' width='50' height='12' fill='%23d6b085'/%3E%3Crect x='6' y='4' width='14' height='1' fill='%23c59c70'/%3E%3Crect x='28' y='8' width='10' height='1' fill='%23cba377'/%3E%3Crect x='58' y='6' width='18' height='1' fill='%23cda67b'/%3E%3Crect x='96' y='3' width='12' height='1' fill='%23c99f73'/%3E%3Crect x='26' y='16' width='16' height='1' fill='%23c79e72'/%3E%3Crect x='52' y='20' width='10' height='1' fill='%23cba377'/%3E%3Crect x='80' y='18' width='22' height='1' fill='%23c59c70'/%3E%3Crect x='4' y='19' width='8' height='1' fill='%23cba377'/%3E%3Crect x='0' y='11' width='120' height='1' fill='%23b3895e'/%3E%3Crect x='0' y='23' width='120' height='1' fill='%23b3895e'/%3E%3Crect x='50' y='0' width='1' height='11' fill='%23b3895e'/%3E%3Crect x='90' y='0' width='1' height='11' fill='%23b3895e'/%3E%3Crect x='20' y='12' width='1' height='11' fill='%23b3895e'/%3E%3Crect x='70' y='12' width='1' height='11' fill='%23b3895e'/%3E%3Crect x='0' y='0' width='120' height='1' fill='rgba(255,255,255,.18)'/%3E%3Crect x='0' y='12' width='120' height='1' fill='rgba(255,255,255,.18)'/%3E%3C/svg%3E");
+  --lo-floor-meeting: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='24' height='24' fill='%23d9d3f0'/%3E%3Crect x='11' y='8' width='2' height='1' fill='%23c6bde6'/%3E%3Crect x='9' y='10' width='6' height='1' fill='%23c6bde6'/%3E%3Crect x='11' y='10' width='2' height='1' fill='%23b9aee0'/%3E%3Crect x='9' y='12' width='6' height='1' fill='%23c6bde6'/%3E%3Crect x='11' y='14' width='2' height='1' fill='%23c6bde6'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23c6bde6'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23c6bde6'/%3E%3Crect x='10' y='13' width='1' height='1' fill='%23c6bde6'/%3E%3Crect x='13' y='13' width='1' height='1' fill='%23c6bde6'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23e6e1f6'/%3E%3Crect x='23' y='23' width='1' height='1' fill='%23cfc8ec'/%3E%3C/svg%3E");
+  --lo-floor-pantry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='40' height='40' fill='%23f1ede2'/%3E%3Crect x='20' y='0' width='20' height='20' fill='%23e0d9c8'/%3E%3Crect x='0' y='20' width='20' height='20' fill='%23e0d9c8'/%3E%3Crect x='0' y='0' width='40' height='1' fill='%23cfc7b3'/%3E%3Crect x='0' y='20' width='40' height='1' fill='%23cfc7b3'/%3E%3Crect x='0' y='0' width='1' height='40' fill='%23cfc7b3'/%3E%3Crect x='20' y='0' width='1' height='40' fill='%23cfc7b3'/%3E%3Crect x='3' y='3' width='4' height='1' fill='%23fbf9f3'/%3E%3Crect x='23' y='23' width='4' height='1' fill='%23ece6d6'/%3E%3C/svg%3E");
+  --lo-floor-service: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='30' height='30' fill='%23d3d7e4'/%3E%3Crect x='0' y='0' width='30' height='1' fill='%23e3e6ef'/%3E%3Crect x='0' y='0' width='1' height='30' fill='%23e3e6ef'/%3E%3Crect x='0' y='29' width='30' height='1' fill='%23b6bbcc'/%3E%3Crect x='29' y='0' width='1' height='30' fill='%23b6bbcc'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23a3a9bd'/%3E%3Crect x='26' y='3' width='1' height='1' fill='%23a3a9bd'/%3E%3Crect x='3' y='26' width='1' height='1' fill='%23a3a9bd'/%3E%3Crect x='26' y='26' width='1' height='1' fill='%23a3a9bd'/%3E%3C/svg%3E");
+}
+
+.hrc-lo.is-record .hrc-lo-stage-wrap {
+  border-style: dashed;
+  filter: saturate(0.6);
+}
+
+/* Which day is on show: today live, or a past day as a record. */
+.hrc-lo-day {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.hrc-lo-day strong {
+  min-width: 250px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.hrc-lo-day button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #c1c0d1;
+  background: #ffffff;
+  color: #0d0141;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hrc-lo-day button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hrc-lo-day .hrc-lo-day-today {
+  border-color: #5429ff;
+  background: #5429ff;
+  color: #ffffff;
+}
+
+.hrc-lo-day .hrc-lo-replay {
+  border-color: #0d0141;
+  background: #0d0141;
+  color: #ffd23f;
+}
+
+.hrc-lo-day .hrc-lo-replay[aria-pressed="true"] {
+  background: #ffd23f;
+  color: #0d0141;
+}
+
+.hrc-lo.is-replaying .hrc-lo-clock {
+  color: #ffd23f;
+}
+
+/* A number on the move. */
+.hrc-lo .is-changing {
+  color: #5429ff;
+}
+
+/* The flag on its pole. */
+
+.hrc-lo-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+
+.hrc-lo-tile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #dcdce8);
+  background: #ffffff;
+}
+
+.hrc-lo-tile.is-minor {
+  background: transparent;
+  opacity: 0.75;
+}
+
+.hrc-lo-tile small {
+  display: none;
+  flex-basis: 100%;
+}
+
+.hrc-lo-tiles.is-open .hrc-lo-tile small {
+  display: block;
+}
+
+.hrc-lo-tile-label {
+  color: #6b6590;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hrc-lo-tile strong {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* Three short lists under the office. */
+.hrc-lo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.hrc-lo-card {
+  padding: 14px;
+  border: 1px solid var(--border, #dcdce8);
+  border-top: 4px solid #3f3669;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.hrc-lo-card.is-alarm {
+  border-top-color: #c11f1f;
+}
+
+.hrc-lo-card h3 {
+  margin: 0 0 6px;
+  color: #0d0141;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hrc-lo-card h3 + h3,
+.hrc-lo-card ul + h3,
+.hrc-lo-card p + h3 {
+  margin-top: 14px;
+}
+
+.hrc-lo-card-sum {
+  margin: 0 0 6px;
+  color: #6b6590;
+}
+
+.hrc-lo-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hrc-lo-rows li {
+  border-left: 4px solid #dcdce8;
+}
+
+.hrc-lo-rows li + li {
+  margin-top: 4px;
+}
+
+.hrc-lo-rows li.is-urgent {
+  border-left-color: #c11f1f;
+}
+
+.hrc-lo-rows li.is-warn {
+  border-left-color: #f2a51e;
+}
+
+.hrc-lo-rows li > * {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.hrc-lo-rows button {
+  cursor: pointer;
+}
+
+.hrc-lo-rows button:hover {
+  background: #eaebf2;
+}
+
+.hrc-lo-rows span {
+  color: #6b6590;
+  font-size: 12px;
+}
+
+.hrc-lo-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 12px;
+  align-items: start;
+}
+
+.hrc-lo-stage-wrap {
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+  border: 1px solid #3f3669;
+  background: #eaebf2;
+}
+
+.hrc-lo-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  background: #dde0ea var(--lo-floor-carpet);
+  image-rendering: pixelated;
+}
+
+/*
+ * The 3D view: the floor leans back (the script sets the stage's transform) and the people, the back wall and its
+ * windows stand up off it, so the office reads like a room seen from a slight angle.
+ */
+.hrc-lo:not(.is-flat) .hrc-lo-stage-wrap {
+  background: linear-gradient(#cfd0de, #eaebf2 60%);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-stage {
+  transform-style: preserve-3d;
+  box-shadow: 0 18px 30px rgb(13 1 65 / 22%);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-figure {
+  transform: rotateZ(calc(-1 * var(--lo-turn, 0deg))) rotateX(calc(-1 * var(--lo-tilt, 30deg)));
+  transform-origin: 50% 100%;
+}
+
+/*
+ * Depth in the 3D view. Desks and furniture lift to their own height (--lo-rise), and a block under each gives it a
+ * front and sides; room walls are low blocks with a lid. The back wall stands straight up with its windows.
+ */
+.hrc-lo-solid {
+  display: none;
+  pointer-events: none;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid {
+  display: block;
+  transform-style: preserve-3d;
+  --lo-top: #3f3669;
+  --lo-face: #6b6394;
+  --lo-side: #554c80;
+}
+
+.hrc-lo-solid > i {
+  position: absolute;
+  background: var(--lo-face);
+}
+
+.hrc-lo-solid > .is-lid {
+  inset: 0;
+  background: var(--lo-top);
+  transform: translateZ(var(--lo-height));
+}
+
+.hrc-lo-solid > .is-front {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--lo-height);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+
+.hrc-lo-solid > .is-left,
+.hrc-lo-solid > .is-right {
+  top: 0;
+  width: var(--lo-height);
+  height: 100%;
+  background: var(--lo-side);
+}
+
+.hrc-lo-solid > .is-left {
+  right: 100%;
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+
+.hrc-lo-solid > .is-right {
+  left: 100%;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-desk {
+  --lo-face: #d9dae6;
+  --lo-side: #c1c0d1;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-table,
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-other {
+  --lo-face: #8a6036;
+  --lo-side: #74502c;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-sofa {
+  --lo-face: #aea7dc;
+  --lo-side: #9890cc;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-storage {
+  --lo-face: repeating-linear-gradient(90deg, #c1c0d1 0 18px, #807b9d 18px 20px);
+  --lo-side: #a9a7bf;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-counter {
+  --lo-face: #e4e5ee;
+  --lo-side: #c1c0d1;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-desk {
+  transform: translateZ(9px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-fixture {
+  transform: translateZ(var(--lo-rise, 0px));
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-fixture.is-plant {
+  transform: rotateZ(calc(-1 * var(--lo-turn, 0deg))) rotateX(calc(-1 * var(--lo-tilt, 30deg)));
+  transform-origin: 50% 100%;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-wall {
+  transform: rotateX(-90deg);
+  transform-origin: 50% 100%;
+}
+
+/* What floats over a head (badge, brr, chat and mood marks) comes forward, so a wall behind never cuts across it. */
+.hrc-lo:not(.is-flat) .hrc-lo-figure {
+  transform-style: preserve-3d;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-badge,
+.hrc-lo:not(.is-flat) .hrc-lo-brr,
+.hrc-lo:not(.is-flat) .hrc-lo-figure::before,
+.hrc-lo:not(.is-flat) .hrc-lo-figure::after {
+  transform: translateZ(26px);
+}
+
+/* Name plates stand up like desk signs in front of their person. Room names are lifted by the script. */
+.hrc-lo:not(.is-flat) .hrc-lo-plate {
+  transform: rotateZ(calc(-1 * var(--lo-turn, 0deg))) rotateX(calc(-1 * var(--lo-tilt, 30deg))) translateZ(20px);
+  transform-origin: 50% 100%;
+}
+
+.hrc-lo-tilt {
+  margin-left: auto;
+}
+
+.hrc-lo-stage > *,
+.hrc-lo-wall > * {
+  position: absolute;
+}
+
+.hrc-lo-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #3f3669;
+  background: #ffffff;
+  font-size: 13px;
+  transform: translate(-50%, -50%);
+}
+
+/* Top wall: windows, the air conditioning and the clock. */
+.hrc-lo-wall {
+  border-bottom: 4px solid #3f3669;
+  background: #c1c0d1;
+}
+
+.hrc-lo-window {
+  border: 3px solid #3f3669;
+  background: linear-gradient(90deg, #8fd3ff 0 48%, #3f3669 48% 52%, #8fd3ff 52%);
+}
+
+.hrc-lo-window.is-night {
+  background: linear-gradient(90deg, #1c0965 0 48%, #3f3669 48% 52%, #1c0965 52%);
+}
+
+.hrc-lo-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #3f3669;
+  background: #0d0141;
+  color: #00d0ce;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hrc-lo-clock {
+  color: #ffd678;
+  font-size: 13px;
+}
+
+.hrc-lo-vent {
+  display: flex;
+  justify-content: space-around;
+  border: 2px solid #3f3669;
+  background: #ffffff;
+}
+
+.hrc-lo-vent i {
+  width: 3px;
+  height: 10px;
+  margin-top: 12px;
+  background: #8fd3ff;
+  animation: hrc-lo-cold 1.6s steps(4) infinite;
+}
+
+.hrc-lo-vent i:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.hrc-lo-vent i:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes hrc-lo-cold {
+  from { opacity: 0.9; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(14px); }
+}
+
+.hrc-lo-sun {
+  background: #ffe9a8;
+  pointer-events: none;
+  transition: opacity 2s linear;
+}
+
+.hrc-lo-dusk {
+  background: #0d0141;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s linear;
+}
+
+/* Rooms and furniture from the saved plan. */
+.hrc-lo-room {
+  border: 4px solid #3f3669;
+  background: #e4e6ee var(--lo-floor-carpet);
+  box-shadow: inset 0 0 0 2px rgb(13 1 65 / 12%), inset 0 6px 0 rgb(13 1 65 / 8%);
+}
+
+.hrc-lo-room.is-office {
+  background: #dcb88c var(--lo-floor-wood);
+}
+
+.hrc-lo-room.is-meeting {
+  background: #d9d3f0 var(--lo-floor-meeting);
+}
+
+.hrc-lo-room.is-service {
+  background: #d3d7e4 var(--lo-floor-service);
+}
+
+.hrc-lo-room.is-pantry {
+  background: #f1ede2 var(--lo-floor-pantry);
+}
+
+/* A doorway: a gap in the wall with a mat across it. */
+.hrc-lo-door {
+  background: #eeeef6;
+  box-shadow: inset 0 0 0 1px #c1c0d1;
+}
+
+.hrc-lo-room.is-zone {
+  border-style: dashed;
+  border-width: 2px;
+  background: transparent;
+}
+
+/* Toilets: tiles, two cubicles with a hall between them, a basin, a duck and a wet-floor sign. Decoration only. */
+.hrc-lo-room.is-toilets {
+  background: repeating-conic-gradient(#d6f0ef 0 25%, #ffffff 0 50%) 0 0 / 20px 20px;
+}
+
+.hrc-lo-room.is-toilets > * {
+  position: absolute;
+}
+
+.hrc-lo-hall {
+  background: #f3f4f8;
+  border-left: 2px solid #d4d3e2;
+  border-right: 2px solid #d4d3e2;
+}
+
+.hrc-lo-stall {
+  border: 3px solid #807b9d;
+  border-bottom: 0;
+  background: #eaebf2;
+}
+
+/* The door: shut while engaged, swung open while vacant. */
+.hrc-lo-stall i {
+  position: absolute;
+  inset: 4px 2px 0 2px;
+  background: #c1c0d1;
+  box-shadow: inset -3px 0 0 #807b9d;
+  transform-origin: 0 50%;
+  animation: hrc-lo-door var(--lo-turn, 50s) steps(1) var(--lo-from, 0s) infinite;
+}
+
+.hrc-lo-stall b {
+  position: absolute;
+  top: 45%;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #0d0141;
+  background: #39c46a;
+  animation: hrc-lo-lock var(--lo-turn, 50s) steps(1) var(--lo-from, 0s) infinite;
+}
+
+.hrc-lo-stall span {
+  position: absolute;
+  top: -4px;
+  left: 12px;
+  color: #5429ff;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  animation: hrc-lo-whistle var(--lo-turn, 50s) linear var(--lo-from, 0s) infinite;
+}
+
+@keyframes hrc-lo-door {
+  0% { transform: scaleX(0.25); }
+  40% { transform: scaleX(1); }
+}
+
+@keyframes hrc-lo-lock {
+  0% { background: #39c46a; }
+  40% { background: #f2a51e; }
+}
+
+@keyframes hrc-lo-whistle {
+  0%, 45% { opacity: 0; translate: 0 0; }
+  50% { opacity: 1; translate: 3px -6px; }
+  58% { opacity: 0; translate: 8px -18px; }
+  70% { opacity: 0; translate: 0 0; }
+  75% { opacity: 1; translate: -3px -6px; }
+  83%, 100% { opacity: 0; translate: 4px -18px; }
+}
+
+.hrc-lo-basin {
+  border: 2px solid #807b9d;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 4px #bfe3ff;
+}
+
+/* The tap, and on one basin the drip nobody has fixed. */
+.hrc-lo-basin i {
+  position: absolute;
+  top: -8px;
+  left: 11px;
+  width: 4px;
+  height: 8px;
+  background: #807b9d;
+}
+
+.hrc-lo-basin.is-dripping i::after {
+  position: absolute;
+  top: 8px;
+  left: 1px;
+  width: 2px;
+  height: 3px;
+  background: #39a0ff;
+  content: "";
+  animation: hrc-lo-drip 2.4s steps(4) infinite;
+}
+
+@keyframes hrc-lo-drip {
+  0%, 60% { opacity: 0; translate: 0 0; }
+  61% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 8px; }
+}
+
+/* The rubber duck. */
+.hrc-lo-basin b {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: 9px;
+  height: 6px;
+  background: #ffd23f;
+  box-shadow: 6px -4px 0 -1px #ffd23f, 10px -3px 0 -2px #ff8a3d;
+  animation: hrc-lo-bob 1.8s steps(2) infinite;
+}
+
+@keyframes hrc-lo-bob {
+  50% { translate: 1px 1px; }
+}
+
+.hrc-lo-wet {
+  background: #ffd23f;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 -5px 0 #0d0141;
+}
+
+.hrc-lo-wet::after {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  width: 4px;
+  height: 9px;
+  background: #0d0141;
+  content: "";
+}
+
+.hrc-lo-room-title {
+  padding: 1px 5px;
+  background: rgb(255 255 255 / 90%);
+  color: #0d0141;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hrc-lo-fixture {
+  border: 2px solid #5a3b1c;
+  background: #b98a5a;
+}
+
+.hrc-lo-fixture.is-table {
+  box-shadow: inset 0 0 0 6px #c99a6a;
+}
+
+.hrc-lo-fixture.is-table.is-desk-top {
+  border-color: #807b9d;
+  background: #ffffff;
+  box-shadow: inset 0 -12px 0 #eaebf2;
+}
+
+/* Furniture stays quiet so the people are the loudest thing on the floor. */
+.hrc-lo-fixture.is-sofa {
+  border-color: #807b9d;
+  background: #c9c4ea;
+  box-shadow: inset 0 8px 0 #aea7dc;
+}
+
+.hrc-lo-fixture.is-storage {
+  border-color: #3f3669;
+  background: repeating-linear-gradient(0deg, #c1c0d1 0 12px, #807b9d 12px 14px);
+}
+
+.hrc-lo-fixture.is-counter {
+  border-color: #3f3669;
+  background: #ffffff;
+  box-shadow: inset 0 -6px 0 #c1c0d1;
+}
+
+.hrc-lo-fixture.is-plant {
+  border: 0;
+  background: transparent;
+}
+
+.hrc-lo-fixture.is-plant i {
+  position: absolute;
+  inset: 0 0 35% 0;
+  border: 2px solid #17603a;
+  background: #2f9e5f;
+  box-shadow: inset 6px -6px 0 #3fb873;
+}
+
+.hrc-lo-fixture.is-plant b {
+  position: absolute;
+  inset: 62% 25% 0 25%;
+  border: 2px solid #5a3b1c;
+  background: #b0643a;
+}
+
+/* Desks: chair, top, screen, mug and the name plate. */
+.hrc-lo-chair {
+  border: 2px solid #0d0141;
+  background: #1a1330;
+}
+
+/* White shared desks, each with a small laptop. */
+.hrc-lo-desk {
+  border: 2px solid #807b9d;
+  background: #ffffff;
+  box-shadow: inset 0 -12px 0 #eaebf2;
+}
+
+.hrc-lo-monitor {
+  position: absolute;
+  top: -6px;
+  left: 5px;
+  width: 15px;
+  height: 10px;
+  border: 2px solid #3f3669;
+  border-bottom: 3px solid #c1c0d1;
+  background: #3f3669;
+}
+
+.hrc-lo-desk.is-front.is-on .hrc-lo-monitor {
+  background: #807b9d;
+}
+
+.hrc-lo-desk.is-on .hrc-lo-monitor {
+  background: #00d0ce;
+}
+
+.hrc-lo-mug {
+  position: absolute;
+  top: -5px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #0d0141;
+  background: #ffffff;
+  opacity: 0;
+}
+
+.hrc-lo-desk.is-on .hrc-lo-mug {
+  opacity: 1;
+}
+
+.hrc-lo-desk.is-side {
+  box-shadow: inset 0 -8px 0 #eaebf2;
+}
+
+.hrc-lo-desk.is-side .hrc-lo-monitor {
+  top: 8px;
+  left: 12px;
+  width: 6px;
+  height: 16px;
+  border-width: 0 0 0 2px;
+  border-color: #3f3669;
+  background: #0d0141;
+}
+
+.hrc-lo-desk.is-side.is-on .hrc-lo-monitor {
+  border-color: #00d0ce;
+  background: #0d0141;
+}
+
+.hrc-lo-desk.is-side.is-flipped .hrc-lo-monitor {
+  left: 4px;
+  border-width: 0 2px 0 0;
+}
+
+.hrc-lo-desk.is-side .hrc-lo-mug {
+  top: 30px;
+  right: 6px;
+}
+
+.hrc-lo-desk.is-back .hrc-lo-monitor {
+  top: 2px;
+  height: 9px;
+}
+
+.hrc-lo-desk.is-back .hrc-lo-mug {
+  top: 4px;
+}
+
+/* The in-tray: sheets of paper stacked on the desk. */
+.hrc-lo-pile {
+  position: absolute;
+  bottom: calc(100% - 7px);
+  left: 26px;
+  width: 17px;
+  height: 7px;
+  border: 1px solid #807b9d;
+  background: repeating-linear-gradient(#ffffff 0 2px, #c1c0d1 2px 3px);
+}
+
+.hrc-lo-pile[data-level="0"],
+.hrc-lo-sign:empty {
+  display: none;
+}
+
+.hrc-lo-pile[data-level="2"] {
+  height: 14px;
+}
+
+.hrc-lo-pile[data-level="3"] {
+  height: 23px;
+  animation: hrc-lo-wobble 3s steps(2) infinite;
+}
+
+.hrc-lo-pile.is-urgent {
+  border-top: 4px solid #ef4444;
+}
+
+.hrc-lo-desk.is-back .hrc-lo-pile {
+  top: 3px;
+  bottom: auto;
+}
+
+.hrc-lo-desk.is-side .hrc-lo-pile {
+  bottom: 4px;
+  left: 5px;
+}
+
+@keyframes hrc-lo-wobble {
+  50% { transform: skewX(-4deg); }
+}
+
+/* Why a desk is empty: a small card standing on it, with a palm tree when the person is on leave. */
+.hrc-lo-sign {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 2px 5px;
+  border: 2px solid #0d0141;
+  background: #ffd23f;
+  color: #0d0141;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 11px;
+  letter-spacing: 0.04em;
+  transform: translate(-50%, -50%);
+}
+
+.hrc-lo-sign.is-trip {
+  background: #ffd678;
+}
+
+.hrc-lo-sign.is-leave {
+  background: #9be7e0;
+}
+
+.hrc-lo-sign.is-leave::before {
+  position: absolute;
+  top: -6px;
+  left: -11px;
+  width: 3px;
+  height: 3px;
+  background: #8a5a2b;
+  box-shadow: 0 -3px 0 #8a5a2b, 0 3px 0 #8a5a2b, 0 -6px 0 #1a9c58, -9px -6px 0 #1a9c58, 9px -6px 0 #1a9c58, -6px -9px 0 #1a9c58, -3px -9px 0 #1a9c58, 3px -9px 0 #1a9c58, 6px -9px 0 #1a9c58;
+  content: "";
+}
+
+.hrc-lo-plate {
+  overflow: hidden;
+  padding: 0 2px;
+  background: #ffffff;
+  color: #0d0141;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 11px;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hrc-lo-plate.is-new {
+  background: #9ee5e3;
+  box-shadow: 0 0 0 1px #0d0141;
+}
+
+/* A work anniversary: a balloon tied to the desk. */
+.hrc-lo-balloon {
+  position: absolute;
+  top: -22px;
+  right: -4px;
+  width: 10px;
+  height: 12px;
+  border-radius: 50% 50% 45% 45%;
+  background: #ff5d8f;
+  box-shadow: inset -2px -2px 0 #d93a6c;
+  animation: hrc-lo-balloon 3s ease-in-out infinite alternate;
+}
+
+.hrc-lo-balloon::after {
+  position: absolute;
+  top: 12px;
+  left: 4px;
+  width: 1px;
+  height: 12px;
+  background: #4a4470;
+  content: "";
+}
+
+/* A birthday: a slice of cake with a candle on the desk. */
+.hrc-lo-cake {
+  position: absolute;
+  top: -7px;
+  right: 10px;
+  width: 9px;
+  height: 6px;
+  background: #fff4d6;
+  box-shadow: inset 0 2px 0 #ff5d8f, 0 0 0 1px #8a5a2b;
+}
+
+.hrc-lo-cake::after {
+  position: absolute;
+  top: -5px;
+  left: 4px;
+  width: 1px;
+  height: 4px;
+  background: #f5c542;
+  box-shadow: 0 -1px 0 #ff8a3c;
+  content: "";
+}
+
+/* Thanked by a colleague today. */
+.hrc-lo-star {
+  position: absolute;
+  top: -12px;
+  left: -2px;
+  color: #f5c542;
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 0 0 #8a5a2b, 1px 1px 0 #8a5a2b;
+}
+
+@keyframes hrc-lo-balloon {
+  to { transform: translate(2px, -3px) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hrc-lo-balloon,
+  .hrc-lo-tv-screen { animation: none; }
+}
+
+.hrc-lo-plate.is-empty {
+  background: #eaebf2;
+  color: #807b9d;
+}
+
+.hrc-lo-plate:empty {
+  display: none;
+}
+
+/* People. Each sprite is one element whose box-shadow paints the pixels. */
+.hrc-lo-figure {
+  width: 36px;
+  height: 57px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hrc-lo-figure:focus-visible,
+.hrc-lo-figure.is-selected {
+  outline: 2px solid #5429ff;
+  outline-offset: 2px;
+}
+
+.hrc-lo-figure.is-flipped .hrc-lo-sprite {
+  transform: scaleX(-1);
+  transform-origin: 21px 0;
+}
+
+/*
+ * Moods, played big: a happy person glows gold with sparkles, a worried one sweats and trembles, an annoyed one goes
+ * red and lets off steam.
+ */
+.hrc-lo-figure.is-happy .hrc-lo-sprite {
+  filter: drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 6px #ffe680);
+  animation: hrc-lo-glow 1.8s ease-in-out infinite;
+}
+
+.hrc-lo-figure.is-worried .hrc-lo-sprite {
+  filter: drop-shadow(0 0 3px #7fb8ff);
+  animation: hrc-lo-tremble 0.35s steps(2) infinite;
+}
+
+.hrc-lo-figure.is-annoyed .hrc-lo-sprite {
+  filter: drop-shadow(0 0 3px #ff3b30) drop-shadow(0 0 7px rgb(255 59 48 / 60%));
+  animation: hrc-lo-fume 0.6s steps(2) infinite;
+}
+
+.hrc-lo-figure.is-happy::after,
+.hrc-lo-figure.is-worried::after,
+.hrc-lo-figure.is-annoyed::after {
+  position: absolute;
+  top: -10px;
+  left: 4px;
+  width: 4px;
+  height: 4px;
+  content: "";
+  pointer-events: none;
+}
+
+/* Sparkles round the head. */
+.hrc-lo-figure.is-happy::after {
+  background: #ffd23f;
+  box-shadow: 22px 4px 0 #ffd23f, 10px -6px 0 #fff3b0, 28px 16px 0 #fff3b0, -4px 14px 0 #ffd23f;
+  animation: hrc-lo-sparkle 1.2s steps(2) infinite;
+}
+
+/* A drop of sweat running down. */
+.hrc-lo-figure.is-worried::after {
+  top: 6px;
+  left: 34px;
+  width: 3px;
+  height: 5px;
+  background: #39a0ff;
+  animation: hrc-lo-sweat 1.1s steps(4) infinite;
+}
+
+/* Steam from both ears. */
+.hrc-lo-figure.is-annoyed::after {
+  top: 4px;
+  left: -4px;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  box-shadow: 42px 0 0 #ffffff, -2px -7px 0 #e6e6ef, 44px -7px 0 #e6e6ef;
+  animation: hrc-lo-steam 0.9s steps(3) infinite;
+}
+
+@keyframes hrc-lo-glow {
+  50% { filter: drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 11px #ffe680); }
+}
+
+@keyframes hrc-lo-tremble {
+  50% { translate: 1px 0; }
+}
+
+@keyframes hrc-lo-fume {
+  50% { translate: 0 -1px; }
+}
+
+@keyframes hrc-lo-sparkle {
+  50% { opacity: 0.2; }
+}
+
+@keyframes hrc-lo-sweat {
+  0% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 10px; }
+}
+
+@keyframes hrc-lo-steam {
+  0% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -10px; }
+}
+
+/* Two people having a word: a speech bubble over each, taking turns. */
+.hrc-lo-figure.is-chatting::before {
+  position: absolute;
+  top: -16px;
+  left: 20px;
+  padding: 0 3px;
+  border: 2px solid #0d0141;
+  background: #ffffff;
+  color: #0d0141;
+  font: 700 9px/9px monospace;
+  content: "...";
+  animation: hrc-lo-chat 1.6s steps(1) infinite;
+}
+
+.hrc-lo-figure.is-chatting:nth-of-type(odd)::before {
+  animation-delay: -0.8s;
+}
+
+@keyframes hrc-lo-chat {
+  50% { opacity: 0; }
+}
+
+.hrc-lo-figure.is-walking .hrc-lo-sprite {
+  animation: hrc-lo-step 0.3s steps(2) infinite;
+}
+
+@keyframes hrc-lo-step {
+  50% { translate: 0 -2px; }
+}
+
+.hrc-lo-sprite {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 3px;
+  height: 3px;
+  pointer-events: none;
+}
+
+.hrc-lo-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 2px;
+  border: 2px solid #0d0141;
+  background: #ffffff;
+  color: #0d0141;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 10px;
+  text-align: center;
+}
+
+.hrc-lo-badge.is-happy {
+  background: #00d0ce;
+}
+
+.hrc-lo-badge.is-worried {
+  background: #ffd678;
+}
+
+.hrc-lo-badge.is-annoyed {
+  background: #7a1f6b;
+  color: #ffffff;
+}
+
+.hrc-lo-badge.is-gain {
+  background: #5429ff;
+  color: #ffffff;
+}
+
+/* Selected person. */
+.hrc-lo-panel {
+  padding: 14px;
+  border: 1px solid var(--border, #dcdce8);
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.hrc-lo-panel p {
+  margin: 0 0 6px;
+}
+
+.hrc-lo-panel h3 {
+  margin: 14px 0 6px;
+  color: #6b6590;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hrc-lo-who {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, #5429ff, #00d0ce) 1;
+}
+
+.hrc-lo-who div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hrc-lo-who strong {
+  font-size: 17px;
+}
+
+.hrc-lo-dept {
+  color: #6b6590;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hrc-lo-title {
+  color: #3f3669;
+}
+
+.hrc-lo-portrait {
+  position: relative;
+  flex: 0 0 62px;
+  overflow: hidden;
+  width: 62px;
+  height: 72px;
+  border: 2px solid #0d0141;
+  background: #eaebf2;
+}
+
+.hrc-lo-portrait .hrc-lo-sprite {
+  top: -4px;
+  left: -4px;
+  width: 5px;
+  height: 5px;
+}
+
+.hrc-lo-status {
+  font-weight: 700;
+}
+
+.hrc-lo-line b.is-happy {
+  color: #007d7b;
+}
+
+.hrc-lo-line b.is-worried {
+  color: #9a5b00;
+}
+
+.hrc-lo-line b.is-annoyed {
+  color: #7a1f6b;
+}
+
+.hrc-lo-line b.is-alert {
+  color: #c11f1f;
+}
+
+.hrc-lo-empty {
+  color: #6b6590;
+}
+
+.hrc-lo-unseated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hrc-lo-unseated button {
+  padding: 3px 8px;
+  border: 1px solid #c1c0d1;
+  background: #ffffff;
+  color: #0d0141;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hrc-lo-unseated button.is-selected {
+  border-color: #5429ff;
+  background: #5429ff;
+  color: #ffffff;
+}
+
+.hrc-lo-note {
+  margin: 10px 0 0;
+  color: #6b6590;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+
+  .hrc-lo-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hrc-lo-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * The office is kept cold, and it shows: frost in the window corners and icicles under the sills, snow drifting from
+ * the air-conditioning vents, a puff of breath from everyone, steam off the hot mugs and a shiver now and then.
+ */
+
+.hrc-lo-frost {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #ffffff 0 7px, rgb(255 255 255 / 55%) 7px 12px, transparent 12px) 0 0 / 22px 14px no-repeat,
+    linear-gradient(225deg, #ffffff 0 6px, rgb(255 255 255 / 55%) 6px 10px, transparent 10px) 100% 0 / 20px 12px no-repeat,
+    linear-gradient(45deg, #ffffff 0 5px, rgb(255 255 255 / 55%) 5px 9px, transparent 9px) 0 100% / 18px 10px no-repeat,
+    linear-gradient(315deg, #ffffff 0 8px, rgb(255 255 255 / 55%) 8px 13px, transparent 13px) 100% 100% / 24px 14px no-repeat;
+  animation: hrc-lo-twinkle 3s steps(3) infinite;
+}
+
+@keyframes hrc-lo-twinkle {
+  50% { opacity: 0.7; }
+}
+
+.hrc-lo-icicles {
+  position: absolute;
+  top: 100%;
+  left: 6px;
+  width: 3px;
+  height: 7px;
+  margin-top: 3px;
+  background: #dff3ff;
+  box-shadow: 14px -2px 0 #dff3ff, 14px 3px 0 #bfe9ff, 33px -4px 0 #dff3ff, 52px -1px 0 #dff3ff, 52px 4px 0 #bfe9ff, 71px -3px 0 #dff3ff, 88px 0 0 #dff3ff, 0 4px 0 #bfe9ff;
+}
+
+.hrc-lo-breath {
+  position: absolute;
+  top: 15px;
+  left: 24px;
+  width: 4px;
+  height: 3px;
+  background: #ffffff;
+  box-shadow: 3px -2px 0 #ffffff, 5px 1px 0 rgb(255 255 255 / 70%);
+  opacity: 0;
+  pointer-events: none;
+  animation: hrc-lo-breath 6s ease-out infinite;
+}
+
+.hrc-lo-figure.is-walking .hrc-lo-breath {
+  display: none;
+}
+
+@keyframes hrc-lo-breath {
+  0%, 70% { opacity: 0; translate: 0 0; scale: 0.6; }
+  76% { opacity: 0.95; translate: 2px -1px; scale: 1; }
+  100% { opacity: 0; translate: 9px -9px; scale: 1.8; }
+}
+
+.hrc-lo-brr {
+  position: absolute;
+  top: -12px;
+  left: 2px;
+  display: none;
+  padding: 0 3px;
+  border: 1px solid #3f3669;
+  background: #dff3ff;
+  color: #1c4f8a;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.hrc-lo-figure.is-shivering .hrc-lo-sprite {
+  filter: drop-shadow(0 0 2px #bfe9ff);
+  animation: hrc-lo-shiver 0.12s steps(2) infinite;
+}
+
+@keyframes hrc-lo-shiver {
+  0% { translate: -1px 0; }
+  100% { translate: 1px 0; }
+}
+
+/* Hot drinks steam in the cold. */
+.hrc-lo-desk.is-on .hrc-lo-mug::after {
+  position: absolute;
+  top: -7px;
+  left: 1px;
+  width: 2px;
+  height: 2px;
+  background: #ffffff;
+  box-shadow: 2px -3px 0 rgb(255 255 255 / 80%);
+  content: "";
+  animation: hrc-lo-steam 2.4s steps(4) infinite;
+}
+
+@keyframes hrc-lo-steam {
+  0% { opacity: 0; translate: 0 2px; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 1px -6px; }
+}
+
+/*
+ * Office life. Shadows under people and furniture, screens that flicker while someone works, a ringing phone, paper
+ * planes and envelopes for sent work, confetti and clapping, small habits at a quiet desk, the tea
+ * round and the evening clean, ceiling lights at dusk, and a camera that can follow one person.
+ */
+.hrc-lo-stage {
+  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.hrc-lo.is-dragging .hrc-lo-stage {
+  transition: none;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-stage-wrap {
+  cursor: grab;
+}
+
+.hrc-lo.is-dragging .hrc-lo-stage-wrap {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.hrc-lo-shadow {
+  position: absolute;
+  bottom: -3px;
+  left: 4px;
+  z-index: -1;
+  width: 30px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(13 1 65 / 22%);
+  pointer-events: none;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-shadow {
+  bottom: -6px;
+  height: 14px;
+  transform: rotateX(var(--lo-tilt, 30deg)) translateZ(-1px);
+  transform-origin: 50% 0;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid {
+  box-shadow: 7px 9px 7px rgb(13 1 65 / 16%);
+}
+
+.hrc-lo-desk.is-busy .hrc-lo-monitor {
+  box-shadow: 0 0 5px 1px rgb(0 208 206 / 70%);
+  animation: hrc-lo-flicker 0.9s steps(3) infinite;
+}
+
+@keyframes hrc-lo-flicker {
+  50% { filter: brightness(1.35); }
+}
+
+.hrc-lo-phone {
+  position: absolute;
+  right: 14px;
+  bottom: 3px;
+  width: 7px;
+  height: 5px;
+  border: 1px solid #0d0141;
+  background: #3f3669;
+}
+
+.hrc-lo-desk.is-ringing .hrc-lo-phone {
+  background: #e8302a;
+  box-shadow: 0 0 0 2px rgb(232 48 42 / 35%), -5px -5px 0 -1px #e8302a, 6px -5px 0 -1px #e8302a;
+  animation: hrc-lo-ring 0.1s steps(2) infinite;
+}
+
+@keyframes hrc-lo-ring {
+  0% { translate: -1px 0; rotate: -8deg; }
+  100% { translate: 1px 0; rotate: 8deg; }
+}
+
+.hrc-lo-handset {
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  display: none;
+  width: 4px;
+  height: 11px;
+  border: 1px solid #0d0141;
+  background: #3f3669;
+}
+
+.hrc-lo-figure.is-on-call .hrc-lo-handset {
+  display: block;
+}
+
+.hrc-lo-desk.is-sipping .hrc-lo-mug {
+  translate: -3px -7px;
+  transition: translate 0.4s;
+}
+
+.hrc-lo-shawl {
+  position: absolute;
+  top: 24px;
+  left: 6px;
+  display: none;
+  width: 24px;
+  height: 8px;
+  border: 1px solid #5a1f3a;
+  background: repeating-linear-gradient(90deg, #b8436e 0 4px, #d96b93 4px 6px, #b8436e 6px 10px, #7a2a4b 10px 12px);
+  pointer-events: none;
+}
+
+.hrc-lo-figure.has-emote .hrc-lo-brr {
+  display: block;
+}
+
+.hrc-lo-figure.is-cheering .hrc-lo-brr {
+  border-color: #8a5a00;
+  background: #ffd23f;
+  color: #0d0141;
+}
+
+.hrc-lo-figure.is-stretching .hrc-lo-sprite {
+  animation: hrc-lo-stretch 2.4s ease-in-out infinite;
+}
+
+@keyframes hrc-lo-stretch {
+  50% { translate: 0 -3px; }
+}
+
+.hrc-lo-figure.is-celebrating .hrc-lo-sprite {
+  filter: drop-shadow(0 0 4px #ffd23f);
+  animation: hrc-lo-jump 0.45s ease-in-out infinite;
+}
+
+.hrc-lo-figure.is-clapping .hrc-lo-sprite {
+  animation: hrc-lo-jump 0.3s steps(2) infinite;
+}
+
+@keyframes hrc-lo-jump {
+  50% { translate: 0 -7px; }
+}
+
+.hrc-lo-figure.is-clapping .hrc-lo-sprite {
+  animation-name: hrc-lo-clap;
+}
+
+@keyframes hrc-lo-clap {
+  50% { translate: 0 -2px; }
+}
+
+.hrc-lo-figure.is-leaning-left .hrc-lo-sprite { rotate: -3deg; }
+.hrc-lo-figure.is-leaning-right .hrc-lo-sprite { rotate: 3deg; }
+
+.hrc-lo-chip.is-nagged {
+  border-color: #e8302a;
+  color: #ffffff;
+  animation: hrc-lo-shiver 0.12s steps(2) infinite;
+}
+
+.hrc-lo-fx {
+  pointer-events: none;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-fx {
+  transform: rotateZ(calc(-1 * var(--lo-turn, 0deg))) rotateX(calc(-1 * var(--lo-tilt, 30deg))) translateZ(34px);
+  transform-style: preserve-3d;
+}
+
+.hrc-lo-fx.is-plane::before,
+.hrc-lo-fx.is-paper::before,
+.hrc-lo-fx.is-mail::before {
+  position: absolute;
+  content: "";
+}
+
+.hrc-lo-fx.is-plane::before {
+  border-width: 5px 0 5px 16px;
+  border-style: solid;
+  border-color: transparent transparent transparent #ffffff;
+  filter: drop-shadow(0 0 0 #3f3669) drop-shadow(1px 1px 0 #3f3669);
+  animation: hrc-lo-plane 2.3s ease-in forwards;
+}
+
+@keyframes hrc-lo-plane {
+  0% { translate: 0 0; rotate: -20deg; opacity: 0; }
+  10% { opacity: 1; }
+  60% { translate: 90px -70px; rotate: -30deg; opacity: 1; }
+  100% { translate: 240px -150px; rotate: -12deg; opacity: 0; }
+}
+
+.hrc-lo-fx.is-paper::before {
+  width: 9px;
+  height: 11px;
+  border: 1px solid #3f3669;
+  background: linear-gradient(#ffffff 0 3px, #c1c0d1 3px 4px, #ffffff 4px 6px, #c1c0d1 6px 7px, #ffffff 7px);
+  animation: hrc-lo-drop 1.7s ease-out forwards;
+}
+
+@keyframes hrc-lo-drop {
+  0% { translate: 10px -30px; rotate: 25deg; opacity: 0; }
+  20% { opacity: 1; }
+  70% { translate: 0 42px; rotate: -8deg; opacity: 1; }
+  100% { translate: 0 44px; rotate: 0deg; opacity: 0; }
+}
+
+.hrc-lo-fx.is-mail::before {
+  width: 11px;
+  height: 8px;
+  border: 1px solid #3f3669;
+  background: linear-gradient(135deg, #ffffff 45%, #c1c0d1 45% 55%, #ffffff 55%);
+  animation: hrc-lo-mail 1.4s ease-in forwards;
+}
+
+@keyframes hrc-lo-mail {
+  0% { translate: 0 0; opacity: 0; scale: 0.6; }
+  15% { opacity: 1; scale: 1; }
+  100% { translate: 26px -60px; opacity: 0; }
+}
+
+.hrc-lo-fx.is-confetti i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  animation: hrc-lo-confetti 2.6s ease-out forwards;
+}
+
+@keyframes hrc-lo-confetti {
+  0% { translate: 0 0; opacity: 1; }
+  35% { translate: var(--dx) var(--dy); opacity: 1; }
+  100% { translate: calc(var(--dx) * 1.4) 40px; rotate: 300deg; opacity: 0; }
+}
+
+.hrc-lo-lamp {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 226 150 / 55%), rgb(255 226 150 / 18%) 60%, transparent);
+  opacity: var(--lo-lamps, 0);
+  pointer-events: none;
+  transition: opacity 3s linear;
+}
+
+.hrc-lo-helper {
+  cursor: default;
+  pointer-events: none;
+}
+
+.hrc-lo-prop {
+  position: absolute;
+  bottom: 0;
+}
+
+.hrc-lo-helper.is-tea .hrc-lo-prop {
+  left: 34px;
+  width: 22px;
+  height: 20px;
+  border: 2px solid #3f3669;
+  border-top-width: 3px;
+  background: linear-gradient(#e4e5ee 0 6px, #3f3669 6px 8px, #e4e5ee 8px);
+  box-shadow: 3px -8px 0 -5px #ffffff, 3px -8px 0 -4px #0d0141, 12px -8px 0 -5px #ffffff, 12px -8px 0 -4px #0d0141;
+}
+
+.hrc-lo-helper.is-cleaner .hrc-lo-prop {
+  left: 34px;
+  width: 3px;
+  height: 34px;
+  background: #8a6036;
+  box-shadow: 0 0 0 1px #5a3b1c, -4px 16px 0 2px #c1c0d1, 4px 16px 0 2px #c1c0d1;
+}
+
+/*
+ * The TV: an 80-inch screen on a floor stand, standing north to south with its back to the wall on its
+ * right and its screen to the desks on its left. From above it is a thin bar; in the 3D view it is a slab whose left
+ * face is the screen, with the bars growing up from the floor.
+ */
+.hrc-lo-tv {
+  position: absolute;
+  background: #17132b;
+  box-shadow: -2px 0 0 #7860ff;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-tv {
+  --lo-top: #17132b;
+  --lo-face: #2b2548;
+  --lo-side: #2b2548;
+}
+
+.hrc-lo-solid.is-tv > .is-left {
+  pointer-events: auto;
+}
+
+.hrc-lo-tv-screen {
+  position: absolute;
+  inset: 4px 34% 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 3px 5px 6px;
+  border: 2px solid #0d0141;
+  background: linear-gradient(90deg, #1d1650, #0d0141);
+  box-shadow: 0 0 12px rgb(120 96 255 / 55%);
+  animation: hrc-lo-tv-hum 4s steps(2) infinite;
+}
+
+.hrc-lo-tv-screen span {
+  height: 11px;
+  background: #7860ff;
+}
+
+.hrc-lo-tv-screen .is-rank-1 { background: #f5c542; }
+.hrc-lo-tv-screen .is-rank-2 { background: #c9c5dc; }
+.hrc-lo-tv-screen .is-rank-3 { background: #d98a4b; }
+
+.hrc-lo-tv-glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 100% 50%, rgb(120 96 255 / 28%), transparent 70%);
+}
+
+@keyframes hrc-lo-tv-hum {
+  50% { box-shadow: 0 0 18px rgb(120 96 255 / 75%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hrc-lo-stage {
+    transition: none;
+  }
+
+  .hrc-lo-desk.is-busy .hrc-lo-monitor,
+.hrc-lo-desk.is-ringing .hrc-lo-phone,
+.hrc-lo-figure.is-stretching .hrc-lo-sprite,
+.hrc-lo-figure.is-celebrating .hrc-lo-sprite,
+.hrc-lo-figure.is-clapping .hrc-lo-sprite,
+.hrc-lo-chip.is-nagged,
+.hrc-lo-frost,
+.hrc-lo-breath,
+.hrc-lo-figure.is-shivering .hrc-lo-sprite,
+.hrc-lo-desk.is-on .hrc-lo-mug::after,
+.hrc-lo-figure.is-happy .hrc-lo-sprite,
+.hrc-lo-figure.is-worried .hrc-lo-sprite,
+.hrc-lo-figure.is-annoyed .hrc-lo-sprite,
+.hrc-lo-figure::after,
+.hrc-lo-figure.is-chatting::before,
+.hrc-lo-vent i,
+.hrc-lo-pile,
+.hrc-lo-stall i,
+.hrc-lo-stall b,
+.hrc-lo-stall span,
+.hrc-lo-basin i::after,
+.hrc-lo-basin b,
+.hrc-lo-figure.is-walking .hrc-lo-sprite {
+    animation: none;
+  }
+
+  .hrc-lo-sun,
+.hrc-lo-dusk {
+    transition: none;
+  }
+}
+
+/* The right-hand cubicle is a mirror of the left: its door hinges on the far wall and opens towards the hall. */
+.hrc-lo-stall.is-right i {
+  box-shadow: inset 3px 0 0 #807b9d;
+  transform-origin: 100% 50%;
+}
+
+.hrc-lo-stall.is-right b {
+  right: auto;
+  left: 5px;
+}
+
+/* The character beside the name in the sidebar: the way into this editor. */
+.hrc-sidebar-footer {
+  gap: 10px;
+}
+
+/* A past day's events under the office, and the date stamp shown while it is replayed. */
+.hrc-lo-events {
+  margin-top: 12px;
+}
+
+.hrc-lo-events h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hrc-lo-events-count {
+  color: #6b6590;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hrc-lo-events-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2px 18px;
+  max-height: 300px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.hrc-lo-events-list li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 6px;
+  border-left: 4px solid #dcdce8;
+}
+
+.hrc-lo-events-list li.is-in { border-left-color: #5429ff; }
+.hrc-lo-events-list li.is-happy { border-left-color: #f2a51e; background: #fff8e1; }
+.hrc-lo-events-list li.is-worried { border-left-color: #3b82f6; background: #eef5ff; }
+.hrc-lo-events-list li.is-annoyed { border-left-color: #e8302a; background: #fdecea; }
+
+.hrc-lo-events-list time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hrc-lo-events-list button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5429ff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hrc-lo-events-list span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hrc-lo-stamp {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  margin: 0;
+  padding: 4px 10px;
+  border: 2px solid #3f3669;
+  background: #0d0141;
+  color: #ffd678;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/*
+ * The office as it really is, from photographs of the floor: amber wood-plank flooring throughout, white plaster
+ * walls, dark windows with roller blinds, grey bench desks on white frames with royal-blue fabric screens between
+ * facing desks, black mesh chairs, glass offices and meeting rooms with a black frame and frosted stripe film, a
+ * marble reception counter, navy sofas, oak slat walls and white storage lockers.
+ */
+.hrc-lo {
+  --lo-floor-real: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48' shape-rendering='crispEdges'%3E%3Crect x='-160' y='0' width='80' height='12' fill='%23b8652d'/%3E%3Crect x='-136' y='4' width='14' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-115' y='2' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-104' y='3' width='13' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-113' y='3' width='14' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='-160' y='0' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='-80' y='0' width='80' height='12' fill='%23c06e33'/%3E%3Crect x='-63' y='2' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-49' y='8' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-61' y='3' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-43' y='3' width='7' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='-80' y='0' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='0' width='80' height='12' fill='%23ad5d29'/%3E%3Crect x='18' y='2' width='17' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='41' y='8' width='8' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='18' y='2' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='18' y='5' width='12' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='0' y='0' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='80' y='0' width='80' height='12' fill='%23c7773a'/%3E%3Crect x='93' y='3' width='17' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='103' y='4' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='121' y='5' width='13' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='96' y='7' width='7' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='80' y='0' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='160' y='0' width='80' height='12' fill='%23b3602b'/%3E%3Crect x='200' y='2' width='17' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='177' y='9' width='18' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='198' y='8' width='20' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='190' y='6' width='13' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='160' y='0' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='11' width='160' height='1' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='0' width='160' height='1' fill='%23f0b37a' fill-opacity='.22'/%3E%3Crect x='-70' y='12' width='80' height='12' fill='%23ad5d29'/%3E%3Crect x='-43' y='18' width='11' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-16' y='16' width='19' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-17' y='17' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-24' y='17' width='14' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='-70' y='12' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='10' y='12' width='80' height='12' fill='%23c7773a'/%3E%3Crect x='45' y='19' width='19' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='42' y='18' width='17' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='18' y='15' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='46' y='16' width='11' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='10' y='12' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='90' y='12' width='80' height='12' fill='%23b3602b'/%3E%3Crect x='103' y='21' width='14' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='96' y='15' width='20' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='129' y='19' width='13' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='122' y='19' width='13' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='90' y='12' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='170' y='12' width='80' height='12' fill='%23b8652d'/%3E%3Crect x='211' y='21' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='227' y='15' width='12' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='204' y='15' width='8' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='199' y='20' width='13' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='170' y='12' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='250' y='12' width='80' height='12' fill='%23c06e33'/%3E%3Crect x='272' y='20' width='22' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='296' y='19' width='8' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='283' y='19' width='10' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='299' y='15' width='13' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='250' y='12' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='23' width='160' height='1' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='12' width='160' height='1' fill='%23f0b37a' fill-opacity='.22'/%3E%3Crect x='-120' y='24' width='80' height='12' fill='%23b3602b'/%3E%3Crect x='-113' y='29' width='20' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-98' y='28' width='19' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-101' y='32' width='14' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-79' y='27' width='8' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='-120' y='24' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='-40' y='24' width='80' height='12' fill='%23b8652d'/%3E%3Crect x='-8' y='32' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-19' y='28' width='21' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-9' y='30' width='19' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-4' y='29' width='12' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='-40' y='24' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='40' y='24' width='80' height='12' fill='%23c06e33'/%3E%3Crect x='58' y='28' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='55' y='28' width='11' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='86' y='29' width='8' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='81' y='31' width='8' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='40' y='24' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='120' y='24' width='80' height='12' fill='%23ad5d29'/%3E%3Crect x='140' y='30' width='8' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='133' y='32' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='147' y='31' width='10' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='162' y='31' width='6' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='120' y='24' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='200' y='24' width='80' height='12' fill='%23c7773a'/%3E%3Crect x='233' y='32' width='14' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='229' y='32' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='234' y='32' width='8' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='222' y='27' width='9' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='200' y='24' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='35' width='160' height='1' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='24' width='160' height='1' fill='%23f0b37a' fill-opacity='.22'/%3E%3Crect x='-35' y='36' width='80' height='12' fill='%23c06e33'/%3E%3Crect x='-3' y='40' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-10' y='38' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-31' y='40' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='-19' y='41' width='6' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='-35' y='36' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='45' y='36' width='80' height='12' fill='%23ad5d29'/%3E%3Crect x='53' y='41' width='17' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='73' y='40' width='18' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='65' y='43' width='17' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='78' y='42' width='7' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='45' y='36' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='125' y='36' width='80' height='12' fill='%23c7773a'/%3E%3Crect x='136' y='45' width='15' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='159' y='45' width='12' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='134' y='40' width='9' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='156' y='44' width='10' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='125' y='36' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='205' y='36' width='80' height='12' fill='%23b3602b'/%3E%3Crect x='239' y='40' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='210' y='41' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='232' y='40' width='19' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='249' y='39' width='14' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='205' y='36' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='285' y='36' width='80' height='12' fill='%23b8652d'/%3E%3Crect x='308' y='39' width='19' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='343' y='42' width='16' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='312' y='40' width='13' height='1' fill='%239a4f22' fill-opacity='.45'/%3E%3Crect x='309' y='43' width='14' height='1' fill='%23e09a5a' fill-opacity='.35'/%3E%3Crect x='285' y='36' width='1' height='12' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='47' width='160' height='1' fill='%237e3d17' fill-opacity='.55'/%3E%3Crect x='0' y='36' width='160' height='1' fill='%23f0b37a' fill-opacity='.22'/%3E%3C/svg%3E");
+}
+
+.hrc-lo-stage-wrap {
+  background: #efeeea;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-stage-wrap {
+  background: linear-gradient(#e2e1dc, #f4f3ef 60%);
+}
+
+.hrc-lo-stage,
+.hrc-lo-room,
+.hrc-lo-room.is-office,
+.hrc-lo-room.is-meeting {
+  background: #b8652d var(--lo-floor-real);
+}
+
+.hrc-lo-room.is-zone {
+  border-color: rgb(60 40 25 / 35%);
+  background: transparent;
+}
+
+.hrc-lo-room.is-service {
+  border-color: #d9d8d3;
+  background: #e7e7e4 var(--lo-floor-service);
+  box-shadow: inset 0 0 0 2px #c9c8c2;
+}
+
+.hrc-lo-room.is-pantry {
+  border-color: #d9d8d3;
+  box-shadow: inset 0 0 0 2px #c9c8c2;
+}
+
+/* Glass partitions: a thin black frame, frosted stripes along the walls, and the floor showing through. */
+.hrc-lo-room.is-glass {
+  border: 3px solid #1d1d21;
+  box-shadow: inset 0 0 0 3px rgb(226 238 242 / 75%), inset 0 0 0 7px rgb(255 255 255 / 28%), inset 0 0 0 8px rgb(29 29 33 / 25%);
+}
+
+.hrc-lo-door {
+  background: #c97a3a;
+  box-shadow: inset 0 0 0 1px rgb(126 61 23 / 45%);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-wall {
+  --lo-top: #ffffff;
+  --lo-face: #f1f0ec;
+  --lo-side: #dcdbd6;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-wall.is-glass {
+  --lo-top: #1d1d21;
+  --lo-face: repeating-linear-gradient(0deg, rgb(255 255 255 / 70%) 0 2px, rgb(214 230 236 / 35%) 2px 4px), linear-gradient(#1d1d21 0 2px, transparent 2px calc(100% - 2px), #1d1d21 calc(100% - 2px));
+  --lo-side: rgb(214 230 236 / 50%);
+  box-shadow: none;
+}
+
+.hrc-lo-solid.is-wall.is-glass > .is-lid {
+  inset: 1px 0;
+}
+
+/* The back wall: white plaster, dark glass with roller blinds part way down, and a slim ceiling diffuser. */
+.hrc-lo-wall {
+  border-bottom: 4px solid #c9c8c2;
+  background: #f4f4f1;
+}
+
+.hrc-lo-window {
+  border: 3px solid #1d1d21;
+  background: linear-gradient(#c9c9c6 0 9px, #1d1d21 9px 10px, #8fb4c8 10px) ;
+}
+
+.hrc-lo-window.is-night {
+  background: linear-gradient(#c9c9c6 0 9px, #1d1d21 9px 10px, #1b2230 10px);
+}
+
+.hrc-lo-vent {
+  border-color: #c9c8c2;
+}
+
+.hrc-lo-room-title {
+  background: rgb(255 255 255 / 92%);
+  color: #1d1d21;
+  box-shadow: 0 0 0 1px rgb(29 29 33 / 18%);
+}
+
+/* Bench desks: a grey top on a white O-frame, a blue fabric screen along the side that faces the next desk. */
+.hrc-lo-desk {
+  border: 2px solid #f6f6f4;
+  background: #a7a6a3;
+  box-shadow: inset 0 0 0 1px #8d8c89, 0 0 0 1px rgb(60 40 25 / 35%);
+}
+
+.hrc-lo-desk.is-side {
+  box-shadow: inset 0 0 0 1px #8d8c89, 0 0 0 1px rgb(60 40 25 / 35%);
+}
+
+.hrc-lo-desk::before {
+  position: absolute;
+  z-index: 1;
+  background: repeating-linear-gradient(90deg, #2c4bb4 0 2px, #3557c8 2px 4px);
+  box-shadow: 0 0 0 1px #1b2f74;
+  content: "";
+  pointer-events: none;
+}
+
+.hrc-lo-desk.is-back::before {
+  top: -5px;
+  left: 3px;
+  right: 3px;
+  height: 4px;
+}
+
+.hrc-lo-desk.is-front::before {
+  bottom: -5px;
+  left: 3px;
+  right: 3px;
+  height: 4px;
+}
+
+.hrc-lo-desk.is-side::before {
+  top: 3px;
+  bottom: 3px;
+  right: -5px;
+  width: 4px;
+  background: repeating-linear-gradient(0deg, #2c4bb4 0 2px, #3557c8 2px 4px);
+}
+
+.hrc-lo-desk.is-side.is-flipped::before {
+  right: auto;
+  left: -5px;
+}
+
+.hrc-lo-monitor {
+  border-color: #111114;
+  border-bottom-color: #2a2a2e;
+  background: #17171a;
+}
+
+.hrc-lo-desk.is-front.is-on .hrc-lo-monitor {
+  background: #2a2a2e;
+}
+
+.hrc-lo-desk.is-on .hrc-lo-monitor {
+  background: #2f62ff;
+}
+
+.hrc-lo-desk.is-side .hrc-lo-monitor {
+  border-color: #111114;
+  background: #17171a;
+}
+
+.hrc-lo-desk.is-side.is-on .hrc-lo-monitor {
+  border-color: #2f62ff;
+  background: #17171a;
+}
+
+.hrc-lo-desk.is-busy .hrc-lo-monitor {
+  box-shadow: 0 0 5px 1px rgb(47 98 255 / 70%);
+}
+
+.hrc-lo-phone {
+  border-color: #111114;
+  background: #3a3a3f;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-desk {
+  --lo-face: linear-gradient(90deg, #f6f6f4 0 3px, transparent 3px calc(100% - 3px), #f6f6f4 calc(100% - 3px)), linear-gradient(#f6f6f4 0 2px, rgb(0 0 0 / 0%) 2px);
+  --lo-side: #e6e6e3;
+}
+
+/* Black mesh high-back chairs with a grey seat. */
+.hrc-lo-chair {
+  border: 2px solid #0e0e10;
+  background: repeating-linear-gradient(0deg, #232327 0 2px, #2f2f34 2px 3px);
+  box-shadow: inset 0 0 0 2px #45454b;
+}
+
+/* Furniture. */
+.hrc-lo-fixture {
+  border-color: #8d8c89;
+  background: #d4d3d0;
+}
+
+.hrc-lo-fixture.is-table {
+  border: 2px solid #8d8c89;
+  border-radius: 12px;
+  background: #dcdbd8;
+  box-shadow: inset 0 0 0 4px #e8e7e4, inset 0 -3px 0 4px #c9c8c4;
+}
+
+/* The cable tray down the middle of the meeting table. */
+.hrc-lo-mchair {
+  border: 2px solid #0e0e10;
+  border-radius: 3px;
+  background: repeating-linear-gradient(0deg, #232327 0 2px, #2f2f34 2px 3px);
+  box-shadow: inset 0 0 0 2px #45454b;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-mchair {
+  transform: translateZ(14px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-chair {
+  --lo-top: #232327;
+  --lo-face: #1b1b1e;
+  --lo-side: #121214;
+  box-shadow: none;
+}
+
+.hrc-lo-fixture.is-table:not(.is-desk-top)::after {
+  position: absolute;
+  top: 50%;
+  left: 22%;
+  right: 22%;
+  height: 4px;
+  margin-top: -2px;
+  background: #2a2a2e;
+  content: "";
+}
+
+.hrc-lo-fixture.is-table.is-desk-top {
+  border-radius: 0;
+  border-color: #f6f6f4;
+  background: #a7a6a3;
+  box-shadow: inset 0 0 0 1px #8d8c89;
+}
+
+.hrc-lo-fixture.is-sofa {
+  border: 2px solid #0f1628;
+  border-radius: 3px;
+  background: #253456;
+  box-shadow: inset 0 9px 0 #1a2643, inset 6px 0 0 #1a2643, inset -6px 0 0 #1a2643, inset 0 -1px 0 #33456e;
+}
+
+.hrc-lo-fixture.is-storage {
+  border-color: #b9b8b3;
+  background: repeating-linear-gradient(90deg, #f7f7f5 0 18px, #cfcec9 18px 19px);
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+.hrc-lo-fixture.is-counter {
+  border-color: #b9b8b3;
+  background:
+    linear-gradient(118deg, transparent 0 22%, rgb(150 150 150 / 40%) 22% 23%, transparent 23% 58%, rgb(150 150 150 / 30%) 58% 59%, transparent 59%),
+    linear-gradient(90deg, transparent 0 70%, #b07a3c 70%),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgb(80 45 15 / 35%) 3px 4px),
+    #f3f2ef;
+  background-size: 100% 100%, 100% 100%, 100% 100%, auto;
+  box-shadow: inset 0 -5px 0 #dcdbd6;
+}
+
+.hrc-lo-fixture.is-plant b {
+  border-color: #b9b8b3;
+  background: #f7f7f5;
+}
+
+.hrc-lo-fixture.is-plant i {
+  border-color: #2d5a1e;
+  background: #4f8a2c;
+  box-shadow: inset 6px -6px 0 #6aa83c, inset -4px 4px 0 #3c6e22;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-table,
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-other {
+  --lo-face: #1b1b1e;
+  --lo-side: #121214;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-sofa {
+  --lo-face: #1a2643;
+  --lo-side: #131c33;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-storage {
+  --lo-face: repeating-linear-gradient(90deg, #f7f7f5 0 18px, #cfcec9 18px 19px);
+  --lo-side: #e3e2de;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-counter {
+  --lo-face: linear-gradient(118deg, #f3f2ef 0 46%, #b07a3c 46%);
+  --lo-side: #e3e2de;
+}
+
+/* Oak slats: the open frame the TV stands in front of, the reception wall and the library wall. */
+.hrc-lo-slats {
+  background: repeating-linear-gradient(0deg, #c38a4c 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1px #9a6532;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-slats {
+  --lo-top: #c38a4c;
+  --lo-face: transparent;
+  --lo-side: repeating-linear-gradient(90deg, #c38a4c 0 3px, rgb(195 138 76 / 0%) 3px 7px), linear-gradient(#c38a4c 0 3px, transparent 3px calc(100% - 3px), #c38a4c calc(100% - 3px));
+  box-shadow: none;
+}
+
+.hrc-lo-tv {
+  background: #1b1b1e;
+  box-shadow: -2px 0 0 #3a3a3f;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-tv {
+  --lo-top: #1b1b1e;
+  --lo-face: #2a2a2e;
+  --lo-side: #2a2a2e;
+}
+
+.hrc-lo-slatwall {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 122px;
+  background: repeating-linear-gradient(90deg, #c38a4c 0 3px, #8f5c2c 3px 4px);
+  box-shadow: 0 2px 0 rgb(60 40 25 / 30%);
+}
+
+.hrc-lo-brand {
+  padding: 0 6px;
+  border: 1px solid #10195c;
+  background: #1e2a8c;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 12px;
+}
+
+.hrc-lo-bookshelf {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 2px solid #141416;
+  background: repeating-linear-gradient(90deg, #c38a4c 0 3px, #8f5c2c 3px 4px);
+}
+
+.hrc-lo-bookshelf i {
+  flex: 1;
+  border: 1px solid #141416;
+  background: linear-gradient(90deg, #c0392b 0 15%, #2b5797 15% 28%, transparent 28% 40%, #e8b23a 40% 52%, #1e8a5a 52% 62%, transparent 62% 72%, #c0392b 72% 84%, #f2f2f0 84%), #d9c8a5;
+}
+
+.hrc-lo-bookshelf i:nth-child(2) {
+  background: linear-gradient(90deg, #2b5797 0 12%, #f2f2f0 12% 24%, transparent 24% 44%, #4f8a2c 44% 60%, transparent 60% 70%, #c0392b 70% 90%, #e8b23a 90%), #d9c8a5;
+}
+
+.hrc-lo-frames {
+  background: linear-gradient(#b08a3c 0 10px, transparent 10px 15px, #c0392b 15px 25px, transparent 25px 30px, #b08a3c 30px 40px);
+  box-shadow: 1px 0 0 rgb(0 0 0 / 25%);
+}
+
+/* The street past the board room's windows, the building's outer wall, and the tall windows themselves. */
+.hrc-lo-street {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, #9a9a96 46px 48px),
+    linear-gradient(90deg, #4a4d52 0 55%, #c4c3be 55% 58%, #b3b2ad 58%);
+  pointer-events: none;
+}
+
+.hrc-lo-outerwall {
+  background: #f4f4f1;
+  box-shadow: inset -2px 0 0 #c9c8c2, 1px 0 0 #1d1d21;
+}
+
+.hrc-lo-window.hrc-lo-streetwindow {
+  border: 2px solid #1d1d21;
+  background: repeating-linear-gradient(0deg, #1d1d21 0 2px, #9cc3d6 2px 34px);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 60%);
+}
+
+.hrc-lo-window.hrc-lo-streetwindow.is-night {
+  background: repeating-linear-gradient(0deg, #1d1d21 0 2px, #1b2230 2px 34px);
+}
+
+.hrc-lo-sun.is-street {
+  background: linear-gradient(90deg, #ffe9a8, rgb(255 233 168 / 0%));
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-streetglass {
+  --lo-top: #1d1d21;
+  --lo-face: repeating-linear-gradient(90deg, #1d1d21 0 2px, rgb(156 195 214 / 55%) 2px 34px), linear-gradient(#1d1d21 0 2px, transparent 2px);
+  --lo-side: repeating-linear-gradient(0deg, rgb(156 195 214 / 55%) 0 calc(100% - 3px), #1d1d21 calc(100% - 3px)), repeating-linear-gradient(90deg, #1d1d21 0 2px, transparent 2px 34px);
+  box-shadow: none;
+}
+
+/* The bottom of the office: the building's concrete outer wall. */
+.hrc-lo-outerwall.is-bottom {
+  background: repeating-linear-gradient(90deg, #a9a8a3 0 38px, #9b9a95 38px 40px);
+  box-shadow: inset 0 2px 0 #c9c8c2, 0 -1px 0 #1d1d21;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-concrete {
+  --lo-top: #b7b6b1;
+  --lo-face: repeating-linear-gradient(90deg, #a9a8a3 0 38px, #9b9a95 38px 40px);
+  --lo-side: #9b9a95;
+}
+
+/* The back wall is the building's concrete outer wall too, with the windows set into it. */
+.hrc-lo-wall {
+  border-bottom-color: #8e8d88;
+  background: repeating-linear-gradient(90deg, #b7b6b1 0 78px, #a9a8a3 78px 80px);
+}
+
+/* The meeting room by the TV: concrete on three sides, open along the bottom, so no dashed zone outline. */
+.hrc-lo-room.is-zone.is-walled {
+  border-color: transparent;
+}
+
+/* The entrance hall: white floor tiles, plaster walls, the entrance door into reception and the eye scanner by it. */
+.hrc-lo-hallfloor {
+  background:
+    repeating-linear-gradient(0deg, #dcdcd8 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, #dcdcd8 0 1px, transparent 1px 30px),
+    #f7f7f5;
+  pointer-events: none;
+}
+
+.hrc-lo-hallwall {
+  background: #f4f4f1;
+  box-shadow: 0 0 0 1px #8e8d88;
+}
+
+.hrc-lo-entrydoor {
+  background: linear-gradient(90deg, #4a4a4f 0 3px, #c97a3a 3px calc(100% - 3px), #4a4a4f calc(100% - 3px));
+}
+
+.hrc-lo-scanner {
+  border: 1px solid #1d1d21;
+  border-radius: 2px;
+  background: #2a2a2e;
+}
+
+.hrc-lo-scanner i {
+  position: absolute;
+  top: 2px;
+  left: 1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e8302a;
+  box-shadow: 0 0 4px 1px rgb(232 48 42 / 70%);
+  animation: hrc-lo-scan 2.4s steps(2) infinite;
+}
+
+.hrc-lo-scanner.is-open i {
+  background: #22c55e;
+  box-shadow: 0 0 5px 2px rgb(34 197 94 / 70%);
+  animation: none;
+}
+
+@keyframes hrc-lo-scan {
+  50% { opacity: 0.35; }
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-scanner {
+  transform: rotateZ(calc(-1 * var(--lo-turn, 0deg))) rotateX(calc(-1 * var(--lo-tilt, 30deg))) translateZ(24px);
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hrc-lo-scanner i { animation: none; }
+}
+
+/* The hall's lockers (doors run down the wall), water cooler and spare bottles. */
+.hrc-lo-fixture.is-lockers {
+  background: repeating-linear-gradient(0deg, #f7f7f5 0 18px, #cfcec9 18px 19px);
+  box-shadow: inset 0 0 0 1px #ffffff, inset 4px 0 0 -2px #2a2a2e;
+}
+
+.hrc-lo-cooler {
+  border: 1px solid #b9b8b3;
+  background: #f7f7f5;
+}
+
+.hrc-lo-cooler i {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #1d4ea8;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bfe0ff, #4f95e6 70%);
+}
+
+.hrc-lo-bottles {
+  background: radial-gradient(circle at 4px 4px, #4f95e6 0 3px, transparent 3.5px) 0 0 / 9px 9px repeat-x;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-cooler {
+  transform: translateZ(18px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-fixture.is-lockers {
+  transform: translateZ(34px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-cooler {
+  --lo-top: #f7f7f5;
+  --lo-face: linear-gradient(#f7f7f5 0 40%, #2a2a2e 40% 52%, #f7f7f5 52%);
+  --lo-side: #e3e2de;
+}
+
+/* The big Canon copier: white body, black document feeder slot, a tilted touch panel; the black shredder beside it. */
+.hrc-lo-copier {
+  border: 1px solid #9e9d98;
+  background: linear-gradient(#f7f7f5 0 40%, #1d1d21 40% 46%, #f0efec 46%);
+  box-shadow: inset 0 -3px 0 #dcdbd6;
+}
+
+.hrc-lo-copier i {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 16px;
+  height: 6px;
+  border: 1px solid #c9c8c2;
+  background: #ffffff;
+}
+
+.hrc-lo-copier b {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 5px;
+  border: 1px solid #1d1d21;
+  background: #3f7fe0;
+}
+
+.hrc-lo-shredder {
+  border: 1px solid #0e0e10;
+  background: linear-gradient(#b9b9bb 0 35%, #1d1d21 35%);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-copier {
+  transform: translateZ(30px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-shredder {
+  transform: translateZ(14px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-copier {
+  --lo-top: #f7f7f5;
+  --lo-face: repeating-linear-gradient(0deg, #f0efec 0 6px, #c9c8c2 6px 7px);
+  --lo-side: #e3e2de;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-shredder {
+  --lo-top: #b9b9bb;
+  --lo-face: #1d1d21;
+  --lo-side: #121214;
+}
+
+/* Reception: the UAE flag on its stand and the Christmas tree by the company sign. They stand up in the 3D view. */
+
+@keyframes hrc-lo-twinkle {
+  50% { filter: brightness(1.5); }
+}
+
+/* The flipchart in the board room: a white pad with a yellow header and handwritten notes on a grey easel. */
+.hrc-lo-flipchart i {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 20px;
+  height: 22px;
+  border: 1px solid #9e9d98;
+  background:
+    repeating-linear-gradient(transparent 0 3px, #2f7a3a 3px 4px, transparent 4px 6px) 3px 6px / 12px 14px no-repeat,
+    linear-gradient(#f5c542 0 4px, #ffffff 4px);
+}
+
+.hrc-lo-flipchart b {
+  position: absolute;
+  bottom: 0;
+  left: 3px;
+  width: 18px;
+  height: 12px;
+  background:
+    linear-gradient(100deg, transparent 0 40%, #8e8e93 40% 52%, transparent 52%),
+    linear-gradient(80deg, transparent 0 48%, #8e8e93 48% 60%, transparent 60%),
+    linear-gradient(#8e8e93 0 2px, transparent 2px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-flipchart {
+  transform: rotateZ(calc(-1 * var(--lo-turn, 0deg))) rotateX(calc(-1 * var(--lo-tilt, 30deg)));
+  transform-origin: 50% 100%;
+}
+
+/* The board room's wall screen: from above a thin black bar on the end wall; in 3D a big dark panel facing the table. */
+.hrc-lo-wallscreen {
+  background: #1b1b1e;
+  box-shadow: -1px 0 0 #3f7fe0;
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-wallscreen {
+  transform: translateZ(46px);
+}
+
+.hrc-lo:not(.is-flat) .hrc-lo-solid.is-wallscreen {
+  --lo-top: #1b1b1e;
+  --lo-face: #1b1b1e;
+  --lo-side: #1b1b1e;
+  box-shadow: none;
+}
+
+.hrc-lo-wallscreen-face {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #0e0e10;
+  background: linear-gradient(135deg, #2a2d36, #4a5163 45%, #23262e);
+  box-shadow: 0 0 6px rgb(63 127 224 / 35%);
+}

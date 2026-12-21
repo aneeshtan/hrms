@@ -1,0 +1,6 @@
+/* Integrations and the HR API reference (resources/views/hr/integrations): the one-time token box and code samples. */
+section.hrc-record-page .hr-secret { border-left: 4px solid #2f7d4f; }
+section.hrc-record-page .hr-secret-value { display: inline-block; padding: 6px 10px; background: #f3f2f8; font-size: 15px; word-break: break-all; user-select: all; }
+section.hrc-record-page pre.hr-code { margin: 8px 0 14px; padding: 12px 14px; background: #f3f2f8; overflow-x: auto; font-size: 13px; line-height: 1.5; white-space: pre; }
+section.hrc-record-page fieldset.field { border: 0; padding: 0; margin: 0 0 12px; }
+section.hrc-record-page fieldset.field label { display: block; margin: 4px 0; }

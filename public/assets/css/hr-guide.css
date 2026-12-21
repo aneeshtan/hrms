@@ -1,0 +1,28 @@
+/* The guide to the People area: a contents list beside the entries, each with a picture of its page. */
+.hr-guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+.hr-guide-contents { position: sticky; top: 16px; margin: 0; max-height: calc(100vh - 32px); overflow: auto; }
+.hr-guide-contents h2 { font-size: 16px; margin: 0 0 12px; }
+.hr-guide-contents h3 { font-size: 13px; font-weight: 600; color: var(--muted, #5e6b66); margin: 16px 0 6px; }
+.hr-guide-contents ul { list-style: none; margin: 0; padding: 0; }
+.hr-guide-contents a { display: block; padding: 7px 0; font-size: 15px; color: inherit; text-decoration: none; }
+.hr-guide-contents a:hover, .hr-guide-contents a:focus-visible { text-decoration: underline; }
+.hr-guide-group { font-size: 20px; margin: 32px 0 12px; }
+.hr-guide-group:first-child { margin-top: 0; }
+.hr-guide-entry { margin: 0 0 20px; scroll-margin-top: 16px; }
+.hr-guide-entry header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin: 0 0 8px; }
+.hr-guide-entry h3 { font-size: 20px; margin: 0; }
+.hr-guide-open { font-size: 15px; font-weight: 600; }
+.hr-guide-summary { font-size: 16px; line-height: 1.55; max-width: 72ch; margin: 0 0 16px; }
+.hr-guide-shot { display: block; margin: 0 0 20px; border: 1px solid var(--border, #c5ccc6); background: var(--bg, #eff1ee); }
+.hr-guide-shot img { display: block; width: 100%; height: auto; }
+.hr-guide-facts { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 16px; margin: 0; }
+.hr-guide-facts dt { font-weight: 600; font-size: 14px; color: var(--muted, #5e6b66); padding-top: 2px; }
+.hr-guide-facts dd { margin: 0; font-size: 15px; line-height: 1.55; max-width: 68ch; }
+.hr-guide-facts ol { margin: 0; padding-left: 20px; }
+.hr-guide-facts li + li { margin-top: 6px; }
+@media (max-width: 900px) {
+    .hr-guide { grid-template-columns: minmax(0, 1fr); }
+    .hr-guide-contents { position: static; max-height: none; }
+    .hr-guide-facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .hr-guide-facts dd { margin-bottom: 10px; }
+}

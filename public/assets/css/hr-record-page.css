@@ -1,0 +1,64 @@
+/* Record pages share the system shell; their content styles stay scoped. */
+.hrc-record-page { --card: var(--card-bg, var(--white, #fff)); --text: var(--text-primary, var(--slate-900, #0d0141)); --muted: var(--text-muted, var(--slate-500, #6b6590)); --accent: var(--teal, var(--sky-600, #5429ff)); --notice: #e8f1fb; --warning: #fdeeee; --warning-text: #8a1f1f; min-width: 0; overflow-wrap: anywhere; }
+.hrc-record-page p { margin: 0 0 12px; }
+.hrc-record-page h2 { font-size: var(--fs-xl, 18px); margin-bottom: 14px; }
+.hrc-record-page h3 { font-size: var(--fs-lg, 16px); margin-bottom: 12px; }
+.hrc-record-page h1 { font-size: clamp(22px, 3vw, 32px); margin: 0 0 24px; }
+.hrc-record-page button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.hrc-record-page button.primary { border-color: var(--accent); background: var(--accent); color: var(--white, #ffffff); }
+.hrc-record-page button.danger { border-color: var(--warning-text); color: var(--warning-text); }
+.hrc-record-page button:focus-visible, .hrc-record-page a:focus-visible, .hrc-record-page input:focus-visible, .hrc-record-page select:focus-visible, .hrc-record-page summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hrc-record-page .muted { color: var(--muted); }
+.hrc-record-page .card { margin: 0 0 20px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 0; }
+.hrc-record-page .card h2, .hrc-record-page .card h3 { margin-top: 0; }
+.hrc-record-page .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.hrc-record-page .field { display: flex; flex-direction: column; gap: 4px; }
+.hrc-record-page .field label { font-size: var(--fs-sm, 13px); color: var(--muted); }
+.hrc-record-page input, .hrc-record-page select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; }
+.hrc-record-page .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.hrc-record-page .row .field { flex: 1 1 220px; }
+.hrc-record-page details { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+.hrc-record-page summary { cursor: pointer; font-weight: 600; }
+.hrc-record-page .token { display: block; margin: 8px 0; padding: 10px; border: 1px solid var(--border); border-radius: 0; background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-sm, 13px); word-break: break-all; }
+.hrc-record-page .errors { margin: 0 0 16px; padding: 10px 12px 10px 28px; border-radius: 0; background: var(--warning); color: var(--warning-text); }
+.hrc-record-page .meta { margin: 4px 0; color: var(--muted); font-size: var(--fs-sm, 13px); }
+.hrc-record-page .scroll { overflow-x: auto; }
+.hrc-record-page table { width: 100%; border-collapse: collapse; font-size: var(--fs-md, 14px); }
+.hrc-record-page th, .hrc-record-page td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.hrc-record-page th { font-size: var(--fs-xs, 12px); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); white-space: nowrap; }
+.hrc-record-page tbody tr:last-child td { border-bottom: 0; }
+.hrc-record-page .pill { display: inline-block; padding: 2px 8px; border-radius: 0; font-size: var(--fs-xs, 12px); background: var(--notice); }
+.hrc-record-page .pill-green { background: #e3f5e9; color: #145c32; }
+.hrc-record-page .pill-amber { background: #fdf1dd; color: #7a4b08; }
+.hrc-record-page .pill-red { background: var(--warning); color: var(--warning-text); }
+.hrc-record-page .pill-gray { background: var(--bg); color: var(--muted); }
+.pill-blue { background: #f1edff; color: #4319e0; }
+.hrc-record-page .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.hrc-record-page .tabs a { padding: 6px 12px; border: 1px solid var(--border); border-radius: 0; color: var(--text); text-decoration: none; font-size: var(--fs-sm, 13px); }
+.hrc-record-page .tabs a[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--white, #fff); }
+.hrc-record-page .pager { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+.hrc-record-page .body { white-space: pre-wrap; word-break: break-word; font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
+.hrc-record-page a { color: var(--accent); }
+.hrc-record-page code { font-size: var(--fs-sm, 13px); }
+
+/* Touch. The app-wide layer (hr-responsive.css) already makes these pages' fields 16px and 44px tall; their own
+   plain buttons, tabs, pager links and table links get the same 44px target here. */
+@media (pointer: coarse) {
+  .hrc-record-page button, .hrc-record-page .tabs a, .hrc-record-page .pager a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  /* Links in table cells and the back link above the title: a 44px row a finger can hit. */
+  .hrc-record-page td a, .hrc-record-page .meta a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* Links standing alone in a row or a heading, and a paragraph that is only a link; links inside a sentence keep their size. */
+  .hrc-record-page .row > a, .hrc-record-page .card > h2 > a, .hrc-record-page > p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .hrc-record-page .card { padding: 14px; }
+}
+/* Tablets and phones: the page's overflow-wrap:anywhere let a table squeeze a column to one letter wide ("rf q re ce
+   iv ed"). Table cells break only between words (a long email still breaks), so the table keeps readable columns and
+   its card scrolls sideways when it needs more room. */
+@media (max-width: 900px) {
+  .hrc-record-page table { overflow-wrap: normal; }
+  .hrc-record-page th, .hrc-record-page td { overflow-wrap: break-word; }
+  .hrc-record-page td { min-width: 9ch; }
+  .hrc-record-page .scroll { -webkit-overflow-scrolling: touch; }
+}

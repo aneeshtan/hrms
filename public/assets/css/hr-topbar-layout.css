@@ -1,0 +1,318 @@
+/* The portal topbar and sidebar layout (components.layouts.portal), loaded before hr-responsive.css so its tablet rules win. */
+.hrc-topbar {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 0 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    background: var(--glass-topbar-bg, rgba(255,255,255,0.85)) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--border, #dcdce8) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+    box-shadow: none !important;
+}
+.hrc-topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+}
+.hrc-topbar-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: var(--navy, #0d0141) !important;
+    letter-spacing: -0.02em !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+.hrc-topbar-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    flex-wrap: nowrap !important;
+}
+/* The heading takes focus on every page change for screen readers; only keyboard users see the ring. */
+#page-heading:focus:not(:focus-visible) {
+    outline: none !important;
+}
+@media (max-width: 900px) {
+    .hrc-topbar {
+        height: auto !important;
+        min-height: 56px !important;
+        padding: 10px 14px !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+    .hrc-topbar-left {
+        width: 100% !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+    }
+    .hrc-topbar-title {
+        white-space: normal !important;
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+    .hrc-topbar-actions {
+        width: 100% !important;
+        justify-content: space-between !important;
+    }
+}
+/* Sidebar navigation */
+.hrc-sidebar {
+    width: 260px !important;
+    background: linear-gradient(180deg, #0d0141 0%, #07002b 100%) !important;
+    color: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-shrink: 0 !important;
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    z-index: 50 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+    box-shadow: none !important;
+}
+.hrc-sidebar-brand {
+    padding: 18px 20px 16px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+a.hrc-sidebar-brand {
+    display: block !important;
+    color: inherit !important;
+    text-decoration: none !important;
+}
+a.hrc-sidebar-brand:focus-visible {
+    outline: 2px solid #8f75ff !important;
+    outline-offset: -2px !important;
+}
+.hrc-nav {
+    padding: 14px 10px 24px !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent !important;
+}
+.hrc-nav::-webkit-scrollbar {
+    width: 4px;
+}
+.hrc-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hrc-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 0;
+}
+.hrc-nav-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.hrc-nav-section-title {
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #aab3c8;
+    user-select: none;
+}
+.hrc-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.hrc-nav-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 8px 12px !important;
+    color: #d6d2e8 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    border-radius: 0!important;
+    text-decoration: none !important;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease !important;
+    position: relative !important;
+    border-left: 2.5px solid transparent !important;
+    margin: 0 !important;
+    min-height: 40px !important;
+}
+.hrc-nav-item:hover {
+    color: #f6f6fa !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    transform: none !important;
+}
+.hrc-nav-item:focus-visible {
+    outline: 2px solid #8f75ff !important;
+    outline-offset: -2px !important;
+}
+.hrc-nav-item.active {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    background: linear-gradient(90deg, rgba(84, 41, 255, 0.22) 0%, rgba(84, 41, 255, 0.04) 100%) !important;
+    border-left-color: #8f75ff !important;
+    box-shadow: inset 0 0 12px rgba(84, 41, 255, 0.08) !important;
+}
+.hrc-nav-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: #9a94bd;
+    flex-shrink: 0;
+    transition: color 0.12s ease;
+}
+.hrc-nav-icon-wrap .hrc-nav-icon {
+    width: 19px;
+    height: 19px;
+}
+.hrc-nav-item:hover .hrc-nav-icon-wrap {
+    color: #c1c0d1;
+}
+.hrc-nav-item.active .hrc-nav-icon-wrap {
+    color: #8f75ff;
+}
+.hrc-nav-label {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+.hrc-nav-count {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 0;
+    background: #dc2626;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+/* Drawer wrapper: on desktop it is just the flex column that holds nav + footer. */
+.hrc-nav-drawer {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+.hrc-nav-drawer-head,
+.hrc-nav-backdrop,
+.hrc-mobile-menu {
+    display: none;
+}
+.hrc-sidebar-exit {
+    padding: 4px 8px;
+    font-size: 11px;
+}
+.hrc-sidebar-toggle,
+.hrc-sidebar-action-icon {
+    display: none;
+}
+@media (min-width: 901px) {
+    .hrc-sidebar {
+        transition: width 220ms ease !important;
+    }
+    .hrc-sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-end;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        margin: 8px 18px 0;
+        padding: 0;
+        border: 1px solid #4f4778;
+        border-radius: 0;
+        background: transparent;
+        color: #c1c0d1;
+        cursor: pointer;
+    }
+    .hrc-sidebar-toggle:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+    }
+    .hrc-sidebar-toggle:focus-visible {
+        outline: 2px solid #8f75ff;
+        outline-offset: 2px;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar {
+        width: 72px !important;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar-toggle svg {
+        transform: rotate(180deg);
+    }
+    .hrc-sidebar-collapsed a.hrc-sidebar-brand {
+        padding: 18px 10px 16px !important;
+        overflow: hidden;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar-brand img {
+        width: 52px;
+        height: auto;
+    }
+    .hrc-sidebar-collapsed .hrc-nav-section-title,
+.hrc-sidebar-collapsed .hrc-nav-count,
+.hrc-sidebar-collapsed .hrc-user-info {
+        display: none !important;
+    }
+    .hrc-sidebar-collapsed .hrc-nav-label,
+    .hrc-sidebar-collapsed .hrc-sidebar-action-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+    .hrc-sidebar-collapsed .hrc-nav-item {
+        justify-content: center;
+        gap: 0 !important;
+        padding: 8px 0 !important;
+        min-height: 38px !important;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar-footer {
+        padding: 12px 8px;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar-actions .hrc-btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
+    .hrc-sidebar-collapsed .hrc-sidebar-action-icon {
+        display: block;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hrc-sidebar {
+        transition: none !important;
+    }
+}
+/* Phone/tablet drawer chrome lives in hr-responsive.css (loaded last). */
+

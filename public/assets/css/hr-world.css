@@ -1,0 +1,160 @@
+/* The People area's world map (resources/views/hr/world/index.blade.php, hr-world.js). The page is the People area's
+   own: square, flat, its tokens. The stage is the one dark surface: the Earth at night needs a night around it, so it
+   keeps a palette of its own, cut from the deep indigo, with the brand's highlight for the people on it. */
+.wm {
+    --wm-space: #05031a; --wm-ink: #0d0141; --wm-glass: rgba(13, 1, 65, 0.82); --wm-line: rgba(255, 255, 255, 0.22);
+    --wm-soft: rgba(255, 255, 255, 0.74); --wm-accent: var(--highlight, #00d0ce); --wm-press: var(--violet, #5429ff);
+}
+
+/* ── Head and filters ─────────────────────────────────────────────────────────────────────────────────────────── */
+.hrc-record-page .wm-download { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; font-weight: 600; }
+.hrc-record-page .wm-download:disabled { opacity: .6; cursor: progress; }
+.wm svg, .wm-download svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.hrc-record-page .wm-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin: 0 0 16px; }
+.hrc-record-page .wm-filters .field { flex: 1 1 118px; max-width: 240px; min-width: 0; margin: 0; }
+.hrc-record-page .wm-filters .wm-filter-search { flex: 1.5 1 150px; }
+.hrc-record-page .wm-filters label { display: block; margin-bottom: 4px; font-size: var(--fs-xs, 13px); }
+.hrc-record-page .wm-filters label { line-height: 1.4; }
+.hrc-record-page .wm-filters select, .hrc-record-page .wm-filters input { box-sizing: border-box; width: 100%; height: 40px; min-height: 40px; margin: 0; }
+.hrc-record-page .wm-clear { min-height: 40px; border-color: transparent; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hrc-record-page .wm-clear:hover { color: var(--text); }
+
+/* ── Stage and panel ──────────────────────────────────────────────────────────────────────────────────────────── */
+.wm-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: clamp(480px, calc(100vh - 318px), 780px); background: var(--wm-space); }
+.wm-stage { position: relative; min-width: 0; overflow: hidden; background: var(--wm-space); color: #fff; user-select: none; -webkit-user-select: none; }
+.wm-canvas, .wm-routes, .wm-pins { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wm-canvas { display: block; cursor: grab; touch-action: none; outline: none; }
+.wm-canvas.is-dragging { cursor: grabbing; }
+.wm-canvas:focus-visible { outline: 2px solid var(--wm-accent); outline-offset: -2px; }
+.wm-routes, .wm-pins { pointer-events: none; }
+.wm-stage.is-plain .wm-canvas { display: none; }
+.hrc-record-page .wm-state { position: absolute; left: 50%; top: 50%; width: min(34ch, 80%); margin: 0; transform: translate(-50%, -50%); color: var(--wm-soft); text-align: center; }
+
+/* The controls on the stage: one glass, square, white on indigo. */
+.hrc-record-page .wm-stage button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--wm-line); background: var(--wm-glass); color: #fff; font-size: 13px; font-weight: 600; line-height: 1; transition: background-color .18s ease-out, border-color .18s ease-out; }
+.hrc-record-page .wm-stage button:hover { border-color: rgba(255, 255, 255, 0.6); }
+.hrc-record-page .wm-stage button:active { background: var(--wm-ink); }
+.hrc-record-page .wm-stage button[aria-pressed="true"] { border-color: var(--wm-press); background: var(--wm-press); }
+.hrc-record-page .wm-stage button:focus-visible { outline: 2px solid var(--wm-accent); outline-offset: 2px; }
+
+.hrc-record-page .wm-live { position: absolute; left: 16px; top: 16px; display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--wm-line); background: var(--wm-glass); color: #fff; font-size: 13px; font-weight: 600; }
+.wm-live time { color: var(--wm-soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+.wm-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wm-accent); animation: wm-blink 2s ease-in-out infinite; }
+.wm-live.is-stale .wm-live-dot { box-sizing: border-box; border: 2px solid #fff; background: transparent; animation: none; }
+@keyframes wm-blink { 50% { opacity: .35; } }
+
+.wm-switch { position: absolute; right: 16px; top: 16px; display: flex; }
+.hrc-record-page .wm-switch button + button { border-left: 0; }
+.wm-zoom { position: absolute; right: 16px; top: 50%; display: flex; flex-direction: column; transform: translateY(-50%); }
+.hrc-record-page .wm-zoom button { width: 40px; min-height: 40px; padding: 0; }
+.hrc-record-page .wm-zoom button + button { border-top: 0; }
+.wm-play { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.wm-play svg { fill: currentColor; stroke: none; }
+#wm-full svg { fill: none; stroke: currentColor; }
+#wm-tour[aria-pressed="false"] .wm-ico-stop, #wm-tour[aria-pressed="true"] .wm-ico-play { display: none; }
+
+.hrc-record-page .wm-legend { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 6px; margin: 0; padding: 10px 12px; list-style: none; border: 1px solid var(--wm-line); background: var(--wm-glass); color: var(--wm-soft); font-size: 12.5px; line-height: 1.2; }
+.wm-legend li { display: flex; align-items: center; gap: 9px; margin: 0; }
+.wm-key { flex: none; width: 18px; height: 12px; }
+.wm-key-pin { height: 12px; width: 12px; margin: 0 3px; border-radius: 50%; background: var(--wm-accent); }
+.wm-key-route { height: 2px; background: linear-gradient(90deg, #fff 0 55%, var(--wm-accent) 55% 100%); }
+.wm-key-night { background: linear-gradient(90deg, #101a4a 0 50%, #6f9fd8 50% 100%); }
+
+/* ── Pins ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.hrc-record-page .wm-stage .wm-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; min-height: 0; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; --wm-size: 20px; }
+.wm-pin[hidden] { display: none !important; }
+.wm-pin::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(32px, var(--wm-size)); height: max(32px, var(--wm-size)); transform: translate(-50%, -50%); border-radius: 50%; }
+.wm-pin-dot { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: var(--wm-size); height: var(--wm-size); transform: translate(-50%, -50%); border: 2px solid rgba(5, 3, 26, 0.7); border-radius: 50%; background: var(--wm-accent); background-clip: padding-box; color: var(--wm-ink); font-size: clamp(10px, calc(var(--wm-size) * .42), 15px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; transition: width .25s cubic-bezier(.16, 1, .3, 1), height .25s cubic-bezier(.16, 1, .3, 1), background-color .18s ease-out; }
+.wm-pin-pulse { position: absolute; left: 0; top: 0; width: var(--wm-size); height: var(--wm-size); border: 1.5px solid var(--wm-accent); border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; }
+/* Only a city with someone away today beats: the motion says something is happening there. */
+.wm-pin.is-away .wm-pin-pulse { animation: wm-pulse 2.8s cubic-bezier(.16, 1, .3, 1) infinite; animation-delay: var(--wm-beat, 0s); }
+@keyframes wm-pulse { 0% { transform: translate(-50%, -50%) scale(1); opacity: .75; } 100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; } }
+.wm-pin-name { position: absolute; left: 0; top: calc(var(--wm-size) / 2 + 5px); padding: 3px 7px; transform: translateX(-50%); background: var(--wm-glass); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; opacity: 0; transition: opacity .18s ease-out; }
+.wm-pin.is-labelled .wm-pin-name, .wm-pin:hover .wm-pin-name, .wm-pin:focus-visible .wm-pin-name { opacity: 1; }
+.wm-pin:hover, .wm-pin:focus-visible, .wm-pin.is-selected { z-index: 2; }
+.wm-pin:hover .wm-pin-dot { background: #fff; }
+.wm-pin.is-selected .wm-pin-dot { border-color: var(--wm-accent); background: #fff; background-clip: border-box; }
+.hrc-record-page .wm-stage .wm-pin:focus-visible { outline: none; }
+.wm-pin:focus-visible .wm-pin-dot { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ── Panel ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.wm-panel { display: flex; flex-direction: column; min-height: 0; padding: 20px 20px 24px; overflow-y: auto; border: 1px solid var(--border); border-left: 0; background: var(--white, #fff); scrollbar-width: thin; scrollbar-color: var(--neutral-lines, #c1c0d1) transparent; }
+.hrc-record-page .wm-panel h2 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.hrc-record-page .wm-sum-about, .hrc-record-page .wm-city-about { margin: 4px 0 0; color: var(--text-secondary, var(--muted)); font-size: 14px; line-height: 1.45; }
+.wm-city-about time { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.hrc-record-page .wm-city-about + .wm-sum-about { margin-top: 14px; color: var(--text); font-weight: 600; }
+.hrc-record-page .wm-approx { margin: 12px 0 0; padding: 8px 10px; background: #fdf1dd; color: #7a4b08; font-size: 13px; line-height: 1.4; }
+
+.wm-today { display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px 0 0; }
+.hrc-record-page .wm-today-item { display: grid; gap: 2px; justify-items: start; min-height: 0; padding: 9px 10px; border: 1px solid var(--border); background: var(--white, #fff); text-align: left; transition: border-color .18s ease-out, background-color .18s ease-out; }
+.hrc-record-page .wm-today-item + .wm-today-item { margin-left: -1px; }
+.wm-today-item strong { font-size: 19px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.wm-today-item span { color: var(--text-secondary, var(--muted)); font-size: 12.5px; line-height: 1.2; }
+.hrc-record-page .wm-today-item:hover { position: relative; border-color: var(--accent); }
+.hrc-record-page .wm-today-item[aria-pressed="true"] { position: relative; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, #fff); }
+
+.wm-tabs { display: flex; gap: 18px; margin: 22px 0 6px; border-bottom: 1px solid var(--border); }
+.hrc-record-page .wm-tabs button { min-height: 36px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid transparent; color: var(--text-secondary, var(--muted)); font-size: 14px; font-weight: 500; }
+.hrc-record-page .wm-tabs button:hover { color: var(--text); }
+.hrc-record-page .wm-tabs button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--text); font-weight: 600; }
+
+.hrc-record-page .wm-rows { margin: 0; padding: 0; list-style: none; }
+.wm-rows li { margin: 0; }
+.hrc-record-page .wm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; width: 100%; min-height: 0; padding: 10px 0 9px; border: 0; border-bottom: 1px solid var(--border-subtle, var(--border)); text-align: left; }
+.wm-row-name { display: grid; min-width: 0; }
+.wm-row-name strong { overflow: hidden; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.wm-row-name span { color: var(--text-secondary, var(--muted)); font-size: 13px; line-height: 1.35; }
+.wm-row-count { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wm-row-bar { grid-column: 1 / -1; height: 3px; margin-top: 5px; background: linear-gradient(90deg, var(--accent) var(--wm-share, 0%), var(--border-subtle, #eaebf2) var(--wm-share, 0%)); }
+.hrc-record-page .wm-row:hover .wm-row-name strong { color: var(--accent); }
+
+.hrc-record-page .wm-back { align-self: flex-start; min-height: 32px; margin: -6px 0 10px; padding: 0; border: 0; color: var(--accent); font-size: 14px; font-weight: 600; }
+.hrc-record-page .wm-back:hover { color: var(--text); }
+.hrc-record-page .wm-companies, .hrc-record-page .wm-people { margin: 18px 0 0; padding: 0; list-style: none; }
+.wm-companies li { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 0; border-bottom: 1px solid var(--border-subtle, var(--border)); font-size: 14px; }
+.wm-companies strong { font-variant-numeric: tabular-nums; }
+.wm-people li { display: grid; gap: 2px; justify-items: start; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--border-subtle, var(--border)); }
+.hrc-record-page .wm-people a { color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.hrc-record-page .wm-people a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.wm-person-about { color: var(--text-secondary, var(--muted)); font-size: 13px; line-height: 1.35; }
+.wm-people .pill { margin-top: 3px; }
+
+.wm-empty { margin-top: 16px; }
+.hrc-record-page .wm-empty p { margin: 8px 0 14px; color: var(--text-secondary, var(--muted)); font-size: 14px; }
+.hrc-record-page .wm-note { max-width: none; margin: 12px 0 0; font-size: 13px; line-height: 1.5; }
+
+/* ── Full screen: the stage and the panel fill the display ────────────────────────────────────────────────────── */
+.wm-main:fullscreen { grid-template-columns: minmax(0, 1fr) 380px; width: 100vw; height: 100vh; }
+.wm-main:fullscreen .wm-panel { border: 0; }
+
+/* ── The picture, before it is downloaded ─────────────────────────────────────────────────────────────────────── */
+.hrc-record-page .wm-preview { width: min(1080px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 24px; border: 1px solid var(--border, #c1c0d1); background: var(--white, #fff); color: var(--text, #0d0141); }
+.wm-preview::backdrop { background: rgba(5, 3, 26, 0.62); }
+.hrc-record-page .wm-preview h2 { margin: 0 0 4px; font-size: 20px; }
+.hrc-record-page .wm-preview .muted { margin: 0 0 16px; max-width: none; font-size: 14px; }
+.wm-preview-frame { max-height: calc(100vh - 250px); overflow: auto; border: 1px solid var(--border, #c1c0d1); background: #0d0141; }
+.wm-preview-frame img { display: block; width: 100%; height: auto; }
+.wm-preview-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.hrc-record-page .wm-preview-save { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; background: var(--accent, #5429ff); color: var(--white, #fff); font-weight: 600; text-decoration: none; }
+.hrc-record-page .wm-preview-save:hover { background: color-mix(in srgb, var(--accent, #5429ff) 86%, #000); color: var(--white, #fff); }
+.hrc-record-page .wm-preview button { min-height: 40px; padding: 0 18px; }
+
+/* ── Narrow screens: the list goes under the map ──────────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+    .wm-main { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .wm-stage { height: min(68vh, 560px); }
+    .wm-panel { max-height: none; border: 1px solid var(--border); border-top: 0; overflow: visible; }
+    /* The filters become one strip to swipe, so the map stays on the first screen. */
+    .hrc-record-page .wm-filters { flex-wrap: nowrap; margin-right: -16px; padding: 0 16px 8px 0; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
+    .hrc-record-page .wm-filters .field, .hrc-record-page .wm-filters .wm-filter-search { flex: 0 0 156px; max-width: none; scroll-snap-align: start; }
+    .hrc-record-page .wm-clear { flex: none; }
+    .hrc-record-page .wm-legend { display: none; }
+    .hrc-record-page .wm-play { left: 16px; right: auto; }
+    .wm-zoom { top: auto; bottom: 16px; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wm-pin.is-away .wm-pin-pulse, .wm-live-dot { animation: none; }
+    .wm-pin-dot, .wm-pin-name, .hrc-record-page .wm-stage button { transition: none; }
+}

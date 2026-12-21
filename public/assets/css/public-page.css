@@ -1,0 +1,62 @@
+/* Public pages anyone may open without signing in (the letter check). Mobile first. */
+:root {
+  --cp-bg: #eaebf2; --cp-surface: #ffffff; --cp-surface-2: #f6f6fa; --cp-text: #0d0141; --cp-muted: #4f4778; --cp-faint: #6b6590;
+  --cp-border: #dcdce8; --cp-brand: #0d0141; --cp-accent: #5429ff; --cp-accent-soft: #f1edff;
+  --cp-good: #047857; --cp-good-soft: #d1fae5; --cp-warn: #b45309; --cp-warn-soft: #fef3c7; --cp-alert: #b91c1c; --cp-alert-soft: #fee2e2;
+  --cp-info: #5429ff; --cp-info-soft: #f1edff; --cp-muted-soft: #eaebf2; --cp-shadow: none;
+  --cp-rule: linear-gradient(100deg, #0051ff, #00d0ce);
+  --cp-on-accent: #ffffff;
+  --cp-radius: 0;
+  color-scheme: light;
+}
+/* Deep indigo theme: navy panels, teal accent. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cp-bg: #0d0141; --cp-surface: #1c0965; --cp-surface-2: #261c55; --cp-text: #eaebf2; --cp-muted: #c1c0d1; --cp-faint: #a19db8;
+    --cp-border: #3f3669; --cp-brand: #ffffff; --cp-accent: #00d0ce; --cp-accent-soft: #261c55;
+    --cp-good: #34d399; --cp-good-soft: #0c2e25; --cp-warn: #fbbf24; --cp-warn-soft: #33270b; --cp-alert: #f87171; --cp-alert-soft: #3a1515;
+    --cp-info: #00d0ce; --cp-info-soft: #261c55; --cp-muted-soft: #261c55; --cp-shadow: none;
+    --cp-on-accent: #0d0141;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 15px/1.5 "Asap", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: var(--cp-accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+.cp-wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+main { padding: 20px 0 48px; }
+h1 { font-size: 22px; line-height: 1.3; margin: 4px 0 4px; letter-spacing: -.01em; }
+h2 { font-size: 16px; margin: 28px 0 12px; letter-spacing: -.005em; }
+h3 { font-size: 15px; margin: 0; }
+.cp-sub { color: var(--cp-muted); margin: 0; font-size: 14px; }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--cp-muted); }
+input, select, textarea { font: inherit; color: var(--cp-text); background: var(--cp-surface-2); border: 1px solid var(--cp-border); border-radius: 0; padding: 10px 12px; width: 100%; min-height: 44px; }
+.cp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border-radius: 0; border: 1px solid transparent; background: var(--cp-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cp-btn { color: var(--cp-on-accent); } :root:not([data-theme="light"]) .cp-btn.secondary { color: var(--cp-text); } }
+.cp-btn.secondary { background: var(--cp-surface); color: var(--cp-text); border-color: var(--cp-border); }
+.cp-btn:disabled { opacity: .55; cursor: not-allowed; }
+.upcoming b { color: var(--cp-muted); font-weight: 600; }
+.cp-center { max-width: 420px; margin: 12vh auto; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: var(--cp-radius); padding: 28px 22px; text-align: center; box-shadow: var(--cp-shadow); }
+.cp-center form { display: grid; gap: 12px; margin-top: 18px; text-align: left; }
+.cp-center input { font-size: 22px; letter-spacing: .4em; text-align: center; }
+@media print {
+  body { background: #fff; color: #000; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Details: the accent rule under page headings, semibold headings with tight tracking, square buttons in capitals. */
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+h1::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 8px; background: var(--cp-rule); }
+.cp-btn { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+
+/* The letter check: one question, works without JavaScript and at phone width. */
+.cp-rate { max-width: 520px; margin: 6vh auto; }
+.cp-rate .cp-rate-title { margin-top: 18px; }
+.cp-rate form { gap: 8px; }
+.cp-rate input, .cp-rate textarea { font-size: 15px; letter-spacing: normal; text-align: left; }
+.cp-rate textarea { resize: vertical; min-height: 96px; }
+.cp-rate-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; border: 1px solid var(--cp-border); background: var(--cp-surface-2); color: var(--cp-text); font-size: 20px; font-weight: 700; }
+.cp-rate-hint { margin: -2px 0 6px; font-size: 12.5px; color: var(--cp-muted); }
+.cp-rate .cp-btn { margin-top: 8px; }
+@media (max-width: 380px) {.cp-rate-box { min-height: 56px; font-size: 18px; } .cp-rate { padding: 22px 14px; } }
