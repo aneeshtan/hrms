@@ -9,9 +9,10 @@ use InvalidArgumentException;
 /**
  * Which addresses another install may have. The same rule as webhook addresses (WebhookUrls): https only, no user
  * name or password, and a host whose every address is on the public internet, looked up again before every call and
- * connected to at the address that was checked. Only on a developer's machine or in tests (the "local" and "testing"
- * environments) may an install be reached over http or on a private or loopback address, so two installs can be tried
- * side by side. An address is kept as its scheme, host and port: no path, query or fragment.
+ * connected to at the address that was checked. Only when HR_LINKS_ALLOW_LOCAL is switched on, and never in
+ * production, may an install be reached over http or on a private or loopback address, so two installs can be tried
+ * side by side on one machine. The environment name alone never allows it: an install left on APP_ENV=local must not
+ * call into its own private network. An address is kept as its scheme, host and port: no path, query or fragment.
  */
 class LinkUrls
 {
@@ -20,10 +21,10 @@ class LinkUrls
         private readonly HostResolver $resolver,
     ) {}
 
-    /** Whether http and private addresses are allowed here. */
+    /** Whether http and private addresses are allowed here: only when switched on, and never in production. */
     public static function allowsLocal(): bool
     {
-        return app()->environment('local', 'testing');
+        return (bool) config('hr.links.allow_local', false) && ! app()->isProduction();
     }
 
     /**

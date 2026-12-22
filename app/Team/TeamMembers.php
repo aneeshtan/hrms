@@ -22,6 +22,9 @@ final class TeamMembers
     /** Shown to a team manager who is not an administrator and tries to hand out the administrator role. */
     public const ADMINISTRATOR_ROLE_DENIED = 'Only an administrator can give someone the administrator or Quality Control (QC) role.';
 
+    /** Shown to a team manager who is not an administrator and tries to change, disable, enable or remove such an account. */
+    public const ADMINISTRATOR_MEMBER_DENIED = 'Only an administrator can change an administrator or Quality Control (QC) account.';
+
     public function __construct(
         private readonly AuditLogger $audit,
         private readonly SetupLinks $setupLinks,
@@ -84,6 +87,23 @@ final class TeamMembers
     }
 
     /**
+     * Whether this actor may act on this member's account at all: only on a role they could hand out themselves, so a
+     * team manager who is not an administrator never demotes, disables or removes an administrator.
+     */
+    public static function mayManage(User $member, ?User $actor): bool
+    {
+        return $member->role === null || self::mayAssign($member->role, $actor);
+    }
+
+    /** @throws TeamActionDenied */
+    private function assertMayManage(User $member, User $actor): void
+    {
+        if (! self::mayManage($member, $actor)) {
+            throw new TeamActionDenied(self::ADMINISTRATOR_MEMBER_DENIED);
+        }
+    }
+
+    /**
      * One setup link for every active person who has not chosen a password and authenticator yet.
      * Anyone who already finished setup is left out: opening a new link replaces that password and authenticator.
      * Pending administrators are only included when an administrator asks, or the console does (no actor): a link
@@ -132,6 +152,8 @@ final class TeamMembers
             throw new TeamActionDenied(self::ADMINISTRATOR_ROLE_DENIED);
         }
 
+        $this->assertMayManage($member, $actor);
+
         if ($member->role === $role) {
             throw new TeamActionDenied("{$member->name} already has the {$role->label()} role.");
         }
@@ -163,6 +185,7 @@ final class TeamMembers
         if ($member->role === Role::Administrator) {
             throw new TeamActionDenied('Administrator accounts cannot be disabled here. Change the role first.');
         }
+        $this->assertMayManage($member, $actor);
         if (! $member->is_active) {
             throw new TeamActionDenied($member->name.' is already disabled.');
         }
@@ -214,6 +237,7 @@ final class TeamMembers
     /** Brings a disabled member back: they can sign in again. */
     public function enable(User $member, User $actor): void
     {
+        $this->assertMayManage($member, $actor);
         if ($member->is_active) {
             throw new TeamActionDenied($member->name.' is already active.');
         }

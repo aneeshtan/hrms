@@ -70,6 +70,7 @@ final class LeaveDesk
         private readonly MalwareScanner $scanner,
         private readonly LeaveChain $chain,
         private readonly ManagerStep $managerStep,
+        private readonly OwnRecord $ownRecord,
     ) {}
 
     /** Today's date in the office, as a plain date (midnight UTC) so it compares day for day with stored dates. */
@@ -516,13 +517,13 @@ final class LeaveDesk
 
     /**
      * The person withdraws a request that is waiting, or approved leave that has not started where they work; their HR
-     * may cancel any of their leave.
+     * may cancel any of their leave. Someone in HR cancelling their own leave is only the person (OwnRecord).
      */
     public function cancel(LeaveRequest $request, User $actor): LeaveRequest
     {
         $own = $request->user_id === $actor->id;
         $person = $request->user;
-        $isTheirHr = $person !== null && $this->access->managesPerson($actor, $person);
+        $isTheirHr = $person !== null && $this->ownRecord->mayKeep($actor, $person) && $this->access->managesPerson($actor, $person);
 
         if (! $own && ! $isTheirHr) {
             throw new LeaveDenied('Only the person who asked, or their HR, cancels a request.');

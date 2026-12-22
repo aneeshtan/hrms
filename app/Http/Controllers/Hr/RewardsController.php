@@ -223,6 +223,8 @@ class RewardsController extends Controller
 
     public function approveSet(Request $request, HrSalaryRangeSet $rangeSet): RedirectResponse
     {
+        $this->authorizeRewards($request);
+
         try {
             $this->ranges->approve($rangeSet, $request->user());
         } catch (LeaveDenied $denied) {

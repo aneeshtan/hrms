@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Edition;
 
+use App\Auth\Permissions;
 use App\Auth\Role;
+use App\Hr\HrAccess;
 use App\Hr\Org\ReportingLines;
 use App\Http\Controllers\Controller;
 use App\Models\Department;
@@ -22,10 +24,22 @@ use Illuminate\View\View;
  * adding a person with a one-time setup link, disabling and enabling them, and their role, department and manager,
  * plus adding and renaming departments. Every change goes through the team services (TeamMembers,
  * Departments, ReportingLines), which audit it. Needs manage_team.
+ *
+ * Someone who is not HR for the whole group (App\Hr\HrAccess::managesGroup) opens and changes only the people they
+ * look after, never adds an account (a new account belongs to the whole group), and hands out no role that carries
+ * HR access, the way Onboarding::assignableRoles limits a hire.
  */
 class StaffAccountsController extends Controller
 {
     private const PER_PAGE = 50;
+
+    /** Shown to someone who is not HR for the whole group and tries to re-role, disable or enable an HR account. */
+    public const HR_ACCOUNT_DENIED = 'Only HR for the whole group can change the role of, disable or enable an account with HR access.';
+
+    public function __construct(
+        private readonly HrAccess $access,
+        private readonly Permissions $permissions,
+    ) {}
 
     public function index(Request $request): View
     {
@@ -62,6 +76,7 @@ class StaffAccountsController extends Controller
     public function store(Request $request, TeamMembers $members): RedirectResponse
     {
         $this->authorizeManager($request);
+        $this->access->authorizeGroup($request->user());
         $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
 
         $values = $request->validate([
@@ -86,6 +101,7 @@ class StaffAccountsController extends Controller
     {
         $this->authorizeManager($request);
         abort_if($user->role?->isMachine() ?? false, 404);
+        $this->access->authorizePerson($request->user(), $user);
 
         return view('edition.accounts.edit', [
             'person' => $user->load(['department:id,name', 'reportsTo:id,name']),
@@ -101,6 +117,7 @@ class StaffAccountsController extends Controller
     {
         $this->authorizeManager($request);
         abort_if($user->role?->isMachine() ?? false, 404);
+        $this->access->authorizePerson($request->user(), $user);
 
         $values = $request->validate([
             'role' => ['bail', 'required', $this->offeredRole($request->user(), $user->role)],
@@ -111,6 +128,10 @@ class StaffAccountsController extends Controller
         $role = Role::from($values['role']);
         $department = isset($values['department_id']) ? Department::query()->find($values['department_id']) : null;
         $manager = isset($values['reports_to_id']) ? User::query()->find($values['reports_to_id']) : null;
+
+        if ($user->role !== $role && $this->isHrAccountOutOfReach($request->user(), $user)) {
+            return back()->withInput()->with('error', self::HR_ACCOUNT_DENIED);
+        }
 
         try {
             DB::transaction(function () use ($user, $role, $department, $manager, $members, $departments, $lines, $request): void {
@@ -134,6 +155,11 @@ class StaffAccountsController extends Controller
     public function disable(Request $request, User $user, TeamMembers $members): RedirectResponse
     {
         $this->authorizeManager($request);
+        $this->access->authorizePerson($request->user(), $user);
+
+        if ($this->isHrAccountOutOfReach($request->user(), $user)) {
+            return back()->with('error', self::HR_ACCOUNT_DENIED);
+        }
 
         try {
             $members->disable($user, $request->user());
@@ -148,6 +174,11 @@ class StaffAccountsController extends Controller
     {
         $this->authorizeManager($request);
         abort_if($user->role?->isMachine() ?? false, 404);
+        $this->access->authorizePerson($request->user(), $user);
+
+        if ($this->isHrAccountOutOfReach($request->user(), $user)) {
+            return back()->with('error', self::HR_ACCOUNT_DENIED);
+        }
 
         try {
             $members->enable($user, $request->user());
@@ -192,14 +223,36 @@ class StaffAccountsController extends Controller
     }
 
     /**
-     * The roles this person may hand out: the roles offered, the administrator role only by an administrator, plus the
+     * Whether the member's role carries HR access that this person could not hand out, because they are not HR for the
+     * whole group: changing such a role, or disabling or enabling the account, is left to HR for the whole group. The
+     * administrator and Quality Control accounts are refused by TeamMembers, with its own message.
+     */
+    private function isHrAccountOutOfReach(User $actor, User $member): bool
+    {
+        return $member->role instanceof Role
+            && TeamMembers::mayAssign($member->role, $actor)
+            && ! $this->mayHandOut($actor, $member->role);
+    }
+
+    /**
+     * Whether this person may give the role: the administrator and Quality Control roles only by an administrator
+     * (TeamMembers::mayAssign), and a role that carries HR access only by HR for the whole group.
+     */
+    private function mayHandOut(User $actor, Role $role): bool
+    {
+        return TeamMembers::mayAssign($role, $actor)
+            && ($this->access->managesGroup($actor) || ! $this->permissions->roleHas($role, HrAccess::PERMISSION));
+    }
+
+    /**
+     * The roles this person may hand out: the roles offered, limited as mayHandOut says, plus the
      * person's current role so saving a department or manager never forces a role change.
      *
      * @return list<Role>
      */
     private function rolesFor(User $actor, ?Role $current = null): array
     {
-        $roles = array_values(array_filter(Role::offered(), fn (Role $role): bool => TeamMembers::mayAssign($role, $actor)));
+        $roles = array_values(array_filter(Role::offered(), fn (Role $role): bool => $this->mayHandOut($actor, $role)));
 
         if ($current !== null && ! in_array($current, $roles, true)) {
             $roles[] = $current;

@@ -24,7 +24,8 @@ final class SecondPerson
     public function __construct(private readonly HrAccess $access) {}
 
     /**
-     * Refuses unless the actor holds Manage HR, did not prepare the thing and, when a subject is given, looks after it.
+     * Refuses unless the actor holds Manage HR, did not prepare the thing, is not the person it is about and, when a
+     * subject is given, looks after it.
      */
     public function assertMayApprove(?int $preparedBy, User $actor, string $what, User|HrCompany|int|null $about = null, bool $group = false): void
     {
@@ -34,6 +35,10 @@ final class SecondPerson
             throw new LeaveDenied('You prepared '.$what.', so someone else in HR, or an administrator, approves it.');
         }
 
+        if ($this->isAbout($actor, $about)) {
+            throw new LeaveDenied('This is about you, so someone else in HR, or an administrator, approves '.$what.'.');
+        }
+
         if (! $this->looksAfter($actor, $about, $group)) {
             throw new LeaveDenied('HR who looks after '.$this->subjectName($about).' approves '.$what.'.');
         }
@@ -41,7 +46,7 @@ final class SecondPerson
 
     public function mayApprove(?int $preparedBy, User $actor, User|HrCompany|int|null $about = null, bool $group = false): bool
     {
-        return $this->access->manages($actor) && ($preparedBy === null || $preparedBy !== $actor->id) && $this->looksAfter($actor, $about, $group);
+        return $this->access->manages($actor) && ($preparedBy === null || $preparedBy !== $actor->id) && ! $this->isAbout($actor, $about) && $this->looksAfter($actor, $about, $group);
     }
 
     /**
@@ -91,6 +96,12 @@ final class SecondPerson
         foreach ($this->approvers($maker, $about, $group) as $approver) {
             $approver->notify(new HrNotice(HrNotice::REWARDS_APPROVAL, $title, 'Prepared by '.$maker->name.'. Someone other than them approves it.', $url));
         }
+    }
+
+    /** Whether the matter is about the actor themselves: nobody approves their own pay-out, loan or letter. */
+    private function isAbout(User $actor, User|HrCompany|int|null $about): bool
+    {
+        return $about instanceof User && $about->id === $actor->id;
     }
 
     private function looksAfter(User $actor, User|HrCompany|int|null $about, bool $group): bool

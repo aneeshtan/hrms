@@ -110,7 +110,7 @@ class BonusController extends Controller
         try {
             $csv = $this->bonuses->payrollCsv($run, $request->user());
         } catch (LeaveDenied $denied) {
-            return back()->with('hr_error', $denied->getMessage());
+            return redirect()->route('hr.rewards.bonus.show', $run)->with('hr_error', $denied->getMessage());
         }
 
         return response()->streamDownload(function () use ($csv): void {

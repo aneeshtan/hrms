@@ -145,6 +145,9 @@ class HrNotice extends Notification
     /** Someone asked to switch pay sharing on for a linked install; a second person approves. */
     public const LINK_PAY_APPROVAL = 'hr_link_pay_approval';
 
+    /** The head office replaced a link's secret: group HR and administrators at the subsidiary check it was meant. */
+    public const LINK_SECRET_ROTATED = 'hr_link_secret_rotated';
+
     public function __construct(
         public readonly string $kind,
         public readonly string $title,

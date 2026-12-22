@@ -7,6 +7,7 @@ use App\Hr\Attendance\ClockSites;
 use App\Hr\Attendance\OvertimeRates;
 use App\Hr\HrAccess;
 use App\Hr\LeaveDenied;
+use App\Hr\OwnRecord;
 use App\Http\Controllers\Controller;
 use App\Models\HrClockPunch;
 use App\Models\HrCompany;
@@ -27,6 +28,7 @@ class AttendanceClockController extends Controller
         private readonly ClockSites $sites,
         private readonly OvertimeRates $rates,
         private readonly HrAccess $access,
+        private readonly OwnRecord $ownRecord,
     ) {}
 
     /** The person clocks in or out. Answers the page's script in JSON, or a plain form with a redirect. */
@@ -77,12 +79,17 @@ class AttendanceClockController extends Controller
         return $this->back('clock-rules')->with('hr_status', 'Clock-in for '.$company->name.' is '.($input['enabled'] ? 'on' : 'off').'.');
     }
 
-    /** HR lets one person clock in from anywhere, or takes it back. */
+    /** HR lets one person clock in from anywhere, or takes it back. Never on their own record (OwnRecord). */
     public function setAnywhere(Request $request, User $member): RedirectResponse
     {
         Gate::authorize(HrAccess::PERMISSION);
         abort_if($member->role?->isMachine(), 404);
         $this->access->authorizePerson($request->user(), $member);
+
+        if (! $this->ownRecord->mayKeep($request->user(), $member)) {
+            return $this->back('clock-rules')->with('hr_error', OwnRecord::REFUSED);
+        }
+
         $this->sites->setAnywhere($member, $request->boolean('anywhere'), $request->user());
 
         return $this->back('clock-rules')->with('hr_status', $member->name.($request->boolean('anywhere') ? ' may clock in from anywhere.' : ' clocks in only inside the site boundary.'));

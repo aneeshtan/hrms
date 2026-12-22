@@ -9,6 +9,7 @@ use App\Hr\Rewards\SalaryRanges;
 use App\Models\AuditLog;
 use App\Models\EmployeePay;
 use App\Models\EmployeeProfile;
+use App\Models\HrAccessGrant;
 use App\Models\HrCompany;
 use App\Models\HrGrade;
 use App\Models\HrMinimumWage;
@@ -81,6 +82,11 @@ class RewardsRangesTest extends TestCase
         $this->assertNull(SalaryRanges::rangeFor($this->company, $this->grade));
 
         $this->actingAsStaff($this->person)->post(route('hr.rewards.range-sets.approve', $set))->assertForbidden();
+
+        $groupHrWithoutPay = User::factory()->role(Role::HumanResources)->create(['name' => 'Nadia NoPay']);
+        HrAccessGrant::factory()->holder($groupHrWithoutPay)->create();
+        $this->actingAsStaff($groupHrWithoutPay)->post(route('hr.rewards.range-sets.approve', $set))->assertForbidden();
+        $this->assertSame(HrSalaryRangeSet::DRAFT, $set->refresh()->status);
 
         $this->actingAsStaff($this->secondHr)->post(route('hr.rewards.range-sets.approve', $set))->assertSessionHas('hr_status');
         $this->assertSame(HrSalaryRangeSet::APPROVED, $set->refresh()->status);

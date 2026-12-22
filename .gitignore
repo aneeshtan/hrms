@@ -31,3 +31,4 @@ Thumbs.db
 /resources/*.xlsx
 /fix_*.cjs
 /patch_*.cjs
+/storage/framework/testing

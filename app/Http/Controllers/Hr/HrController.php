@@ -109,6 +109,10 @@ class HrController extends Controller
         abort_if($member->role?->isMachine(), 404);
         $this->access->authorizePerson($request->user(), $member);
 
+        if (! $this->ownRecord->mayKeep($request->user(), $member)) {
+            return redirect()->to(route('hr.people.file', $member).'#change-requests')->with('hr_error', OwnRecord::REFUSED);
+        }
+
         $input = $request->validate([
             'kind' => ['required', Rule::enum(DocumentKind::class)],
             'number' => ['nullable', 'string', 'max:60'],
@@ -133,6 +137,11 @@ class HrController extends Controller
     {
         Gate::authorize(HrAccess::PERMISSION);
         $this->authorizeUserId($request, $employeeDocument->user_id);
+
+        if (! $this->ownRecord->mayKeep($request->user(), $employeeDocument->user_id)) {
+            return redirect()->to(route('hr.people.file', $employeeDocument->user_id).'#change-requests')->with('hr_error', OwnRecord::REFUSED);
+        }
+
         $this->files->removeDocument($employeeDocument, $request->user());
 
         return $request->input('back') === 'file'

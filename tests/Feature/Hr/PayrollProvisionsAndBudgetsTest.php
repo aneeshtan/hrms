@@ -125,6 +125,16 @@ class PayrollProvisionsAndBudgetsTest extends TestCase
             ->assertSee('OPS Operations')->assertSee('6100')->assertSee('Download the file for Finance');
     }
 
+    public function test_a_refused_finance_export_returns_to_the_finance_page_and_never_to_the_referer(): void
+    {
+        $response = $this->actingAsStaff($this->hr)
+            ->withHeader('Referer', 'https://evil.example/sign-in')
+            ->get(route('hr.payroll.finance.export', ['company' => $this->company->id, 'month' => '2027-05']));
+
+        $response->assertRedirect(route('hr.payroll.finance', ['company' => $this->company->id, 'month' => '2027-05']));
+        $response->assertSessionHas('hr_error');
+    }
+
     public function test_a_budget_is_set_against_the_actual_cost_and_headcount_of_the_year_so_far(): void
     {
         foreach (['2027-01', '2027-02'] as $month) {

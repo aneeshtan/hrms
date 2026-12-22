@@ -52,6 +52,22 @@ class AccountPasswordControllerTest extends TestCase
             ->assertRedirectToRoute('login');
     }
 
+    public function test_the_change_moves_this_browser_to_a_new_session_id_so_a_copied_cookie_is_signed_out(): void
+    {
+        $user = User::factory()->create();
+        $oldSessionId = str_repeat('a', 40);
+
+        $this->actingAsStaff($user)->withCookie(config('session.cookie'), $oldSessionId)->put(route('account.password.update'), [
+            'current_password' => 'password',
+            'password' => 'correct-horse-battery',
+            'password_confirmation' => 'correct-horse-battery',
+        ])->assertRedirect();
+
+        $this->assertNotSame($oldSessionId, $this->app['session']->getId());
+        $this->assertSame($user->fresh()->password_changed_at->getTimestamp(), session('auth.logged_in_at'));
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_the_wrong_current_password_is_rejected(): void
     {
         $user = User::factory()->create();

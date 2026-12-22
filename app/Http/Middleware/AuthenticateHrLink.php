@@ -15,7 +15,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Authenticates a call from a linked install (App\Hr\Links): the link key, the side called, the time, a random request
- * id and an HMAC-SHA256 signature over them and the raw body, made with the link's secret. The signature is compared in
+ * id and an HMAC-SHA256 signature over them, the HTTP method, the path called and the raw body, made with the link's
+ * secret (LinkSigner), so a call signed for one endpoint is refused at another. The signature is compared in
  * constant time, a time more than five minutes off is refused, and a request id seen before on the link is refused as a
  * replay. A body over MAX_BODY bytes is refused before anything else. Every failure gets the same answer, so a caller
  * learns nothing about which part was wrong. Each link may make PER_MINUTE calls a minute. No staff session is used,
@@ -24,6 +25,9 @@ use Symfony\Component\HttpFoundation\Response;
 final class AuthenticateHrLink
 {
     public const LINK = 'hr_link';
+
+    /** Whether the call was signed with the link's current secret rather than the one kept for an hour after a rotation. */
+    public const CURRENT_SECRET = 'hr_link_current_secret';
 
     public const MAX_BODY = 1048576;
 
@@ -69,8 +73,11 @@ final class AuthenticateHrLink
 
         RateLimiter::hit($limited, 60);
 
+        $method = $request->getMethod();
+        $path = '/'.$request->path();
+
         if (! LinkSigner::fresh((int) $time, now()->getTimestamp())
-            || ! LinkSigner::matches($link->verifyingSecrets(), $signature, (int) $time, $requestId, $key, $side, $request->getContent())) {
+            || ! LinkSigner::matches($link->verifyingSecrets(), $signature, $method, $path, (int) $time, $requestId, $key, $side, $request->getContent())) {
             return $refused();
         }
 
@@ -82,6 +89,7 @@ final class AuthenticateHrLink
 
         $link->forceFill(['last_contact_at' => now()])->saveQuietly();
         $request->attributes->set(self::LINK, $link);
+        $request->attributes->set(self::CURRENT_SECRET, LinkSigner::matches([$link->secret], $signature, $method, $path, (int) $time, $requestId, $key, $side, $request->getContent()));
         $request->setUserResolver(fn () => null);
 
         return $next($request);

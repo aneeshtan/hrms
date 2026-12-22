@@ -21,10 +21,16 @@ class TwoFactorChallengeController extends Controller
 {
     private const PASSWORD_STEP_SECONDS = 300;
 
-    public function create(Request $request, OfficeNetwork $office, TrustedDevices $trustedDevices): View|RedirectResponse
+    public function create(Request $request, OfficeNetwork $office, TrustedDevices $trustedDevices, TwoFactorAttempts $attempts): View|RedirectResponse
     {
-        if ($this->pendingUser() === null) {
+        $user = $this->pendingUser();
+
+        if ($user === null) {
             return to_route('login')->with('status', 'Please sign in again.');
+        }
+
+        if ($attempts->isLocked($user)) {
+            return $this->refuseLocked($request);
         }
 
         $onOfficeNetwork = $office->contains($request->ip());
@@ -43,6 +49,10 @@ class TwoFactorChallengeController extends Controller
             return to_route('login')->with('status', 'Please sign in again.');
         }
 
+        if ($attempts->isLocked($user)) {
+            return $this->refuseLocked($request);
+        }
+
         $usedRecoveryCode = $request->filled('recovery_code');
         $method = $usedRecoveryCode ? 'recovery_code' : 'authenticator';
         $accepted = $usedRecoveryCode
@@ -53,10 +63,9 @@ class TwoFactorChallengeController extends Controller
             $audit->record('two_factor_failed', null, 'user', $user->id, context: ['method' => $method]);
 
             if ($attempts->recordFailure($user)) {
-                $request->session()->forget(['auth.pending_user_id', 'auth.pending_since']);
                 $audit->record('two_factor_locked', null, 'user', $user->id, context: ['failures' => TwoFactorAttempts::MAX_FAILURES]);
 
-                return to_route('login')->with('status', 'Too many wrong codes. Please sign in again from the start.');
+                return $this->refuseLocked($request);
             }
 
             throw ValidationException::withMessages([$usedRecoveryCode ? 'recovery_code' : 'code' => 'That code is not valid. Try again.']);
@@ -79,6 +88,16 @@ class TwoFactorChallengeController extends Controller
         }
 
         return $redirect;
+    }
+
+    /**
+     * Ends the pending sign-in of an account that used up its wrong codes for the day.
+     */
+    private function refuseLocked(Request $request): RedirectResponse
+    {
+        $request->session()->forget(['auth.pending_user_id', 'auth.pending_since']);
+
+        return to_route('login')->with('status', TwoFactorAttempts::LOCKED_MESSAGE);
     }
 
     /**

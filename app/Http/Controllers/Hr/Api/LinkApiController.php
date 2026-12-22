@@ -36,13 +36,25 @@ class LinkApiController extends Controller
         private readonly AuditLogger $audit,
     ) {}
 
+    /**
+     * Pairing, the one call without a signature. The invitation token is checked before anything else: until it is
+     * known to be open, every failure (too large, not JSON, no token, a wrong or used one) gets the same 403, and
+     * nothing is looked up. The throttle on the route counts every call, these included.
+     */
     public function pair(Request $request): JsonResponse
     {
-        if (HrmsDemo::active() || strlen($request->getContent()) > 4096) {
-            return ApiErrors::response(HrmsDemo::active() ? 404 : 400);
+        if (HrmsDemo::active()) {
+            return ApiErrors::response(404);
         }
 
-        $offer = Validator::make($this->body($request), [
+        $body = strlen($request->getContent()) > 4096 ? null : json_decode($request->getContent(), true, 16);
+        $token = is_array($body) && is_string($body['token'] ?? null) ? $body['token'] : '';
+
+        if (! $this->links->invitationIsOpen($token)) {
+            return ApiErrors::response(403, Links::INVITATION_REFUSED);
+        }
+
+        $offer = Validator::make((array) $body, [
             'token' => ['required', 'string', 'regex:/^[A-Za-z0-9]{48}$/'],
             'install_id' => ['required', 'string', 'regex:/^[a-z0-9]{32}$/'],
             'name' => ['required', 'string', 'max:120'],
@@ -83,6 +95,7 @@ class LinkApiController extends Controller
     public function notice(Request $request): JsonResponse
     {
         $link = $this->link($request);
+        $current = $request->attributes->get(AuthenticateHrLink::CURRENT_SECRET) === true;
         $notice = Validator::make($this->body($request), [
             'event' => ['required', 'string', 'in:paused,resumed,ended,erase_request,rotate'],
             'half' => ['required_if:event,rotate', 'nullable', 'string', 'regex:/^[a-f0-9]{64}$/'],
@@ -97,7 +110,7 @@ class LinkApiController extends Controller
             'resumed' => $link->status === HrLink::PAUSED && $link->paused_by === HrLink::PAUSED_THERE ? $link->forceFill(['status' => HrLink::CONNECTED, 'paused_by' => null])->save() : null,
             'ended' => $this->ended($link),
             'erase_request' => $this->eraseRequested($link),
-            'rotate' => $this->rotate($link, (string) $notice['half']),
+            'rotate' => $this->rotate($link, (string) $notice['half'], $current),
         };
 
         return response()->json(['ok' => true]);
@@ -133,14 +146,18 @@ class LinkApiController extends Controller
         $this->receiver->eraseAll($link, null, 'Erased because '.$link->remote_name.' asked for what it sent to be erased.');
     }
 
-    private function rotate(HrLink $link, string $half): void
+    /** A new secret is taken only from the head office and only under the current secret, never the one kept after a rotation. */
+    private function rotate(HrLink $link, string $half, bool $current): void
     {
         if (! $link->isSubsidiary()) {
             abort(403, 'Only a head office replaces the secret.');
         }
 
-        $this->links->switchSecret($link, $half);
-        $this->audit->record('hr_link_secret_rotated_there', null, 'hr_link', $link->id, null, ['install' => $link->remote_name], withoutClient: true);
+        if (! $current) {
+            abort(403, 'A new secret is taken only in a call signed with the current one.');
+        }
+
+        $this->links->rotatedThere($link, $half);
     }
 
     private function link(Request $request): HrLink

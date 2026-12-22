@@ -3,8 +3,10 @@
 namespace Tests\Feature\Hr;
 
 use App\Auth\Role;
+use App\Hr\OwnRecord;
 use App\Hr\Setup\SetupGuide;
 use App\Models\EmployeeChangeRequest;
+use App\Models\EmployeeDocument;
 use App\Models\EmployeePay;
 use App\Models\EmployeeProfile;
 use App\Models\HrCompany;
@@ -61,6 +63,22 @@ class OwnRecordTest extends TestCase
         $this->assertStringNotContainsString($this->hr->email, app(SetupGuide::class)->staffList($this->hr));
         $this->get(route('hr.people.file', $this->hr))->assertOk()->assertSee('Ask for a change to your file')->assertSee('once Mona Manager approves what you send')->assertSee('Job and employment details')->assertDontSee('Record a pay change');
         $this->get(route('hr.index', ['person' => $this->hr->id]))->assertOk()->assertSee('This is your own file.');
+    }
+
+    public function test_after_launch_hr_cannot_add_replace_or_remove_their_own_documents(): void
+    {
+        $passport = EmployeeDocument::factory()->create(['user_id' => $this->hr->id, 'number' => 'P1111111', 'expires_on' => '2027-06-01']);
+
+        $this->actingAsStaff($this->hr)->post(route('hr.documents.store', $this->hr), ['kind' => 'passport', 'number' => 'P2222222', 'expires_on' => '2035-01-01'])
+            ->assertRedirect(route('hr.people.file', $this->hr).'#change-requests')->assertSessionHas('hr_error', OwnRecord::REFUSED);
+        $this->actingAsStaff($this->hr)->post(route('hr.documents.store', $this->hr), ['kind' => 'visa', 'expires_on' => '2035-01-01'])->assertSessionHas('hr_error', OwnRecord::REFUSED);
+        $this->actingAsStaff($this->hr)->delete(route('hr.documents.destroy', $passport))->assertSessionHas('hr_error', OwnRecord::REFUSED);
+        $this->assertSame(['P1111111', '2027-06-01'], [$passport->fresh()->number, $passport->fresh()->expires_on->toDateString()]);
+        $this->assertSame(1, EmployeeDocument::query()->where('user_id', $this->hr->id)->count());
+
+        $this->actingAsStaff($this->secondHr)->post(route('hr.documents.store', $this->hr), ['kind' => 'visa', 'expires_on' => '2028-01-01'])->assertSessionHas('hr_status');
+        $this->actingAsStaff($this->secondHr)->delete(route('hr.documents.destroy', $passport))->assertSessionHas('hr_status');
+        $this->assertSame(['visa'], EmployeeDocument::query()->where('user_id', $this->hr->id)->get()->map(fn (EmployeeDocument $document): string => $document->kind->value)->all());
     }
 
     public function test_after_launch_the_manager_of_someone_in_hr_decides_their_changes(): void

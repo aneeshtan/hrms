@@ -383,6 +383,22 @@ class PayrollEngineTest extends TestCase
         ])->assertSessionHas('hr_error');
     }
 
+    public function test_hr_does_not_put_themselves_in_an_off_cycle_run(): void
+    {
+        EmployeeProfile::factory()->create(['user_id' => $this->hr->id, 'company_id' => $this->company->id, 'employee_no' => 'WG-099', 'joined_on' => '2025-01-06']);
+        $this->openRun();
+
+        $this->actingAsStaff($this->hr)->post(route('hr.payroll.off-cycle.store'), [
+            'company_id' => $this->company->id, 'month' => '2027-03', 'title' => 'Year-end bonus', 'employee_nos' => "WG-001\nWG-099", 'component' => 'BONUS', 'amount' => '500',
+        ])->assertSessionHas('hr_error', 'Someone else in HR, or an administrator, changes your own payroll line.');
+        $this->assertSame(0, HrPayrollRun::query()->where('off_cycle_no', '>', 0)->count());
+
+        $this->actingAsStaff($this->secondHr)->post(route('hr.payroll.off-cycle.store'), [
+            'company_id' => $this->company->id, 'month' => '2027-03', 'title' => 'Year-end bonus', 'employee_nos' => "WG-001\nWG-099", 'component' => 'BONUS', 'amount' => '500',
+        ])->assertRedirect();
+        $this->assertSame(2, HrPayrollRun::query()->where('off_cycle_no', 1)->sole()->lines()->count());
+    }
+
     public function test_a_company_paid_by_a_provider_keeps_the_inputs_only(): void
     {
         $this->company->update(['payroll_engine' => false]);

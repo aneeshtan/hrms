@@ -265,7 +265,7 @@ class PayrollController extends Controller
         try {
             $csv = $this->finance->csv($company, $month->year, $month->month, $request->user());
         } catch (LeaveDenied $denied) {
-            return back()->with('hr_error', $denied->getMessage());
+            return redirect()->route('hr.payroll.finance', ['company' => $company->id, 'month' => $month->format('Y-m')])->with('hr_error', $denied->getMessage());
         }
 
         return $this->download($csv, 'staff-cost-'.str($company->name)->slug().'-'.$month->format('Y-m').'.csv');

@@ -4,6 +4,7 @@ namespace Tests\Feature\Hr;
 
 use App\Auth\Role;
 use App\Demo\HrmsDemo;
+use App\Hr\Integrations\HostResolver;
 use App\Hr\Links\LinkCallFailed;
 use App\Hr\Links\LinkClient;
 use App\Hr\Links\Links;
@@ -17,8 +18,10 @@ use App\Models\HrLinkInvitation;
 use App\Models\HrLinkPerson;
 use App\Models\HrLinkSyncLog;
 use App\Models\User;
+use App\Notifications\HrNotice;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
 use InvalidArgumentException;
 use ReflectionProperty;
@@ -94,7 +97,7 @@ class LinkedInstallsTest extends TestCase
         ]));
 
         $pairing(str_repeat('a', 32))->assertOk()->assertJsonStructure(['link_key', 'install_id', 'name', 'half']);
-        $pairing(str_repeat('b', 32))->assertStatus(403)->assertJsonPath('error.message', 'The invitation is not valid: it was used already, has expired, or does not exist.');
+        $pairing(str_repeat('b', 32))->assertStatus(403)->assertJsonPath('error.message', Links::INVITATION_REFUSED);
 
         $late = $this->as('ho', fn (): string => app(Links::class)->invite($this->hoAdmin));
         $this->travel(Links::INVITATION_HOURS + 1)->hours();
@@ -131,11 +134,9 @@ class LinkedInstallsTest extends TestCase
         $this->as('sub', fn () => app(Links::class)->connect($second, $this->subAdmin));
     }
 
-    public function test_private_and_plain_http_addresses_are_refused_outside_testing(): void
+    public function test_private_and_plain_http_addresses_are_refused_unless_switched_on_outside_production(): void
     {
-        $this->app['env'] = 'production';
-
-        try {
+        $refusesEvery = function (): void {
             foreach (['http://hooks.example.com', 'https://10.0.0.5', 'https://127.0.0.1', 'https://169.254.169.254', 'https://user:pass@hooks.example.com'] as $address) {
                 try {
                     app(LinkUrls::class)->check($address);
@@ -144,9 +145,74 @@ class LinkedInstallsTest extends TestCase
                     $this->addToAssertionCount(1);
                 }
             }
+        };
+
+        $this->assertTrue(LinkUrls::allowsLocal());
+        $this->assertSame('127.0.0.1', app(LinkUrls::class)->check('http://127.0.0.1:8001')['host']);
+
+        config(['hr.links.allow_local' => false]);
+        $this->assertFalse(LinkUrls::allowsLocal(), 'A non-production environment alone does not allow local addresses.');
+        $refusesEvery();
+
+        config(['hr.links.allow_local' => true]);
+        $this->app['env'] = 'production';
+
+        try {
+            $this->assertFalse(LinkUrls::allowsLocal(), 'The switch is ignored in production.');
+            $refusesEvery();
         } finally {
             $this->app['env'] = 'testing';
         }
+    }
+
+    public function test_pairing_checks_the_invitation_before_anything_else_and_refuses_alike(): void
+    {
+        $lookups = new class extends HostResolver
+        {
+            /** @var list<string> */
+            public array $hosts = [];
+
+            public function resolve(string $host): array
+            {
+                $this->hosts[] = $host;
+
+                return [];
+            }
+        };
+        $this->app->instance(HostResolver::class, $lookups);
+        $this->pair();
+        $lookups->hosts = [];
+        $pairing = fn (array $offer): TestResponse => $this->as('ho', fn () => $this->postJson('/api/hr/link/v1/pair', $offer + [
+            'token' => str_repeat('Q', 48), 'install_id' => str_repeat('n', 32), 'name' => 'Other', 'url' => 'https://other.example.test', 'half' => str_repeat('a', 64),
+        ]));
+
+        // The first pairing call plus these nine refusals use up the ten a minute: failures count against the limit.
+        foreach ([
+            ['url' => 'https://10.0.0.5'],
+            ['url' => 'https://internal.example.test'],
+            ['install_id' => str_repeat('s', 32)],
+            ['install_id' => str_repeat('h', 32)],
+            ['token' => 'short'],
+            ['url' => str_repeat('x', 900)],
+        ] as $offer) {
+            $pairing($offer)->assertStatus(403)->assertJsonPath('error.message', Links::INVITATION_REFUSED);
+        }
+
+        foreach (['not json', '[1, 2]', (string) json_encode(['token' => str_repeat('Q', 48), 'name' => str_repeat('x', 5000)])] as $body) {
+            $this->as('ho', fn () => $this->call('POST', '/api/hr/link/v1/pair', [], [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json'], $body))
+                ->assertStatus(403)->assertJsonPath('error.message', Links::INVITATION_REFUSED);
+        }
+
+        $this->assertSame([], $lookups->hosts, 'No address is looked up before the invitation is known to be open.');
+        $pairing([])->assertStatus(429);
+        $this->travel(61)->seconds();
+
+        HrLink::query()->where('side', HrLink::SUBSIDIARY)->update(['status' => HrLink::ENDED]);
+        $code = $this->as('ho', fn (): string => app(Links::class)->invite($this->hoAdmin));
+        $pairing(['token' => Links::readInvitation($code)['token'], 'install_id' => str_repeat('s', 32)])
+            ->assertStatus(403)->assertJsonPath('error.message', 'That install is already linked to this one.');
+        $this->assertNull(HrLinkInvitation::query()->latest('id')->first()->used_at, 'A refused pairing does not use the invitation up.');
+        $this->assertSame(['other.example.test'], $lookups->hosts);
     }
 
     public function test_only_group_hr_and_administrators_open_linked_installs(): void
@@ -173,6 +239,22 @@ class LinkedInstallsTest extends TestCase
         $this->signed($hoLink, 'sync', $this->emptySync(), key: str_repeat('z', 40))
             ->assertStatus(401)->assertJsonPath('error.message', 'The call could not be verified.');
         $this->postJson('/api/hr/link/v1/sync', $this->emptySync())->assertStatus(401);
+    }
+
+    public function test_a_call_signed_for_one_endpoint_or_method_is_refused_at_another(): void
+    {
+        [$hoLink] = $this->pair();
+
+        $this->signed($hoLink, 'sync', $this->emptySync(), signedFor: 'notice')
+            ->assertStatus(401)->assertJsonPath('error.message', 'The call could not be verified.');
+        $this->signed($hoLink, 'transfer', $this->emptySync(), signedFor: 'sync')->assertStatus(401);
+        $this->signed($hoLink, 'sync', $this->emptySync(), method: 'PUT')->assertStatus(401);
+        $this->signed($hoLink, 'sync', $this->emptySync())->assertOk();
+
+        $this->assertNotSame(
+            LinkSigner::signature($hoLink->secret, 'POST', '/api/hr/link/v1/sync', 1, 'r', 'k', HrLink::HEAD_OFFICE, '{}'),
+            LinkSigner::signature($hoLink->secret, 'GET', '/api/hr/link/v1/sync', 1, 'r', 'k', HrLink::HEAD_OFFICE, '{}'),
+        );
     }
 
     public function test_a_stale_call_and_a_replayed_call_are_refused(): void
@@ -229,8 +311,13 @@ class LinkedInstallsTest extends TestCase
     {
         [$hoLink, $subLink] = $this->pair();
         $old = $hoLink->secret;
+        Notification::fake();
 
         $this->as('ho', fn () => app(Links::class)->rotate($hoLink, $this->hoAdmin));
+
+        $this->assertTrue(AuditLog::query()->where('action', 'hr_link_secret_rotated_there')->where('entity_id', (string) $subLink->id)->exists());
+        Notification::assertSentTo($this->subAdmin, HrNotice::class, fn (HrNotice $notice): bool => $notice->kind === HrNotice::LINK_SECRET_ROTATED
+            && str_contains($notice->body, 'pair again') && $notice->url === route('hr.links.show', $subLink));
 
         $this->assertNotSame($old, $hoLink->fresh()->secret);
         $this->assertSame($hoLink->fresh()->secret, $subLink->fresh()->secret);
@@ -239,6 +326,21 @@ class LinkedInstallsTest extends TestCase
         $this->signed($hoLink->fresh(), 'sync', $this->emptySync(), secret: $old)->assertStatus(401);
         $this->signed($hoLink->fresh(), 'sync', $this->emptySync())->assertOk();
         $this->assertStringNotContainsString($hoLink->fresh()->secret, (string) json_encode(AuditLog::query()->get()->toArray()));
+    }
+
+    public function test_a_rotation_is_taken_only_under_the_current_secret(): void
+    {
+        [$hoLink, $subLink] = $this->pair();
+        $old = $subLink->secret;
+        $this->as('ho', fn () => app(Links::class)->rotate($hoLink, $this->hoAdmin));
+        $current = $subLink->fresh()->secret;
+
+        $this->signedToSubsidiary($subLink->fresh(), 'notice', ['event' => 'rotate', 'half' => str_repeat('b', 64)], $old)->assertStatus(403);
+        $this->assertSame($current, $subLink->fresh()->secret, 'The secret kept after a rotation cannot start another.');
+
+        $this->signedToSubsidiary($subLink->fresh(), 'notice', ['event' => 'paused'], $old)->assertOk();
+        $this->signedToSubsidiary($subLink->fresh(), 'notice', ['event' => 'rotate', 'half' => str_repeat('b', 64)], $current)->assertOk();
+        $this->assertSame(LinkSigner::rotated($current, str_repeat('b', 64)), $subLink->fresh()->secret);
     }
 
     public function test_ending_with_keep_freezes_the_data_and_marks_it_no_longer_linked(): void
@@ -321,20 +423,44 @@ class LinkedInstallsTest extends TestCase
     }
 
     /**
-     * A call to the head office's half of a link, signed the way the subsidiary's code signs it.
+     * A call to the head office's half of a link, signed the way the subsidiary's code signs it. $signedFor and $method
+     * sign it for another endpoint or method than the one it is sent to.
      *
      * @param  array<string, mixed>|string  $data
      */
-    private function signed(HrLink $hoLink, string $endpoint, array|string $data, ?string $secret = null, ?int $time = null, ?string $requestId = null, ?string $key = null): TestResponse
+    private function signed(HrLink $hoLink, string $endpoint, array|string $data, ?string $secret = null, ?int $time = null, ?string $requestId = null, ?string $key = null, ?string $signedFor = null, string $method = 'POST'): TestResponse
     {
         $body = is_string($data) ? $data : LinkClient::encode($data);
-        $headers = LinkSigner::headers($secret ?? $hoLink->secret, $key ?? $hoLink->link_key, HrLink::HEAD_OFFICE, $body, $time ?? now()->getTimestamp(), $requestId);
+        $headers = LinkSigner::headers($secret ?? $hoLink->secret, $key ?? $hoLink->link_key, HrLink::HEAD_OFFICE, $method, LinkClient::PATH.($signedFor ?? $endpoint), $body, $time ?? now()->getTimestamp(), $requestId);
+
+        return $this->as('ho', fn () => $this->call('POST', LinkClient::PATH.$endpoint, [], [], [], $this->signedServer($headers), $body));
+    }
+
+    /**
+     * A call to the subsidiary's half of a link, signed the way the head office's code signs it.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function signedToSubsidiary(HrLink $subLink, string $endpoint, array $data, string $secret): TestResponse
+    {
+        $body = LinkClient::encode($data);
+        $headers = LinkSigner::headers($secret, $subLink->link_key, HrLink::SUBSIDIARY, 'POST', LinkClient::PATH.$endpoint, $body, now()->getTimestamp());
+
+        return $this->as('sub', fn () => $this->call('POST', LinkClient::PATH.$endpoint, [], [], [], $this->signedServer($headers), $body));
+    }
+
+    /**
+     * @param  array<string, string>  $headers
+     * @return array<string, string>
+     */
+    private function signedServer(array $headers): array
+    {
         $server = ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json'];
 
         foreach ($headers as $name => $value) {
             $server['HTTP_'.strtoupper(str_replace('-', '_', $name))] = $value;
         }
 
-        return $this->as('ho', fn () => $this->call('POST', '/api/hr/link/v1/'.$endpoint, [], [], [], $server, $body));
+        return $server;
     }
 }

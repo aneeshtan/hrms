@@ -184,7 +184,7 @@ final class PayrollRuns
     /**
      * Opens an off-cycle run of a company's month for chosen people: a bonus, arrears or a correction paid beside the
      * month's own run. Only for a company whose payroll is worked out here. Its lines hold one-off lines only; with a
-     * component and amount, each person starts with that one-off line.
+     * component and amount, each person starts with that one-off line. The preparer never lists themselves.
      *
      * @param  list<int>  $userIds
      * @param  array{label: string, amount: float, component: string}|null  $first
@@ -197,6 +197,10 @@ final class PayrollRuns
 
         if (! $company->payroll_engine) {
             throw new LeaveDenied('Off-cycle runs are for a company whose payroll is worked out here. Turn that on under Pay components first.');
+        }
+
+        if (in_array($actor->id, $userIds, true)) {
+            throw new LeaveDenied('Someone else in HR, or an administrator, changes your own payroll line.');
         }
 
         $people = User::query()->whereIn('id', $userIds)->whereHas('employeeProfile', fn ($profile) => $profile->whereIn('company_id', $companyIds))->with('employeeProfile')->orderBy('name')->get();

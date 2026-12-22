@@ -20,6 +20,7 @@ use App\Hr\HrAccess;
 use App\Hr\LeaveDenied;
 use App\Hr\LeaveDesk;
 use App\Hr\Org\Organisation;
+use App\Hr\OwnRecord;
 use App\Hr\Rewards\CsvSheet;
 use App\Hr\Shifts\Rosters;
 use App\Hr\Shifts\ShiftFor;
@@ -66,6 +67,7 @@ class AttendanceController extends Controller
         private readonly ClockIn $clock,
         private readonly OvertimeRates $overtimeRates,
         private readonly Rosters $rosters,
+        private readonly OwnRecord $ownRecord,
     ) {}
 
     /** People a page on the board and the month grid. */
@@ -237,6 +239,10 @@ class AttendanceController extends Controller
             $person = Departments::staff(User::query())->findOrFail((int) $userId);
             $this->hrAccess->authorizePerson($request->user(), $person);
 
+            if (! $this->ownRecord->mayKeep($request->user(), $person)) {
+                return $this->back('unmatched')->with('hr_error', OwnRecord::REFUSED);
+            }
+
             try {
                 $this->imports->link($person, (string) $scannerId, $request->user());
                 $linked++;
@@ -248,12 +254,16 @@ class AttendanceController extends Controller
         return $this->back('unmatched')->with('hr_status', $linked === 0 ? 'Nothing was linked: choose a person for at least one scanner ID.' : $linked.' scanner '.($linked === 1 ? 'ID is' : 'IDs are').' linked and their days attached.');
     }
 
-    /** HR sets or clears one person's scanner ID from their staff file. */
+    /** HR sets or clears one person's scanner ID from their staff file. Never their own (OwnRecord). */
     public function linkOne(Request $request, User $member): RedirectResponse
     {
         Gate::authorize(HrAccess::PERMISSION);
         abort_if($member->role?->isMachine(), 404);
         $this->hrAccess->authorizePerson($request->user(), $member);
+
+        if (! $this->ownRecord->mayKeep($request->user(), $member)) {
+            return redirect()->to(route('hr.people.file', $member).'#change-requests')->with('hr_error', OwnRecord::REFUSED);
+        }
 
         $input = $request->validate(['scanner_user_id' => ['nullable', 'string', 'max:40']]);
         $back = redirect()->to(route('hr.people.file', $member).'#attendance');

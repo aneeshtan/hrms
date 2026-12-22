@@ -29,8 +29,16 @@ class HrDoctorTest extends TestCase
             'mail.default' => 'smtp',
             'hr.brand.mail_from_address' => 'noreply@acme.example',
             'hr.backup_key' => 'base64:'.base64_encode(str_repeat('k', 32)),
+            'hr.demo.hrms.enabled' => false,
         ]);
         User::factory()->count(2)->role(Role::Administrator)->create();
+        $this->app['env'] = 'production';
+    }
+
+    protected function tearDown(): void
+    {
+        $this->app['env'] = 'testing';
+        parent::tearDown();
     }
 
     public function test_a_healthy_install_passes_and_reports_as_json(): void
@@ -45,7 +53,7 @@ class HrDoctorTest extends TestCase
 
         $this->assertTrue($report['ok']);
         $checks = collect($report['checks'])->keyBy('key');
-        foreach (['app_key', 'data_vault', 'database', 'migrations', 'mail', 'storage', 'queue', 'scheduler', 'backup_key', 'backup', 'debug', 'https', 'cookies', 'two_factor', 'administrators', 'grants'] as $key) {
+        foreach (['app_key', 'data_vault', 'database', 'migrations', 'mail', 'storage', 'queue', 'scheduler', 'backup_key', 'backup', 'app_env', 'debug', 'https', 'cookies', 'two_factor', 'demo', 'administrators', 'grants'] as $key) {
             $this->assertTrue($checks->has($key), $key.' is checked');
         }
         $this->assertSame('ok', $checks['administrators']['status']);
@@ -54,6 +62,34 @@ class HrDoctorTest extends TestCase
 
         $this->assertSame($audits, AuditLog::query()->count(), 'The doctor writes nothing.');
         $this->assertSame($settings, Setting::query()->count());
+    }
+
+    public function test_an_environment_other_than_production_fails(): void
+    {
+        $this->app['env'] = 'local';
+
+        $this->assertSame(1, Artisan::call('hr:doctor', ['--json' => true]));
+        $report = json_decode(Artisan::output(), true);
+        $check = collect($report['checks'])->keyBy('key')['app_env'];
+
+        $this->assertFalse($report['ok']);
+        $this->assertSame('fail', $check['status']);
+        $this->assertStringContainsString('APP_ENV is "local", not production', $check['detail']);
+        $this->assertStringContainsString('Set APP_ENV=production', $check['detail']);
+    }
+
+    public function test_the_demo_fails_when_it_is_on_without_an_access_code(): void
+    {
+        config(['hr.demo.hrms.enabled' => true, 'hr.demo.hrms.access_code' => '']);
+
+        $this->assertSame(1, Artisan::call('hr:doctor', ['--json' => true]));
+        $check = collect(json_decode(Artisan::output(), true)['checks'])->keyBy('key')['demo'];
+        $this->assertSame('fail', $check['status']);
+        $this->assertStringContainsString('Set HRMS_DEMO_CODE', $check['detail']);
+
+        config(['hr.demo.hrms.access_code' => 'open-sesame-2027']);
+        $this->assertSame(0, Artisan::call('hr:doctor', ['--json' => true]));
+        $this->assertSame('ok', collect(json_decode(Artisan::output(), true)['checks'])->keyBy('key')['demo']['status']);
     }
 
     public function test_debug_mode_plain_http_and_insecure_cookies_fail(): void

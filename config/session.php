@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Str;
 
-$production = env('APP_ENV') === 'production';
+// The same default as config/app.php: an install with no APP_ENV runs as production, so it gets production's cookies.
+$production = env('APP_ENV', 'production') === 'production';
 
 return [
 

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Http\Controllers\Auth;
 
 use App\Auth\TwoFactor;
+use App\Auth\TwoFactorAttempts;
 use App\Models\User;
 use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
@@ -147,11 +148,45 @@ class TwoFactorChallengeControllerTest extends TestCase
         $locked->assertRedirectToRoute('login');
         $locked->assertSessionMissing('auth.pending_user_id');
         $locked->assertSessionMissing('auth.pending_since');
-        $locked->assertSessionHas('status', 'Too many wrong codes. Please sign in again from the start.');
+        $locked->assertSessionHas('status', TwoFactorAttempts::LOCKED_MESSAGE);
         $this->assertDatabaseHas('audit_logs', ['action' => 'two_factor_locked', 'entity_id' => (string) $user->id]);
 
         $this->post(route('two-factor.challenge'), ['code' => $this->currentCode()])->assertRedirectToRoute('login');
         $this->assertGuest();
+    }
+
+    public function test_the_lock_outlasts_a_fresh_password_step_and_refuses_even_a_correct_code_until_the_day_is_over(): void
+    {
+        $user = User::factory()->create();
+        $twoFactor = $this->app->make(TwoFactor::class);
+        $codes = $twoFactor->generateRecoveryCodes();
+        $user->forceFill(['two_factor_recovery_codes' => $twoFactor->hashRecoveryCodes($codes)])->save();
+        $this->withoutMiddleware(ThrottleRequests::class)->withPendingLogin($user);
+
+        foreach (range(1, TwoFactorAttempts::MAX_FAILURES) as $attempt) {
+            $this->post(route('two-factor.challenge'), ['code' => '000000']);
+        }
+
+        $this->withPendingLogin($user);
+        $this->get(route('two-factor.challenge'))
+            ->assertRedirectToRoute('login')
+            ->assertSessionHas('status', TwoFactorAttempts::LOCKED_MESSAGE);
+
+        $this->withPendingLogin($user);
+        $correct = $this->post(route('two-factor.challenge'), ['code' => $this->currentCode()]);
+        $correct->assertRedirectToRoute('login');
+        $correct->assertSessionMissing('auth.pending_user_id');
+
+        $this->withPendingLogin($user);
+        $this->post(route('two-factor.challenge'), ['recovery_code' => $codes[0]])->assertRedirectToRoute('login');
+        $this->assertGuest();
+        $this->assertCount(10, $user->fresh()->two_factor_recovery_codes);
+
+        $this->travel(25)->hours();
+        $user->forceFill(['two_factor_last_timestep' => null])->save();
+        $this->withPendingLogin($user);
+        $this->post(route('two-factor.challenge'), ['code' => $this->currentCode()])->assertRedirectToRoute('hr.index');
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_a_correct_code_after_nine_failures_signs_in_and_resets_the_counter(): void

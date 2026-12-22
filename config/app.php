@@ -39,8 +39,8 @@ return [
     |
     */
 
-    // A production environment file cannot turn detailed error pages back on.
-    'debug' => env('APP_ENV') === 'production' ? false : (bool) env('APP_DEBUG', false),
+    // A production environment file cannot turn detailed error pages back on; no APP_ENV counts as production, as above.
+    'debug' => env('APP_ENV', 'production') === 'production' ? false : (bool) env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------

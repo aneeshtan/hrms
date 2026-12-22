@@ -5,6 +5,7 @@ namespace Tests\Feature\Hr;
 use App\Auth\MachineTokens;
 use App\Auth\Role;
 use App\Hr\Attendance\BiostarDailyReport;
+use App\Hr\OwnRecord;
 use App\Models\AuditLog;
 use App\Models\EmployeeProfile;
 use App\Models\HrAttendanceDay;
@@ -180,6 +181,24 @@ CSV;
         $this->assertSame($later->id, $day->import_id);
 
         $this->actingAsStaff($this->hr)->get(route('hr.attendance.index'))->assertOk()->assertSee('evening.csv');
+    }
+
+    public function test_hr_does_not_set_or_link_their_own_scanner_id(): void
+    {
+        $secondHr = User::factory()->role(Role::HumanResources)->create(['name' => 'Huda HR']);
+
+        $this->actingAsStaff($this->hr)->put(route('hr.attendance.scanner-id.update', $this->hr), ['scanner_user_id' => '700'])
+            ->assertRedirect(route('hr.people.file', $this->hr).'#change-requests')->assertSessionHas('hr_error', OwnRecord::REFUSED);
+        $this->assertNull($this->hr->employeeProfile()->value('scanner_user_id'));
+
+        $this->actingAsStaff($secondHr)->put(route('hr.attendance.scanner-id.update', $this->hr), ['scanner_user_id' => '700'])->assertSessionHas('hr_status');
+        $this->assertSame('700', $this->hr->employeeProfile()->value('scanner_user_id'));
+
+        // Nor link the scanner's unlinked days to themselves from the list.
+        $this->upload($this->hr, self::SAMPLE, 'daily.csv');
+        $this->actingAsStaff($this->hr)->put(route('hr.attendance.links.store'), ['links' => ['396' => $this->hr->id]])->assertSessionHas('hr_error', OwnRecord::REFUSED);
+        $this->assertSame(0, HrAttendanceDay::query()->where('user_id', $this->hr->id)->count());
+        $this->assertSame('700', $this->hr->employeeProfile()->value('scanner_user_id'));
     }
 
     public function test_unknown_scanner_ids_are_kept_and_attached_once_hr_links_them(): void

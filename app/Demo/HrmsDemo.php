@@ -41,7 +41,7 @@ final class HrmsDemo
 
     public static function enabled(): bool
     {
-        return (bool) config('hr.demo.hrms.enabled', true);
+        return (bool) config('hr.demo.hrms.enabled', false);
     }
 
     /** Whether this request (or command) is being served as the demo. */

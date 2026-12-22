@@ -3,9 +3,15 @@
 namespace Tests\Feature\Edition;
 
 use App\Auth\Role;
+use App\Auth\RolePermissionOverrides;
+use App\Http\Controllers\Edition\StaffAccountsController;
 use App\Models\AuditLog;
 use App\Models\Department;
+use App\Models\EmployeeProfile;
+use App\Models\HrAccessGrant;
+use App\Models\HrCompany;
 use App\Models\User;
+use App\Team\TeamMembers;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -113,6 +119,70 @@ class StaffAccountsTest extends TestCase
         $this->assertTrue($this->admin->refresh()->is_active);
     }
 
+    public function test_a_team_manager_who_is_not_an_administrator_cannot_demote_disable_or_enable_an_administrator(): void
+    {
+        $hr = $this->hrWhoManagesTheTeam();
+        $otherAdmin = User::factory()->role(Role::Administrator)->create();
+        $qualityControl = User::factory()->role(Role::QualityControl)->create();
+        $disabledAdmin = User::factory()->role(Role::Administrator)->create(['is_active' => false]);
+
+        $this->actingAsStaff($hr)->put(route('hr.accounts.update', $otherAdmin), ['role' => Role::Employee->value])
+            ->assertSessionHas('error', TeamMembers::ADMINISTRATOR_MEMBER_DENIED);
+        $this->assertSame(Role::Administrator, $otherAdmin->refresh()->role);
+
+        $this->actingAsStaff($hr)->post(route('hr.accounts.disable', $qualityControl))->assertSessionHas('error', TeamMembers::ADMINISTRATOR_MEMBER_DENIED);
+        $this->assertTrue($qualityControl->refresh()->is_active);
+
+        $this->actingAsStaff($hr)->post(route('hr.accounts.enable', $disabledAdmin))->assertSessionHas('error', TeamMembers::ADMINISTRATOR_MEMBER_DENIED);
+        $this->assertFalse($disabledAdmin->refresh()->is_active);
+
+        $this->actingAsStaff($this->admin)->put(route('hr.accounts.update', $otherAdmin), ['role' => Role::Employee->value])->assertSessionHas('status');
+        $this->assertSame(Role::Employee, $otherAdmin->refresh()->role);
+    }
+
+    public function test_hr_for_one_company_works_only_on_its_people_and_hands_out_no_hr_role(): void
+    {
+        $gulf = HrCompany::factory()->create(['country' => 'AE']);
+        $elsewhere = HrCompany::factory()->create(['country' => 'OM']);
+        $companyHr = $this->hrWhoManagesTheTeam();
+        HrAccessGrant::factory()->holder($companyHr)->company($gulf)->create();
+        $inGulf = User::factory()->role(Role::Employee)->create();
+        $hrInGulf = User::factory()->role(Role::HumanResources)->create();
+        $outside = User::factory()->role(Role::Employee)->create();
+        EmployeeProfile::factory()->create(['user_id' => $inGulf->id, 'company_id' => $gulf->id]);
+        EmployeeProfile::factory()->create(['user_id' => $hrInGulf->id, 'company_id' => $gulf->id]);
+        EmployeeProfile::factory()->create(['user_id' => $outside->id, 'company_id' => $elsewhere->id]);
+
+        $this->actingAsStaff($companyHr)->post(route('hr.accounts.store'), [
+            'name' => 'Nina New', 'email' => 'nina@example.com', 'role' => Role::HumanResources->value,
+        ])->assertForbidden();
+        $this->assertFalse(User::query()->where('email', 'nina@example.com')->exists());
+
+        $this->actingAsStaff($companyHr)->get(route('hr.accounts.edit', $outside))->assertForbidden();
+        $this->actingAsStaff($companyHr)->put(route('hr.accounts.update', $outside), [
+            'role' => Role::Employee->value, 'reports_to_id' => $companyHr->id,
+        ])->assertForbidden();
+        $this->assertNull($outside->refresh()->reports_to_id);
+        $this->actingAsStaff($companyHr)->post(route('hr.accounts.disable', $outside))->assertForbidden();
+        $this->assertTrue($outside->refresh()->is_active);
+
+        $this->actingAsStaff($companyHr)->put(route('hr.accounts.update', $inGulf), ['role' => Role::HumanResources->value])
+            ->assertSessionHasErrors('role');
+        $this->assertSame(Role::Employee, $inGulf->refresh()->role);
+
+        $this->actingAsStaff($companyHr)->put(route('hr.accounts.update', $hrInGulf), ['role' => Role::Employee->value])
+            ->assertSessionHas('error', StaffAccountsController::HR_ACCOUNT_DENIED);
+        $this->actingAsStaff($companyHr)->post(route('hr.accounts.disable', $hrInGulf))->assertSessionHas('error', StaffAccountsController::HR_ACCOUNT_DENIED);
+        $this->assertSame(Role::HumanResources, $hrInGulf->refresh()->role);
+        $this->assertTrue($hrInGulf->is_active);
+
+        $this->actingAsStaff($companyHr)->put(route('hr.accounts.update', $inGulf), [
+            'role' => Role::Manager->value, 'reports_to_id' => $companyHr->id,
+        ])->assertSessionHas('status');
+        $this->assertSame(Role::Manager, $inGulf->refresh()->role);
+        $this->assertSame($companyHr->id, (int) $inGulf->reports_to_id);
+    }
+
     public function test_an_employee_reaches_their_own_hr_and_not_the_accounts_page(): void
     {
         $person = User::factory()->role(Role::Employee)->create();
@@ -121,5 +191,13 @@ class StaffAccountsTest extends TestCase
         $this->actingAsStaff($person)->get(route('hr.accounts.index'))->assertForbidden();
         $this->actingAsStaff($person)->post(route('hr.accounts.store'), ['name' => 'X', 'email' => 'x@example.com', 'role' => 'employee'])->assertForbidden();
         $this->actingAsStaff($this->admin)->get(route('hr.index'))->assertSee('Staff accounts');
+    }
+
+    /** Someone with the HR role, which an administrator gave the manage_team switch on Roles & permissions. */
+    private function hrWhoManagesTheTeam(): User
+    {
+        $this->app->make(RolePermissionOverrides::class)->set(Role::HumanResources, 'manage_team', true, false, $this->admin);
+
+        return User::factory()->role(Role::HumanResources)->create(['name' => 'Hana HR']);
     }
 }

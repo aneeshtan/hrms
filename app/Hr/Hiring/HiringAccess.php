@@ -3,6 +3,7 @@
 namespace App\Hr\Hiring;
 
 use App\Hr\HrAccess;
+use App\Models\EmployeeProfile;
 use App\Models\HrApplication;
 use App\Models\HrCandidate;
 use App\Models\HrInterview;
@@ -12,6 +13,7 @@ use App\Models\HrRequisition;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 
 /**
  * Who sees what in Hiring. HR sees and does everything for the requisitions of the companies they look after (a
@@ -93,6 +95,21 @@ final class HiringAccess
     public function authorizeOffer(User $user, HrOffer $offer): void
     {
         $this->managesOffer($user, $offer) || throw new AuthorizationException('That offer is outside the hiring you look after.');
+    }
+
+    /**
+     * The people who left that this person may name as the one a requisition replaces: for HR, the leavers they look
+     * after; for anyone else, only their own former direct reports.
+     *
+     * @return EloquentBuilder<User>
+     */
+    public function replaceable(User $user): EloquentBuilder
+    {
+        $leavers = User::query()->whereIn('id', EmployeeProfile::query()->whereNotNull('left_on')->select('user_id'));
+
+        return $this->manages($user)
+            ? $this->access->managed($user)->constrainUsers($leavers, 'id')
+            : $leavers->where('reports_to_id', $user->id);
     }
 
     /** Whether anyone with an active account reports to this person. */

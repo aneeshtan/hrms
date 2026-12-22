@@ -65,6 +65,27 @@ class ProductionSecurityConfigTest extends TestCase
         $this->assertSame(['192.0.2.10', '10.0.0.0/8'], $proxies);
     }
 
+    public function test_an_install_without_app_env_is_production_for_cookies_and_debug_too(): void
+    {
+        $this->withEnv(['APP_ENV' => false, 'APP_DEBUG' => 'true', 'SESSION_SECURE_COOKIE' => 'false', 'SESSION_ENCRYPT' => 'false', 'SESSION_HTTP_ONLY' => 'false']);
+
+        $session = require config_path('session.php');
+        $app = require config_path('app.php');
+
+        $this->assertSame('production', $app['env']);
+        $this->assertFalse($app['debug']);
+        $this->assertTrue($session['secure']);
+        $this->assertTrue($session['encrypt']);
+        $this->assertTrue($session['http_only']);
+    }
+
+    public function test_the_demo_is_off_unless_switched_on(): void
+    {
+        $this->withEnv(['HRMS_DEMO_ENABLED' => false]);
+
+        $this->assertFalse((require config_path('hr.php'))['demo']['hrms']['enabled']);
+    }
+
     public function test_office_network_list_rejects_a_wildcard_and_keeps_literal_addresses(): void
     {
         $this->withEnv([

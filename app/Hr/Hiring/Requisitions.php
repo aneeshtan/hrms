@@ -62,6 +62,11 @@ final class Requisitions
             throw new LeaveDenied('Choose the person being replaced from the people you look after.');
         }
 
+        if (($input['replaces_user_id'] ?? null) !== null && ! $this->access->manages($actor)
+            && ! $this->hiring->replaceable($actor)->whereKey((int) $input['replaces_user_id'])->exists()) {
+            throw new LeaveDenied('Choose the person being replaced from the people who reported to you.');
+        }
+
         if (! $this->access->manages($actor) || empty($input['hiring_manager_id'])) {
             $input['hiring_manager_id'] = $actor->id;
         }

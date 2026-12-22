@@ -36,6 +36,9 @@ class Links
     /** How long the secret before a rotation is still accepted, in minutes. */
     public const PREVIOUS_SECRET_MINUTES = 60;
 
+    /** The one answer to a pairing call whose invitation is not open, and to anything wrong before that is known. */
+    public const INVITATION_REFUSED = 'The invitation is not valid: it was used already, has expired, or does not exist.';
+
     public function __construct(
         private readonly AuditLogger $audit,
         private readonly LinkIdentity $identity,
@@ -136,7 +139,25 @@ class Links
     }
 
     /**
-     * The head office's side of pairing, answering the subsidiary's call.
+     * Whether a pairing token belongs to an invitation that is unused and unexpired. It is looked up by its SHA-256
+     * hash and compared again in constant time; nothing is claimed. Pairing checks this before anything else, so a
+     * caller without a valid invitation learns nothing about this install and makes it look nothing up.
+     */
+    public function invitationIsOpen(string $token): bool
+    {
+        if (preg_match('/^[A-Za-z0-9]{48}$/', $token) !== 1) {
+            return false;
+        }
+
+        $hash = hash('sha256', $token);
+        $invitation = HrLinkInvitation::query()->where('token_hash', $hash)->whereNull('used_at')->where('expires_at', '>', now())->first();
+
+        return $invitation instanceof HrLinkInvitation && hash_equals((string) $invitation->token_hash, $hash);
+    }
+
+    /**
+     * The head office's side of pairing, answering the subsidiary's call. The invitation is checked first; only a
+     * caller holding an open one reaches the other checks, the address check and its DNS lookup.
      *
      * @param  array{token: string, install_id: string, name: string, url: string, half: string}  $offer
      * @return array{link_key: string, install_id: string, name: string, half: string}
@@ -145,6 +166,10 @@ class Links
      */
     public function acceptPairing(array $offer): array
     {
+        if (! $this->invitationIsOpen($offer['token'])) {
+            throw new InvalidArgumentException(self::INVITATION_REFUSED);
+        }
+
         $this->assertNotSubsidiary('This install is a subsidiary and cannot take subsidiaries of its own.');
 
         if ($offer['install_id'] === $this->identity->id()) {
@@ -167,7 +192,7 @@ class Links
                 ->whereNull('used_at')->where('expires_at', '>', now())->update(['used_at' => now()]);
 
             if ($claimed !== 1) {
-                throw new InvalidArgumentException('The invitation is not valid: it was used already, has expired, or does not exist.');
+                throw new InvalidArgumentException(self::INVITATION_REFUSED);
             }
 
             $link = new HrLink([
@@ -273,6 +298,29 @@ class Links
 
         $this->switchSecret($link, $half);
         $this->audit->record('hr_link_secret_rotated', $actor, 'hr_link', $link->id, null, ['install' => $link->remote_name]);
+    }
+
+    /**
+     * A subsidiary takes the new secret its head office sent in a rotate notice, signed with the current secret (the
+     * caller refuses one signed with the secret kept after an earlier rotation). It takes effect at once: a pending
+     * state would need both installs to agree on when to switch, which the protocol does not have. So that a rotation
+     * nobody at the head office made cannot pass unseen, it is audited and every active member of group HR and every
+     * administrator here is told. Someone holding a leaked secret can still send one; the way back is to end this link
+     * (or have the head office end it) and pair again with a new invitation, which shares nothing with the old secret.
+     */
+    public function rotatedThere(HrLink $link, string $half): void
+    {
+        $this->switchSecret($link, $half);
+        $this->audit->record('hr_link_secret_rotated_there', null, 'hr_link', $link->id, null, ['install' => $link->remote_name], withoutClient: true);
+
+        foreach ($this->access->hrPeople(withAdministrators: true)->filter(fn (User $user): bool => $user->is_active && $this->mayManage($user)) as $member) {
+            $member->notify(new HrNotice(
+                HrNotice::LINK_SECRET_ROTATED,
+                $link->remote_name.' replaced the secret of your link',
+                'If nobody there did this on purpose, the secret may have leaked: end the link and pair again with a new invitation.',
+                route('hr.links.show', $link),
+            ));
+        }
     }
 
     /** Moves a link to the next secret, keeping the old one for a short while. */

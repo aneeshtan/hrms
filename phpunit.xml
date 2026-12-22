@@ -43,5 +43,7 @@
         <env name="HR_STAFF_NOTICES_AFTER_RESPONSE" value="false"/>
         <env name="HR_ATTENDANCE_COUNTS_FROM" value="2020-01-01"/>
         <env name="HR_FX_CENTRAL_BANK_ON_DEMAND" value="false"/>
+        <!-- The demo is off unless switched on; the demo tests need it on. -->
+        <env name="HRMS_DEMO_ENABLED" value="true"/>
     </php>
 </phpunit>

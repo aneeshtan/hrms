@@ -4,6 +4,7 @@ namespace Tests\Feature\Hr;
 
 use App\Auth\Role;
 use App\Hr\Attendance\AttendanceImports;
+use App\Hr\OwnRecord;
 use App\Models\AuditLog;
 use App\Models\EmployeeProfile;
 use App\Models\HrAccessGrant;
@@ -119,6 +120,19 @@ class AttendanceClockInTest extends TestCase
         $this->assertSame(0, HrClockPunch::query()->count());
         $this->assertSame(3, AuditLog::query()->where('action', 'hr_clock_refused')->count());
         $this->assertStringNotContainsString('25.21', (string) json_encode(AuditLog::query()->where('action', 'hr_clock_refused')->pluck('after')));
+    }
+
+    public function test_hr_does_not_let_themselves_clock_in_from_anywhere(): void
+    {
+        EmployeeProfile::factory()->create(['user_id' => $this->gulfHr->id, 'company_id' => $this->gulf->id, 'joined_on' => '2025-01-01']);
+        $secondGulfHr = User::factory()->role(Role::HumanResources)->create(['name' => 'Gina Gulf']);
+        HrAccessGrant::factory()->holder($secondGulfHr)->country('AE')->create();
+
+        $this->actingAsStaff($this->gulfHr)->put(route('hr.attendance.clock-anywhere', $this->gulfHr), ['anywhere' => 1])->assertSessionHas('hr_error', OwnRecord::REFUSED);
+        $this->assertFalse((bool) $this->gulfHr->employeeProfile()->value('clock_anywhere'));
+
+        $this->actingAsStaff($secondGulfHr)->put(route('hr.attendance.clock-anywhere', $this->gulfHr), ['anywhere' => 1])->assertSessionHas('hr_status');
+        $this->assertTrue((bool) $this->gulfHr->employeeProfile()->value('clock_anywhere'));
     }
 
     public function test_field_staff_clock_in_from_anywhere_and_a_day_holds_at_most_six_punches(): void

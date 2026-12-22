@@ -3,6 +3,7 @@
 namespace App\Edition;
 
 use App\Auth\Role;
+use App\Demo\HrmsDemo;
 use App\Models\HrAccessGrant;
 use App\Models\User;
 use App\Security\DataVault;
@@ -79,10 +80,12 @@ final class InstallChecks
             ...$checks,
             $this->backupKey(),
             $this->lastBackup(),
+            $this->appEnvironment(),
             $this->debug(),
             $this->httpsUrl(),
             $this->cookies(),
             $this->twoFactor(),
+            $this->demo(),
             $tables ? $this->administrators() : $this->skipped('administrators', 'Administrators'),
             $tables ? $this->orphanGrants() : $this->skipped('grants', 'HR access grants'),
         ];
@@ -245,6 +248,14 @@ final class InstallChecks
     }
 
     /** @return Check */
+    private function appEnvironment(): array
+    {
+        return app()->isProduction()
+            ? $this->check('app_env', 'Environment', self::OK, 'production.')
+            : $this->check('app_env', 'Environment', self::FAIL, 'APP_ENV is "'.app()->environment().'", not production: generated links follow the request\'s host and the session cookie is not forced Secure. Set APP_ENV=production.');
+    }
+
+    /** @return Check */
     private function debug(): array
     {
         return config('app.debug')
@@ -280,6 +291,18 @@ final class InstallChecks
     private function twoFactor(): array
     {
         return $this->check('two_factor', 'Two-factor sign-in', self::OK, 'Required for every account: a password and an authenticator code. The app has no switch to turn it off.');
+    }
+
+    /** @return Check */
+    private function demo(): array
+    {
+        if (! HrmsDemo::enabled()) {
+            return $this->check('demo', 'HRMS demo', self::OK, 'Off.');
+        }
+
+        return trim((string) config('hr.demo.hrms.access_code')) === ''
+            ? $this->check('demo', 'HRMS demo', self::FAIL, 'The demo is on with no access code: anyone with the address signs in to it as an administrator. Set HRMS_DEMO_CODE, or HRMS_DEMO_ENABLED=false.')
+            : $this->check('demo', 'HRMS demo', self::OK, 'On, behind an access code.');
     }
 
     /** @return Check */

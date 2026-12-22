@@ -147,6 +147,28 @@ class HiringTest extends TestCase
         $this->assertSame(0, HrRequisition::query()->count());
     }
 
+    public function test_a_manager_replaces_only_their_own_former_reports(): void
+    {
+        $ownLeaver = User::factory()->role($this->report->role)->reportsTo($this->manager)->create(['name' => 'Lina Leaver', 'is_active' => false]);
+        $otherLeaver = User::factory()->role($this->report->role)->reportsTo($this->boss)->create(['name' => 'Omar Elsewhere', 'is_active' => false]);
+        EmployeeProfile::factory()->create(['user_id' => $ownLeaver->id, 'left_on' => '2027-01-15']);
+        EmployeeProfile::factory()->create(['user_id' => $otherLeaver->id, 'left_on' => '2027-01-20']);
+        $raise = fn (User $leaver) => $this->actingAsStaff($this->manager)->post(route('hr.hiring.requisitions.store'), [
+            'title' => 'Sales executive', 'reason' => 'replacement', 'replaces_user_id' => $leaver->id, 'headcount' => 1, 'employment_type' => 'employee',
+        ]);
+
+        $this->actingAsStaff($this->manager)->get(route('hr.hiring.index'))->assertOk()
+            ->assertViewHas('leavers', fn ($leavers): bool => $leavers->pluck('id')->all() === [$ownLeaver->id]);
+        $this->actingAsStaff($this->hr)->get(route('hr.hiring.index'))->assertOk()
+            ->assertViewHas('leavers', fn ($leavers): bool => $leavers->pluck('id')->sort()->values()->all() === [$ownLeaver->id, $otherLeaver->id]);
+
+        $raise($otherLeaver)->assertSessionHas('hr_error', 'Choose the person being replaced from the people who reported to you.');
+        $this->assertSame(0, HrRequisition::query()->count());
+
+        $raise($ownLeaver)->assertSessionHas('hr_status');
+        $this->assertSame($ownLeaver->id, HrRequisition::query()->sole()->replaces_user_id);
+    }
+
     public function test_staff_without_a_team_do_not_see_hiring(): void
     {
         $requisition = HrRequisition::factory()->approved()->create(['requested_by' => $this->manager->id]);

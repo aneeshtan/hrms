@@ -37,7 +37,7 @@ class LinkClient
     {
         $body = self::encode($data);
         $receiver = $link->isSubsidiary() ? HrLink::HEAD_OFFICE : HrLink::SUBSIDIARY;
-        $headers = LinkSigner::headers($link->secret, $link->link_key, $receiver, $body, now()->getTimestamp());
+        $headers = LinkSigner::headers($link->secret, $link->link_key, $receiver, 'POST', self::PATH.$endpoint, $body, now()->getTimestamp());
 
         return $this->post($link->remote_url, $endpoint, $body, $headers);
     }

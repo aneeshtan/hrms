@@ -14,7 +14,7 @@
 @if ($note !== '')
 <x-mail::panel>
 **{{ $noteLabel }}**<br>
-{!! nl2br(e($note)) !!}
+{!! nl2br(e(str_replace('[', '\[', $note))) !!}
 </x-mail::panel>
 @endif
 

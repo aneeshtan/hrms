@@ -261,6 +261,14 @@ return [
     ],
 
     /*
+    | Linked installs (App\Hr\Links\LinkUrls): http and private or loopback addresses, for two installs tried side by
+    | side on one machine. Off unless set, and never honoured in production.
+    */
+    'links' => [
+        'allow_local' => (bool) env('HR_LINKS_ALLOW_LOCAL', false),
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | HRMS demo
     |--------------------------------------------------------------------------
@@ -269,12 +277,13 @@ return [
     | /demo/HRMS, on its own sample database. `url` is the full public address
     | of the demo: every link the demo makes is pinned to it. With an access
     | code set, a visitor types it before choosing who to sign in as; empty
-    | leaves the demo open to anyone who has the address.
+    | leaves the demo open to anyone who has the address. Off unless
+    | HRMS_DEMO_ENABLED is set.
     |
     */
     'demo' => [
         'hrms' => [
-            'enabled' => (bool) env('HRMS_DEMO_ENABLED', true),
+            'enabled' => (bool) env('HRMS_DEMO_ENABLED', false),
             'url' => (string) env('HRMS_DEMO_URL', 'http://localhost/demo/HRMS'),
             'access_code' => (string) env('HRMS_DEMO_CODE', ''),
         ],

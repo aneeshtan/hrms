@@ -131,6 +131,19 @@ class RewardsBonusAndLettersTest extends TestCase
         $this->actingAsStaff($this->person)->get(route('hr.rewards.bonus.download', $run))->assertForbidden();
     }
 
+    public function test_a_refused_bonus_download_returns_to_the_run_and_never_to_the_referer(): void
+    {
+        $this->prepare($this->hr, '2028-03-31')->assertRedirect();
+        $run = HrBonusRun::query()->sole();
+
+        $response = $this->actingAsStaff($this->hr)
+            ->withHeader('Referer', 'https://evil.example/sign-in')
+            ->get(route('hr.rewards.bonus.download', $run));
+
+        $response->assertRedirect(route('hr.rewards.bonus.show', $run));
+        $response->assertSessionHas('hr_error');
+    }
+
     public function test_an_approver_with_a_bonus_in_the_run_or_who_worked_it_out_again_does_not_approve_it(): void
     {
         $thirdHr = User::factory()->role(Role::HumanResources)->create(['name' => 'Hadi HR']);

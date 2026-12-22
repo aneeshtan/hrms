@@ -141,7 +141,7 @@ final class Assets
         });
     }
 
-    /** Takes an issued asset back into stock. */
+    /** Takes an issued asset back into stock. Someone else in HR records one the actor holds themselves. */
     public function takeBack(HrAsset $asset, string $on, ?string $condition, ?string $note, User $actor): HrAsset
     {
         $this->authorizeAsset($asset, $actor);
@@ -153,6 +153,10 @@ final class Assets
                 throw new LeaveDenied($asset->tag.' is not issued to anyone.');
             }
 
+            if ($asset->holder_id === $actor->id) {
+                throw new LeaveDenied('You hold '.$asset->tag.', so someone else in HR records it returned.');
+            }
+
             $holder = $asset->holder_id;
             $asset->update(['status' => HrAsset::IN_STOCK, 'holder_id' => null, 'issued_on' => null, 'condition' => $condition]);
             $this->event($asset, 'returned', $holder, $on, $condition, $note, $actor);
@@ -162,7 +166,10 @@ final class Assets
         });
     }
 
-    /** Records an asset lost or written off, with the reason. Whoever held it no longer does. */
+    /**
+     * Records an asset lost or written off, with the reason. Whoever held it no longer does. Someone else in HR records
+     * one the actor holds themselves.
+     */
     public function writeOff(HrAsset $asset, string $outcome, string $on, string $reason, User $actor): HrAsset
     {
         $this->authorizeAsset($asset, $actor);
@@ -176,6 +183,10 @@ final class Assets
 
             if ($asset->status === HrAsset::WRITTEN_OFF || $asset->status === $outcome) {
                 throw new LeaveDenied($asset->tag.' is already '.lcfirst($asset->statusLabel()).'.');
+            }
+
+            if ($asset->holder_id === $actor->id) {
+                throw new LeaveDenied('You hold '.$asset->tag.', so someone else in HR records it lost or written off.');
             }
 
             $holder = $asset->holder_id;

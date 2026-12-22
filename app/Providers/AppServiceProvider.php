@@ -44,6 +44,7 @@ use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Mail\Events\MessageSent;
+use Illuminate\Mail\Markdown;
 use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -116,6 +117,10 @@ class AppServiceProvider extends ServiceProvider
         // A relation read inside a loop without eager loading fails in development and tests, so an N+1 shows up
         // before it reaches the live site, where the read is allowed and only slow.
         Model::preventLazyLoading(! $this->app->isProduction());
+
+        // Text people type (a request subject, a thank-you, a comment) is printed into Markdown mail; this escapes "["
+        // and "<" in every {{ }} there, so it stays text and never becomes a link or an image in a branded email.
+        Markdown::withSecuredEncoding();
 
         Password::defaults(function (): Password {
             $rule = Password::min((int) config('hr.auth.password_min_length'));

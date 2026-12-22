@@ -137,6 +137,21 @@ class AssetsTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'hr_asset_lost', 'entity_id' => (string) $asset->id]);
     }
 
+    public function test_hr_does_not_take_back_or_write_off_an_asset_they_hold_themselves(): void
+    {
+        $asset = HrAsset::factory()->in($this->gulf)->create(['tag' => 'LT-9', 'kind' => 'Laptop']);
+        app(Assets::class)->issue($asset, $this->groupHr, '2027-01-10', 'good', null, $this->secondHr);
+
+        $this->actingAsStaff($this->groupHr)->post(route('hr.organisation.assets.return', $asset), ['on' => '2027-02-01', 'condition' => 'good'])
+            ->assertSessionHas('hr_error', 'You hold LT-9, so someone else in HR records it returned.');
+        $this->actingAsStaff($this->groupHr)->post(route('hr.organisation.assets.write-off', $asset), ['outcome' => 'lost', 'on' => '2027-02-01', 'reason' => 'Lost it'])
+            ->assertSessionHas('hr_error', 'You hold LT-9, so someone else in HR records it lost or written off.');
+        $this->assertSame([HrAsset::ISSUED, $this->groupHr->id], [$asset->fresh()->status, $asset->fresh()->holder_id]);
+
+        $this->actingAsStaff($this->secondHr)->post(route('hr.organisation.assets.return', $asset), ['on' => '2027-02-01', 'condition' => 'good'])->assertSessionHas('hr_status');
+        $this->assertSame([HrAsset::IN_STOCK, null], [$asset->fresh()->status, $asset->fresh()->holder_id]);
+    }
+
     public function test_hr_finds_assets_still_held_by_leavers(): void
     {
         $kept = HrAsset::factory()->in($this->gulf)->create(['tag' => 'KEPT-1']);

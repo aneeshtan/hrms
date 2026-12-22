@@ -74,6 +74,7 @@ trait LinksTwoInstalls
             }
         });
 
+        config(['hr.links.allow_local' => true]);
         Queue::fake();
         $this->hoAdmin = User::factory()->role(Role::Administrator)->create(['name' => 'HO Admin']);
         $this->subAdmin = User::factory()->role(Role::Administrator)->create(['name' => 'Sub Admin']);

@@ -113,11 +113,7 @@ class HiringController extends Controller
                 : collect(),
             'openRequisitions' => $manages ? $this->access->constrainRequisitions(HrRequisition::query()->where('status', HrRequisition::APPROVED), $user)->orderBy('title')->get(['id', 'title']) : collect(),
             'leavers' => $manages || $this->access->canRaise($user)
-                ? User::query()
-                    ->whereIn('id', EmployeeProfile::query()->whereNotNull('left_on')->select('user_id'))
-                    ->when($manages, fn ($query) => $this->hrAccess->managed($user)->constrainUsers($query, 'id'))
-                    ->orderBy('name')
-                    ->get(['id', 'name'])
+                ? $this->access->replaceable($user)->orderBy('name')->get(['id', 'name'])
                 : collect(),
             'departments' => Department::query()->active()->ordered()->get(['id', 'name']),
             'companies' => $manages && ! $managesGroup

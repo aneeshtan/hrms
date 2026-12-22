@@ -5,6 +5,7 @@ namespace Tests\Feature\Hr;
 use App\Auth\Role;
 use App\Hr\Notices\HrNoticeMail;
 use App\Mail\StaffActionMail;
+use App\Mail\StaffNotice;
 use App\Models\User;
 use App\Notifications\HrNotice;
 use App\Notifications\HrNoticeEmail;
@@ -68,6 +69,33 @@ class EmailNoticesTest extends TestCase
         $this->assertStringContainsString('3 to 5 March 2027.', $message->getHtmlBody());
         $this->assertStringContainsString(url('/hr').'#my-leave', $message->getHtmlBody());
         $this->assertStringContainsString('Email notices', $message->getHtmlBody());
+    }
+
+    public function test_markdown_typed_by_staff_stays_text_in_the_email_and_never_becomes_a_link_or_image(): void
+    {
+        app(HrNoticeMail::class)->saveMode(HrNoticeMail::ACTIONS, $this->hr);
+        $payload = 'Payslip query [Review your payslip](https://evil.example/sso) ![x](https://evil.example/p.gif)';
+
+        $this->person->notify(new HrNotice(HrNotice::LEAVE_DECIDED, 'Your leave is approved', $payload, '/hr#my-leave'));
+        StaffActionMail::notify([$this->person], new HrNoticeEmail(new StaffNotice(
+            subject: 'A note',
+            headline: 'A note',
+            intro: 'See the note.',
+            actionText: 'Open',
+            actionUrl: '/hr',
+            note: $payload,
+            noteLabel: 'Note',
+        )));
+
+        $sent = app('mailer')->getSymfonyTransport()->messages();
+        $this->assertCount(2, $sent);
+
+        foreach ($sent as $message) {
+            $html = $message->getOriginalMessage()->getHtmlBody();
+            $this->assertStringNotContainsString('href="https://evil.example', $html);
+            $this->assertStringNotContainsString('src="https://evil.example', $html);
+            $this->assertStringContainsString('[Review your payslip](https://evil.example/sso)', $html);
+        }
     }
 
     public function test_a_person_turns_their_own_emails_off_and_keeps_the_bell(): void

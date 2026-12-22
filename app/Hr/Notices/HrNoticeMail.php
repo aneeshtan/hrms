@@ -44,7 +44,7 @@ final class HrNoticeMail
         HrNotice::TRAVEL_WAITING, HrNotice::DOCUMENT_EXPIRING, HrNotice::PROBATION_ENDING, HrNotice::EXIT_DUE,
         HrNotice::PROBATION_REVIEW, HrNotice::PROBATION_RECOMMENDED,
         HrNotice::APPROVAL_DELEGATED, HrNotice::APPROVAL_REMINDER, HrNotice::APPROVAL_ESCALATED,
-        HrNotice::LINK_TRANSFER_WAITING, HrNotice::LINK_PAY_APPROVAL,
+        HrNotice::LINK_TRANSFER_WAITING, HrNotice::LINK_PAY_APPROVAL, HrNotice::LINK_SECRET_ROTATED,
     ];
 
     /** The outcome of something the person asked for, or a change to their own record. */

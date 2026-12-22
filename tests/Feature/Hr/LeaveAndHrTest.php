@@ -145,6 +145,22 @@ class LeaveAndHrTest extends TestCase
         $this->assertSame(LeaveStatus::Cancelled, $started->fresh()->status);
     }
 
+    public function test_someone_in_hr_cancels_their_own_leave_only_as_any_employee_would(): void
+    {
+        $otherHr = User::factory()->role(Role::HumanResources)->create(['name' => 'Huda HR']);
+        $started = LeaveRequest::factory()->approved()->create(['user_id' => $this->hr->id, 'starts_on' => '2027-02-01', 'ends_on' => '2027-02-03', 'days' => 3]);
+        $upcoming = LeaveRequest::factory()->approved()->create(['user_id' => $this->hr->id, 'starts_on' => '2027-02-08', 'ends_on' => '2027-02-08']);
+
+        $this->actingAsStaff($this->hr)->delete(route('hr.leave.cancel', $started))->assertSessionHas('hr_error', 'This leave can no longer be cancelled here. Ask HR.');
+        $this->assertSame(LeaveStatus::Approved, $started->fresh()->status);
+
+        $this->actingAsStaff($this->hr)->delete(route('hr.leave.cancel', $upcoming))->assertSessionHas('hr_status');
+        $this->assertSame(LeaveStatus::Cancelled, $upcoming->fresh()->status);
+
+        $this->actingAsStaff($otherHr)->delete(route('hr.leave.cancel', $started))->assertSessionHas('hr_status');
+        $this->assertSame(LeaveStatus::Cancelled, $started->fresh()->status);
+    }
+
     public function test_everyone_opens_the_page_for_their_own_leave_and_only_hr_sees_the_people_records(): void
     {
         LeaveRequest::factory()->create(['user_id' => $this->person->id, 'starts_on' => '2027-02-08', 'ends_on' => '2027-02-08']);

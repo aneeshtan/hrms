@@ -174,6 +174,19 @@ class OvertimeRatesAndEncashmentTest extends TestCase
         $this->actingAsStaff($this->hrWithoutPay)->get(route('hr.leave-rules.index'))->assertOk()->assertDontSee('USD 300.00');
     }
 
+    public function test_nobody_in_hr_approves_leave_paid_out_to_themselves(): void
+    {
+        $this->encashableAnnual(cap: null);
+        EmployeeProfile::factory()->create(['user_id' => $this->secondPayHr->id, 'company_id' => $this->gulf->id, 'employee_no' => 'WG-002', 'joined_on' => '2025-01-01', 'employment_type' => 'labour']);
+        EmployeePay::factory()->create(['user_id' => $this->secondPayHr->id, 'basic' => '3000.00', 'housing' => '1000.00']);
+        $encashment = app(LeaveEncashments::class)->record($this->secondPayHr->fresh(), 'annual', 2, 2027, null, $this->payHr);
+
+        $this->actingAsStaff($this->secondPayHr)->put(route('hr.leave-encashments.decide', $encashment), ['decision' => 'approve'])
+            ->assertSessionHas('hr_error', 'This is about you, so someone else in HR, or an administrator, approves this leave encashment.');
+        $this->assertSame(HrLeaveEncashment::PENDING, $encashment->fresh()->status);
+        $this->assertSame(0, LeaveAdjustment::query()->count());
+    }
+
     public function test_approved_leave_paid_out_is_a_one_off_of_the_next_monthly_run_once(): void
     {
         $this->encashableAnnual(cap: null);
