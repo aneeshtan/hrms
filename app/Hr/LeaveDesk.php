@@ -7,6 +7,7 @@ use App\Documents\DocumentStore;
 use App\Documents\InvalidDocument;
 use App\Documents\MalwareScanner;
 use App\Hr\Approvals\LeaveChain;
+use App\Hr\Approvals\LeaveCover;
 use App\Hr\Approvals\ManagerStep;
 use App\Hr\LeaveRules\CompOff;
 use App\Hr\LeaveRules\LeaveCalendar;
@@ -254,7 +255,7 @@ final class LeaveDesk
      * Records a request and tells whoever decides it. The request is refused, with the reason, when the kind of leave
      * is not open to the person or one of its limits is not met.
      *
-     * @param  array{type: string, starts_on: string, ends_on: string, half_day?: bool, reason?: string|null}  $input
+     * @param  array{type: string, starts_on: string, ends_on: string, half_day?: bool, reason?: string|null, replacement_id?: int|string|null}  $input
      * @param  UploadedFile|null  $attachment  A supporting document (PDF, JPG or PNG), kept in the private document store.
      * @param  User|null  $onBehalfBy  Who in HR asks, when the person cannot. The supporting document may then follow later.
      */
@@ -267,6 +268,7 @@ final class LeaveDesk
         }
 
         $deciders = $own ? $this->deciders($person) : $this->behalfDeciders($person, $onBehalfBy);
+        $replacement = app(LeaveCover::class)->check($person, ($input['replacement_id'] ?? null) ? (int) $input['replacement_id'] : null);
 
         $this->types->forget();
         $this->leaveCalendar->forget();
@@ -323,9 +325,10 @@ final class LeaveDesk
         $steps = collect();
 
         try {
-            $request = DB::transaction(function () use ($person, $rule, $start, $end, $halfDay, $days, $input, $attachment, $onBehalfBy, &$steps): LeaveRequest {
+            $request = DB::transaction(function () use ($person, $rule, $start, $end, $halfDay, $days, $input, $attachment, $onBehalfBy, $replacement, &$steps): LeaveRequest {
                 $request = $person->leaveRequests()->create([
                     'requested_by' => $onBehalfBy?->id,
+                    'replacement_id' => $replacement?->id,
                     'type' => $rule->key,
                     'starts_on' => $start->toDateString(),
                     'ends_on' => $end->toDateString(),
@@ -373,9 +376,13 @@ final class LeaveDesk
             $decider->notify(new HrNotice(
                 HrNotice::LEAVE_REQUESTED,
                 $own ? 'Leave request from '.$person->name : 'Leave request for '.$person->name,
-                $rule->label.', '.$request->period().' ('.self::days($days).')'.($own ? '' : ', asked for by '.$onBehalfBy->name.' in HR on their behalf').'. Approve or decline it on HR Centre.',
+                $rule->label.', '.$request->period().' ('.self::days($days).')'.($own ? '' : ', asked for by '.$onBehalfBy->name.' in HR on their behalf').($replacement ? ', covered by '.$replacement->name : '').'. Approve or decline it on HR Centre.',
                 route('hr.index').'#decide',
             ));
+        }
+
+        if ($replacement !== null) {
+            app(LeaveCover::class)->asked($request->setRelation('user', $person)->setRelation('replacement', $replacement));
         }
 
         return $request;
@@ -453,6 +460,10 @@ final class LeaveDesk
             $this->compOff->release($request);
         }
 
+        if ($request->replacement_id !== null) {
+            $approve ? app(LeaveCover::class)->start($request, $actor) : app(LeaveCover::class)->stop($request, $actor);
+        }
+
         $this->audit->record($approve ? 'leave_approved' : 'leave_declined', $actor, 'leave_request', $request->id, $before, $this->facts($request) + ($standIn === null ? [] : ['on_behalf_of' => $onBehalfOf, 'via' => $standIn]));
         $by = $actor->name.ManagerStep::phrase($standIn, $onBehalfName);
 
@@ -528,6 +539,11 @@ final class LeaveDesk
         $request->update(['status' => LeaveStatus::Cancelled]);
         $this->chain->closeAll($request);
         $this->compOff->release($request);
+
+        if ($request->replacement_id !== null) {
+            app(LeaveCover::class)->stop($request, $actor);
+        }
+
         $this->audit->record('leave_cancelled', $actor, 'leave_request', $request->id, $before, $this->facts($request));
 
         return $request;

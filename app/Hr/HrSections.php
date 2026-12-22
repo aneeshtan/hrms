@@ -25,6 +25,7 @@ final class HrSections
         'recognition' => ['label' => 'Recognition', 'about' => 'Thank-you notes and awards between colleagues.', 'routes' => ['hr.recognition.']],
         'hiring' => ['label' => 'Hiring', 'about' => 'Requisitions, candidates, interviews and offers.', 'routes' => ['hr.hiring.']],
         'rewards' => ['label' => 'Rewards', 'about' => 'Pay reviews, bonuses and benefits.', 'routes' => ['hr.rewards.']],
+        'world' => ['label' => 'World map', 'about' => 'The group on a globe: where people are based, and who is on leave or travelling today.', 'routes' => ['hr.world.']],
         'payroll' => ['label' => 'Payroll', 'about' => 'Monthly pay runs and payslips.', 'routes' => ['hr.payroll.']],
     ];
 

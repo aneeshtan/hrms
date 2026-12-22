@@ -105,7 +105,7 @@
                     <tbody>
                         @foreach ($myTasks as $task)
                             <tr>
-                                <td>{{ $task->title }}</td>
+                                <td>{{ $task->title }}@if ($task->assignee_id !== auth()->id())<br><span class="meta">Covering for {{ $task->assignee?->name }}</span>@endif</td>
                                 <td>{{ $task->user_id === auth()->id() ? 'You' : $task->user->name }} <span class="pill pill-gray">{{ $task->kind->label() }}</span></td>
                                 <td>@if ($task->due_on)<span class="pill {{ $task->due_on->lessThan($today) ? 'pill-red' : 'pill-gray' }}">{{ $task->due_on->format('j M Y') }}</span>@endif</td>
                                 <td>
@@ -209,6 +209,10 @@
                         <label><input type="checkbox" name="half_day" value="1" @checked(old('half_day')) data-half-day> Half day</label>
                         <span class="meta" data-half-note>One date only</span>
                     </div>
+                </div>
+                <div class="field">
+                    @include('hr.partials.person-picker', ['name' => 'replacement_id', 'id' => 'leave-cover', 'label' => 'Who covers for you (optional)', 'value' => old('replacement_id'), 'valueName' => '', 'scope' => 'all', 'exclude' => auth()->id(), 'placeholder' => 'Type a colleague\'s name'])
+                    <span class="meta">Once the leave is approved, they get your work notices and tasks during it, and decide for you.</span>
                 </div>
                 <div class="field">
                     <label for="leave-reason">Reason (optional)</label>

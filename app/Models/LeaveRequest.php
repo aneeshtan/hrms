@@ -46,6 +46,7 @@ class LeaveRequest extends Model
         return [
             'user_id' => 'integer',
             'requested_by' => 'integer',
+            'replacement_id' => 'integer',
             'type' => LeaveTypeCast::class,
             'starts_on' => 'immutable_date',
             'ends_on' => 'immutable_date',
@@ -68,6 +69,17 @@ class LeaveRequest extends Model
     public function requester(): BelongsTo
     {
         return $this->belongsTo(User::class, 'requested_by');
+    }
+
+    /**
+     * The colleague who covers for the person during this leave: once it is approved they receive the person's work
+     * notices and tasks, and decide for them (App\Hr\Approvals\LeaveCover).
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function replacement(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'replacement_id');
     }
 
     public function isOnBehalf(): bool

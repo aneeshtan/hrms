@@ -31,6 +31,7 @@ class LeaveController extends Controller
             'ends_on' => ['required', 'date', 'after_or_equal:starts_on', 'before:+2 years'],
             'half_day' => ['nullable', 'boolean'],
             'reason' => ['nullable', 'string', 'max:500'],
+            'replacement_id' => ['nullable', 'integer'],
             'attachment' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:'.(int) ceil(config('hr.documents.max_bytes') / 1024)],
         ], ['type.regex' => 'Choose a kind of leave from the list.']);
 
@@ -62,6 +63,7 @@ class LeaveController extends Controller
             'behalf.ends_on' => ['required', 'date', 'after_or_equal:behalf.starts_on', 'before:+2 years'],
             'behalf.half_day' => ['nullable', 'boolean'],
             'behalf.reason' => ['required', 'string', 'max:500'],
+            'behalf.replacement_id' => ['nullable', 'integer'],
             'behalf.attachment' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:'.(int) ceil(config('hr.documents.max_bytes') / 1024)],
         ], [
             'behalf.user_id.exists' => 'Choose an employee you look after from the list. Ask for your own leave under My leave.',

@@ -150,6 +150,8 @@ class HrNotice extends Notification
         public readonly string $title,
         public readonly string $body,
         public readonly string $url,
+        /** Set on the copy sent to whoever covers for this person during their leave (App\Hr\Approvals\LeaveCover). */
+        public readonly ?int $coverFor = null,
     ) {}
 
     /** @return list<string> */

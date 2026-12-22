@@ -3,6 +3,7 @@
 namespace App\Hr;
 
 use App\Audit\AuditLogger;
+use App\Hr\Approvals\LeaveCover;
 use App\Models\EmployeeTask;
 use App\Models\User;
 use App\Notifications\HrNotice;
@@ -163,7 +164,9 @@ final class Checklists
     /** The owner of the step, or HR for the person the checklist is about. */
     public function canTick(User $actor, EmployeeTask $task): bool
     {
-        return $task->assignee_id === $actor->id || ($task->user !== null && $this->access->managesPerson($actor, $task->user));
+        return $task->assignee_id === $actor->id
+            || ($task->assignee_id !== null && in_array($task->assignee_id, app(LeaveCover::class)->coveredIdsFor($actor), true))
+            || ($task->user !== null && $this->access->managesPerson($actor, $task->user));
     }
 
     public function setDone(EmployeeTask $task, bool $done, User $actor): void

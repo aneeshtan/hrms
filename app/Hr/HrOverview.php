@@ -5,6 +5,7 @@ namespace App\Hr;
 use App\Hr\Access\Scope;
 use App\Hr\Approvals\Delegations;
 use App\Hr\Approvals\LeaveChain;
+use App\Hr\Approvals\LeaveCover;
 use App\Hr\Approvals\ManagerStep;
 use App\Hr\LeaveRules\LeaveCalendar;
 use App\Hr\LeaveRules\LeaveRule;
@@ -101,8 +102,9 @@ final class HrOverview
             'attention' => [],
             'attentionTotal' => 0,
             'headcount' => null,
-            'myTasks' => EmployeeTask::query()->where('assignee_id', $viewer->id)->whereNull('done_at')
-                ->with('user:id,name')->orderBy('due_on')->orderBy('sort_order')->get(),
+            // Their own steps, and those of anyone on leave they cover for.
+            'myTasks' => EmployeeTask::query()->whereIn('assignee_id', [$viewer->id, ...app(LeaveCover::class)->coveredIdsFor($viewer)])->whereNull('done_at')
+                ->with('user:id,name', 'assignee:id,name')->orderBy('due_on')->orderBy('sort_order')->get(),
             'myBuddy' => $viewer->employeeProfile?->buddy_id ? User::query()->whereKey($viewer->employeeProfile->buddy_id)->value('name') : null,
             'templates' => $managesHr ? $this->checklists->templates() : null,
             'myLetters' => $viewer->hrLetters()->latest('id')->limit(20)->get(),

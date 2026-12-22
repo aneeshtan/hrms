@@ -3,14 +3,19 @@
 namespace App\Hr\Guide;
 
 use App\Edition\HrSidebar;
+use App\Hr\HrAccess;
 use App\Hr\HrPages;
+use App\Hr\HrSections;
 use App\Models\User;
 
 /**
  * The guide to the People area: one entry for each page, saying what it is for, who uses it and how, with a picture
  * of the page taken from the sample company. A person is shown only the entries of the pages they may open, in the
  * order and under the headings of the sidebar. A picture is a file in public/assets/images/hr-guide named after the
- * entry; an entry whose picture is missing is shown without one.
+ * entry; an entry whose picture is missing is shown without one. A part of a sentence written as [[section|text]] is
+ * shown only while that section of HR Centre is on (App\Hr\HrSections), so the guide never speaks of a section HR
+ * has turned off. A step starting "hr:" is shown only to HR, and one starting "lead:" only to HR and people with a
+ * team, so an employee reads only what they can do.
  */
 class HrGuide
 {
@@ -18,14 +23,14 @@ class HrGuide
     public const ENTRIES = [
         'hr.index' => [
             'image' => 'hr-centre',
-            'summary' => 'Your starting page. It gathers what waits for you and what is yours: requests to decide, your leave balance, your attendance this month and shortcuts to ask for something.',
+            'summary' => 'Your starting page. It gathers what waits for you and what is yours: requests to decide, your leave balance[[attendance|, your attendance this month]] and shortcuts to ask for something.',
             'who' => 'Everyone. Managers and HR also see what waits for their decision.',
             'steps' => [
-                'Read "Waiting for your decision" first: approve or decline each row there, with a note when you decline.',
+                'lead:Read "Waiting for your decision" first: approve or decline each row there, with a note when you decline.',
                 'Ask for leave from the leave card: pick the type and dates, and the page counts the working days for you.',
                 'Follow your own requests further down; each shows who it is waiting for.',
-                'Going away? In "While you are away", name a colleague to decide for you between two dates. Your team\'s leave, trips, expense claims and attendance explanations then wait for them too, and each decision they take shows it was on your behalf. End it early from the same card.',
-                'Named to decide for someone? "Deciding for others" says for whom and until when; their team\'s leave appears with yours to decide, and their attendance explanations are decided there.',
+                'lead:Going away? In "While you are away", name a colleague to decide for you between two dates. Your team\'s leave[[travel|, trips, expense claims]][[attendance|, attendance explanations]] then wait for them too, and each decision they take shows it was on your behalf. End it early from the same card.',
+                'Named to decide for someone? "Deciding for others" says for whom and until when; their team\'s leave appears with yours to decide[[attendance|, and their attendance explanations are decided there]].',
             ],
             'tip' => 'The number beside HR Centre in the menu is how many things wait for you. A delegate never decides their own request, and HR work, pay and second approvals of money are never passed on.',
         ],
@@ -37,8 +42,8 @@ class HrGuide
                 'Pick the month to see each day\'s first time in and last time out, and under My shifts the shifts of the next two weeks.',
                 'Where HR has turned it on, clock in and out from your phone at your site. Your location is read only at that moment and seen only by you and your HR.',
                 'Explain a late start or a missing scan on the day itself; your manager or HR accepts or declines the explanation.',
-                'Managers and HR set shifts on the Roster page: a weekly pattern, single days, or a copy of last week, then publish so each person is told.',
-                'HR uploads the scanner file or another time clock\'s file, sets the clock-in site and the overtime rates, then reviews exceptions and overtime.',
+                'lead:Managers and HR set shifts on the Roster page: a weekly pattern, single days, or a copy of last week, then publish so each person is told.',
+                'hr:HR uploads the scanner file or another time clock\'s file, sets the clock-in site and the overtime rates, then reviews exceptions and overtime.',
             ],
             'tip' => 'With no shift rostered a day follows the company\'s office hours. A night shift that ends the next morning counts on the day it started.',
         ],
@@ -69,8 +74,8 @@ class HrGuide
             'who' => 'Everyone reads and signs. HR publishes policies and follows up on who has not signed.',
             'steps' => [
                 'Open a policy to read it, then sign to confirm you have read it.',
-                'HR publishes a new version when a policy changes; everyone it applies to is asked to sign again.',
-                'HR opens "People" on a policy to see who has signed and to remind the rest.',
+                'hr:HR publishes a new version when a policy changes; everyone it applies to is asked to sign again.',
+                'hr:HR opens "People" on a policy to see who has signed and to remind the rest.',
             ],
         ],
         'hr.people.file' => [
@@ -101,7 +106,7 @@ class HrGuide
             'steps' => [
                 'Open a course from your list and work through it before its due date.',
                 'Mark it complete, or pass its check, to add it to your record.',
-                'HR sees completion by course and by team, and reminds people who are late.',
+                'hr:HR sees completion by course and by team, and reminds people who are late.',
             ],
         ],
         'hr.surveys.index' => [
@@ -110,7 +115,7 @@ class HrGuide
             'who' => 'Everyone answers. HR writes surveys and reads the results.',
             'steps' => [
                 'Answer a survey that is open for you; it takes a few minutes.',
-                'HR chooses who a survey goes to and when it closes.',
+                'hr:HR chooses who a survey goes to and when it closes.',
                 'Results are shown in total, not by person, for surveys marked anonymous.',
             ],
         ],
@@ -130,7 +135,7 @@ class HrGuide
             'steps' => [
                 'Choose a site to see its floor. Select a person to see when they came in.',
                 'Step back through earlier days, or replay a day, with the arrows above the floor.',
-                'HR opens Office layout to seat people: drag a person onto a desk, or move desks and rooms with Arrange layout.',
+                'hr:HR opens Office layout to seat people: drag a person onto a desk, or move desks and rooms with Arrange layout.',
             ],
             'tip' => 'Arrival comes from the first door scan. Movement on the floor is an illustration; nothing tracks where people are.',
         ],
@@ -141,22 +146,22 @@ class HrGuide
             'steps' => [
                 'Open a person with the + button to see the people who report to them.',
                 'Type a name in Find a person: the chart opens every level down to them and marks them.',
-                'HR and viewers can narrow the chart to one company and its branches.',
+                'hr:HR and viewers can narrow the chart to one company and its branches.',
             ],
             'tip' => 'Reporting lines come from each person\'s manager on their file, so a change made through Movements shows here on its date.',
         ],
         'hr.calendar.index' => [
             'image' => 'team-calendar',
-            'summary' => 'Who is away and when: approved leave, trips and public holidays for your team or your part of the group.',
+            'summary' => 'Who is away and when: approved leave[[travel|, trips]] and public holidays for your team or your part of the group.',
             'who' => 'Managers, HR and viewers.',
             'steps' => [
                 'Move between months and filter by company or team.',
-                'Check the calendar before approving leave, to see who else is away on those days.',
+                'lead:Check the calendar before approving leave, to see who else is away on those days.',
             ],
         ],
         'hr.reports.index' => [
             'image' => 'reports',
-            'summary' => 'Ready-made figures, a dashboard of charts, and reports you build yourself from people, leave, attendance, movements, documents, travel, hiring and learning data.',
+            'summary' => 'Ready-made figures, a dashboard of charts, and reports you build yourself from people, leave[[attendance|, attendance]], movements, documents[[travel|, travel]][[hiring|, hiring]][[learning|, learning]] data.',
             'who' => 'Managers for their team; HR and viewers for their part of the group. Each person always sees only their own people, even in a report someone shared.',
             'steps' => [
                 'Figures: set the day the figures are read as at, then download them as Excel or CSV.',
@@ -187,7 +192,7 @@ class HrGuide
         ],
         'hr.world.index' => [
             'image' => 'world-map',
-            'summary' => 'The whole group on a globe: where people are based, by country and city, with who is on leave or travelling today.',
+            'summary' => 'The whole group on a globe: where people are based, by country and city, with who is on leave[[travel| or travelling]] today.',
             'who' => 'HR for the whole group and administrators.',
             'steps' => [
                 'Drag the globe to turn it and scroll to zoom; choose Flat map to see every country at once.',
@@ -284,6 +289,12 @@ class HrGuide
 
     public function __construct(private readonly HrPages $pages) {}
 
+    /** The text with each [[section|part]] kept while that section is on, and left out while it is off. */
+    public static function words(string $text, HrSections $sections): string
+    {
+        return (string) preg_replace_callback('/\[\[([a-z_]+)\|(.*?)\]\]/', fn (array $part): string => $sections->isOn($part[1]) ? $part[2] : '', $text);
+    }
+
     /**
      * The entries this person may read, under the sidebar's headings.
      *
@@ -292,6 +303,22 @@ class HrGuide
     public function for(User $user): array
     {
         $guide = [];
+        // Read afresh for each call: which sections are on may have changed since this object was made.
+        $sections = app(HrSections::class);
+        $words = fn (string $text): string => self::words($text, $sections);
+        $isHr = app(HrAccess::class)->manages($user);
+        $leads = $isHr || User::query()->where('reports_to_id', $user->id)->where('is_active', true)->exists();
+        $forReader = fn (array $steps): array => array_values(array_filter(array_map(function (string $step) use ($isHr, $leads): ?string {
+            if (str_starts_with($step, 'hr:')) {
+                return $isHr ? substr($step, 3) : null;
+            }
+
+            if (str_starts_with($step, 'lead:')) {
+                return $leads ? substr($step, 5) : null;
+            }
+
+            return $step;
+        }, $steps)));
 
         foreach ($this->pages->groupedFor($user) as $key => $group) {
             $entries = [];
@@ -310,10 +337,10 @@ class HrGuide
                     'anchor' => 'guide-'.$entry['image'],
                     'url' => HrPages::url($page, $user),
                     'image' => is_file(public_path($file)) ? asset($file).'?v='.filemtime(public_path($file)) : null,
-                    'summary' => $entry['summary'],
-                    'who' => $entry['who'],
-                    'steps' => $entry['steps'],
-                    'tip' => $entry['tip'] ?? null,
+                    'summary' => $words($entry['summary']),
+                    'who' => $words($entry['who']),
+                    'steps' => array_map($words(...), $forReader($entry['steps'])),
+                    'tip' => isset($entry['tip']) ? $words($entry['tip']) : null,
                 ];
             }
 

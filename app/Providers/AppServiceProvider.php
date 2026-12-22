@@ -8,6 +8,7 @@ use App\Auth\RolePermissionOverrides;
 use App\Auth\SetupLinks;
 use App\Demo\HrmsDemo;
 use App\Hr\Access\HrScopes;
+use App\Hr\Approvals\LeaveCover;
 use App\Hr\Hiring\HiringAccess;
 use App\Hr\HrAccess;
 use App\Hr\Integrations\WebhookTriggers;
@@ -144,6 +145,8 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(NotificationSent::class, function (NotificationSent $event): void {
             if ($event->channel === 'database' && $event->notification instanceof HrNotice && $event->notifiable instanceof User) {
                 app(HrNoticeMail::class)->deliver($event->notifiable, $event->notification);
+                // A work notice for someone on leave also reaches the colleague covering for them.
+                app(LeaveCover::class)->forward($event->notifiable, $event->notification);
             }
         });
 

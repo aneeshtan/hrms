@@ -5,6 +5,7 @@ namespace Tests\Feature\Hr;
 use App\Auth\Role;
 use App\Hr\Guide\HrGuide;
 use App\Hr\HrPages;
+use App\Hr\HrSections;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\Feature\Edition\HrEditionTest;
@@ -58,6 +59,40 @@ class GuideTest extends TestCase
             ->assertSee('<span class="hrc-nav-label">Guide</span>', false);
 
         $this->actingAsStaff($employee)->get(route('hr.guide.index'))->assertOk()->assertSee('id="guide-live-office"', false);
+    }
+
+    public function test_the_guide_leaves_out_the_sections_hr_turned_off(): void
+    {
+        $hr = User::factory()->role(Role::HumanResources)->create();
+        $guide = fn () => $this->actingAsStaff($hr)->get(route('hr.guide.index'))->assertOk();
+
+        $guide()->assertSee('id="guide-world-map"', false)->assertSee('id="guide-travel-and-expenses"', false)
+            ->assertSee('your leave balance, your attendance this month and shortcuts')->assertSee('approved leave, trips and public holidays');
+
+        $on = array_values(array_diff(array_keys(HrSections::SECTIONS), ['world', 'travel', 'attendance']));
+        $this->actingAsStaff($hr)->put(route('hr.setup.sections'), ['on' => $on])->assertSessionHas('hr_status');
+
+        $guide()->assertDontSee('id="guide-world-map"', false)->assertDontSee('id="guide-travel-and-expenses"', false)->assertDontSee('id="guide-attendance"', false)
+            ->assertSee('your leave balance and shortcuts')->assertSee('approved leave and public holidays')
+            ->assertDontSee('[[', false);
+        $this->actingAsStaff($hr)->get(route('hr.world.index'))->assertRedirect(route('hr.index'));
+    }
+
+    public function test_an_employee_reads_only_the_steps_they_can_take(): void
+    {
+        $employee = User::factory()->role(Role::Employee)->create();
+        $hr = User::factory()->role(Role::HumanResources)->create();
+
+        $this->actingAsStaff($employee)->get(route('hr.guide.index'))->assertOk()
+            ->assertSee('Open a course from your list')->assertDontSee('HR sees completion by course')
+            ->assertDontSee('Waiting for your decision')->assertDontSee('HR uploads the scanner file')->assertDontSee('lead:', false)->assertDontSee('hr:', false);
+        $this->actingAsStaff($hr)->get(route('hr.guide.index'))->assertOk()
+            ->assertSee('HR sees completion by course')->assertSee('Waiting for your decision')->assertDontSee('lead:', false);
+
+        $reporter = User::factory()->role(Role::Employee)->create(['reports_to_id' => $employee->id]);
+        $this->assertNotNull($reporter);
+        $this->actingAsStaff($employee)->get(route('hr.guide.index'))->assertOk()
+            ->assertSee('Waiting for your decision')->assertDontSee('HR sees completion by course');
     }
 
     public function test_a_guest_is_sent_to_sign_in(): void

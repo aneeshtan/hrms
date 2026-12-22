@@ -35,6 +35,7 @@ class HrApprovalDelegation extends Model
         return [
             'delegator_id' => 'integer',
             'delegate_id' => 'integer',
+            'leave_request_id' => 'integer',
             'starts_on' => 'immutable_date',
             'ends_on' => 'immutable_date',
             'created_by' => 'integer',

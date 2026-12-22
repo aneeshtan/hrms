@@ -34,6 +34,9 @@
             <p><label><input type="checkbox" name="behalf[half_day]" value="1" @checked($typed['half_day'] ?? false)> Half day (one date only)</label></p>
             <div class="fields">
                 <div class="field"><label for="behalf-reason">What happened</label><input id="behalf-reason" name="behalf[reason]" maxlength="500" required value="{{ $typed['reason'] ?? '' }}" placeholder="e.g. admitted to hospital this morning"><span class="meta">The employee, their manager and HR can read this.</span></div>
+                <div class="field">
+                    @include('hr.partials.person-picker', ['name' => 'behalf[replacement_id]', 'id' => 'behalf-cover', 'label' => 'Who covers for them (optional)', 'value' => $typed['replacement_id'] ?? null, 'valueName' => '', 'scope' => 'all', 'placeholder' => 'Type a colleague\'s name'])
+                </div>
                 <div class="field"><label for="behalf-attachment">Supporting document, if you have it (PDF, JPG or PNG)</label><input id="behalf-attachment" name="behalf[attachment]" type="file" accept=".pdf,.jpg,.jpeg,.png"><span class="meta">You can send the request without it.</span></div>
             </div>
             <p><button type="submit" class="primary">Send for approval</button> <span class="meta">Goes to the employee's manager, or to HR when they have none.</span></p>
